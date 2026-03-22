@@ -1,18 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CMS\BlogController;
+use App\Http\Controllers\CMS\DashboardController;
 use App\Http\Controllers\CMS\UserManagement\UserController;
 
 
-Route::middleware('auth')->prefix('cms')->group(function () {
+Route::middleware(['auth','verified'])->prefix('cms')->group(function () {
 
-
-    Route::get('/', function () {
-        return view('cms.dashboard');
-    });
-
-    Route::resource('user', UserController::class);
-
+    Route::get('/',             [DashboardController::class, 'welcome']);
+    Route::resource('user',     UserController::class);
+    Route::resource('blog',     BlogController::class);
 
 
 });

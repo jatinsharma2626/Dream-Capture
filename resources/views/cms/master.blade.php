@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
-<!-- Mirrored from coderthemes.com/abstack/layouts/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sun, 01 Mar 2026 11:03:08 GMT -->
 <head>
     <meta charset="utf-8" />
     <title>CMS | DREAM CAPTURE</title>
@@ -20,6 +18,9 @@
 
 <!-- Icons css -->
 <link href="{{ asset('cms/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css">
+
+<!-- snow css -->
+<link href="{{ asset('cms/assets/vendor/quill/quill.snow.css') }}" rel="stylesheet" type="text/css" />
 
 <!-- Theme Config Js -->
 <script src="{{ asset('cms/assets/js/config.js') }}" defer></script>
@@ -73,6 +74,9 @@
     <script src="{{ asset('cms/assets/js/app.js') }}"></script>
     <script src="{{ asset('cms/assets/vendor/apexcharts/apexcharts.min.js') }}"></script>
     <script src="{{ asset('cms/assets/js/pages/dashboard.js') }}"></script>
+    <script src="{{ asset('cms/assets/vendor/quill/quill.min.js') }}"></script>
+    <script src="{{ asset('cms/assets/js/components/form-quilljs.js') }}"></script>
+
 </body>
 
 
