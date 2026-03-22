@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\CMS\UserManagement\UserController;
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -9,7 +8,17 @@ Route::get('/', function () {
     return view('web.index');
 });
 
+Route::redirect('/index.html', '/');
+
 Route::get('/about', function () {
+    return view('web.about');
+});
+
+Route::get('/about-us', function () {
+    return view('web.about');
+});
+
+Route::get('/about-us.html', function () {
     return view('web.about');
 });
 
@@ -17,7 +26,23 @@ Route::get('/blog', function () {
     return view('web.blog');
 });
 
+Route::get('/blog.html', function () {
+    return view('web.blog');
+});
+
+Route::get('/blogs', function () {
+    return view('web.blog');
+});
+
+Route::get('/blogs.html', function () {
+    return view('web.blog');
+});
+
 Route::get('/projects', function () {
+    return view('web.projects');
+});
+
+Route::get('/projects.html', function () {
     return view('web.projects');
 });
 
@@ -25,17 +50,21 @@ Route::get('/services', function () {
     return view('web.services');
 });
 
+Route::get('/services.html', function () {
+    return view('web.services');
+});
+
 Route::get('/contact', function () {
     return view('web.contact');
 });
 
-Route::get('/cms', function () {
-    return view('cms.dashboard');
+Route::get('/contact-us', function () {
+    return view('web.contact');
 });
 
-Route::resource('user', UserController::class);
-
-
+Route::get('/contact-us.html', function () {
+    return view('web.contact');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -48,3 +77,4 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+require __DIR__.'/cms.php';

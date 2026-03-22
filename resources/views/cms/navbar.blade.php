@@ -4,13 +4,13 @@
         <!-- Brand Logo -->
         <a href="index.html" class="logo">
             <span class="logo-light">
-                <span class="logo-lg"><img src="cms/assets/images/logo.png" alt="logo"></span>
-                <span class="logo-sm"><img src="cms/assets/images/logo-sm.png" alt="small logo"></span>
+                <span class="logo-lg"><img src="{{ asset('cms/assets/images/logo.png') }}" alt="logo"></span>
+                <span class="logo-sm"><img src="{{ asset('cms/assets/images/logo-sm.png') }}" alt="small logo"></span>
             </span>
 
             <span class="logo-dark">
-                <span class="logo-lg"><img src="cms/assets/images/logo-dark.png" alt="dark logo"></span>
-                <span class="logo-sm"><img src="cms/assets/images/logo-sm.png" alt="small logo"></span>
+                <span class="logo-lg"><img src="{{ asset('cms/assets/images/logo-dark.png') }}" alt="dark logo"></span>
+                <span class="logo-sm"><img src="{{ asset('cms/assets/images/logo-sm.png') }}" alt="small logo"></span>
             </span>
         </a>
 
@@ -36,7 +36,7 @@
             <div class="dropdown">
                 <button class="topbar-link" data-bs-toggle="dropdown" data-bs-offset="0,32" type="button"
                     aria-haspopup="false" aria-expanded="false">
-                    <img src="cms/assets/images/flags/in.svg" alt="user-image" class="me-1 rounded" height="18"
+                    <img src="{{ asset('cms/assets/images/flags/in.svg') }}" alt="user-image" class="me-1 rounded" height="18"
                             data-translator-image> <span class="align-middle"></span>
                 </button>
             </div>
@@ -299,7 +299,7 @@
             <div class="dropdown">
                 <a class="topbar-link dropdown-toggle drop-arrow-none px-2" data-bs-toggle="dropdown"
                     data-bs-offset="0,25" type="button" aria-haspopup="false" aria-expanded="false">
-                    <img src="cms/assets/images/users/avatar-3.jpg" width="32"
+                    <img src="{{ asset('cms/assets/images/users/avatar-3.jpg') }}" width="32"
                         class="rounded-circle me-lg-2 d-flex" alt="user-image">
                     <span class="d-lg-flex flex-column gap-1 d-none">
                         <span class="fw-semibold">Admin</span>
