@@ -99,7 +99,7 @@ class BlogController extends Controller
             ['name' => 'Youtube',   'url' => '#'],
         ];
 
-        return view('web.new-blog', compact(
+        return view('web.blog', compact(
             'hero', 'featuredPost', 'categories', 'posts',
             'newsletter', 'socials'
         ));

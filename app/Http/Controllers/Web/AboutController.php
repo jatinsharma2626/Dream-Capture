@@ -74,7 +74,7 @@ class AboutController extends Controller
             ['name' => 'Youtube',   'url' => '#'],
         ];
 
-        return view('web.new-about', compact(
+        return view('web.about', compact(
             'hero', 'storyItems', 'teamIntro', 'team',
             'awardsIntro', 'awards', 'socials'
         ));

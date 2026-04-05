@@ -1,4 +1,4 @@
-@extends('web.layouts.app')
+@extends('web.master')
 
 @section('title', 'Projects | Dream Capture')
 @section('description', 'Projects - Dream Capture | A curated portfolio of cinematic campaigns, brand films, and commercial visuals')

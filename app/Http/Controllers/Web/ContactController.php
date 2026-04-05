@@ -53,7 +53,7 @@ class ContactController extends Controller
             ['name' => 'Youtube',   'url' => '#'],
         ];
 
-        return view('web.new-contact', compact(
+        return view('web.contact', compact(
             'hero', 'serviceOptions', 'contactDetails',
             'infoSocials', 'faqIntro', 'faqs', 'socials'
         ));

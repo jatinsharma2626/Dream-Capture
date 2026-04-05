@@ -1,4 +1,4 @@
-@extends('web.layouts.app')
+@extends('web.master')
 
 @section('title', '404 | Dream Capture')
 @section('description', 'Dream Capture 404 page')

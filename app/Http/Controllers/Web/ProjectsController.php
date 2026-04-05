@@ -126,7 +126,7 @@ class ProjectsController extends Controller
             'heading' => 'Have a campaign, product, or story in mind? Let Dream Capture turn it into a standout visual experience.',
         ];
 
-        return view('web.new-projects', compact(
+        return view('web.projects', compact(
             'hero',
             'featuredProject',
             'categories',

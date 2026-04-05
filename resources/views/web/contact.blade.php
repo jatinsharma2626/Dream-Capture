@@ -1,4 +1,4 @@
-﻿@extends('web.layouts.app')
+﻿@extends('web.master')
 
 @section('title', 'Contact Us | Dream Capture')
 @section('description', "Contact Dream Capture - Let's Connect for collaborations, inquiries & creative opportunities")

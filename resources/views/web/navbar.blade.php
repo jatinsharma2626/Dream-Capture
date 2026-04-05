@@ -5,17 +5,17 @@
         </svg>
     </button>
     <nav class="nav-overlay__links">
-        <a href="/">Home</a>
-        <a href="/about">About Us</a>
-        <a href="/services">Services</a>
-        <a href="/projects">Projects</a>
-        <a href="/blog">Blog</a>
-        <a href="/contact">Contact Us</a>
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('about') }}">About Us</a>
+        <a href="{{ route('services') }}">Services</a>
+        <a href="{{ route('projects') }}">Projects</a>
+        <a href="{{ route('blog') }}">Blog</a>
+        <a href="{{ route('contact') }}">Contact Us</a>
     </nav>
 </div>
 
 <header id="navbar">
-    <a href="/" class="navbar__logo">
+    <a href="{{ route('home') }}" class="navbar__logo">
         <span class="navbar__logo-frame">
             <img src="{{ asset('web/dc-logo.jpeg') }}" alt="Dream Capture" class="navbar__logo-image">
         </span>
@@ -30,3 +30,4 @@
     </button>
 
 </header>
+`

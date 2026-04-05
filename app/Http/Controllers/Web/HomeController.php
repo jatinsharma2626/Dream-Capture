@@ -133,7 +133,7 @@ class HomeController extends Controller
             ['name' => 'Youtube',   'url' => '#'],
         ];
 
-        return view('web.new-home', compact(
+        return view('web.home', compact(
             'hero', 'intro', 'logos', 'featuredWork', 'projects',
             'agency', 'servicesIntro', 'services', 'whyUs',
             'testimonialsIntro', 'testimonials', 'faqIntro', 'faqs',

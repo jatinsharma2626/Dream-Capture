@@ -77,7 +77,7 @@ class ServicesController extends Controller
             ['name' => 'Youtube',   'url' => '#'],
         ];
 
-        return view('web.new-services', compact(
+        return view('web.services', compact(
             'hero', 'services', 'processIntro', 'processSteps',
             'stats', 'cta', 'socials'
         ));
