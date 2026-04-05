@@ -1,18 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dream Capture - Create cinematic visuals that captivate every audience">
-    <title>Dream Capture | Cinematic Visuals</title>
+@extends('web.layouts.app')
 
-    <!-- Google Font: Space Grotesk (closest to design) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+@section('title', 'Dream Capture | Cinematic Visuals')
+@section('description', 'Dream Capture - Create cinematic visuals that captivate every audience')
 
-    <style>
-        /* ============================================================
+@section('styles')
+<style>
+/* ============================================================
            CSS VARIABLES / DESIGN TOKENS
         ============================================================ */
         :root {
@@ -511,7 +504,7 @@
             background-position: center;
             transition: transform 0.5s ease;
 
-            /* Placeholder gradient — REPLACE with real project image:
+            /* Placeholder gradient â€” REPLACE with real project image:
                background-image: url('/path/to/project.jpg'); */
             background-image: linear-gradient(160deg, #1a1200, #3d2800, #1a0800);
         }
@@ -679,7 +672,7 @@
             padding: 100px 48px;
         }
 
-        /* Services list — each service is a row */
+        /* Services list â€” each service is a row */
         .services-list {
             display: flex;
             flex-direction: column;
@@ -846,13 +839,13 @@
         }
 
         .bento-cell--5 {
-            /* bottom-center — online card */
+            /* bottom-center â€” online card */
             background-color: #141414;
             padding: 28px;
         }
 
         .bento-cell--6 {
-            /* bottom-right — quote card */
+            /* bottom-right â€” quote card */
             background-color: #0a0a0a;
             padding: 28px;
         }
@@ -1306,7 +1299,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE — TABLET (max 1024px)
+           RESPONSIVE â€” TABLET (max 1024px)
         ============================================================ */
         @media (max-width: 1024px) {
             #navbar,
@@ -1379,7 +1372,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE — MOBILE (max 640px)
+           RESPONSIVE â€” MOBILE (max 640px)
         ============================================================ */
         @media (max-width: 640px) {
             #navbar {
@@ -1430,52 +1423,10 @@
                 font-size: 14vw;
             }
         }
-    </style>
-</head>
-<body>
+</style>
+@endsection
 
-<!-- ================================================================
-     NAV OVERLAY (full-screen menu)
-================================================================ -->
-<div id="nav-overlay">
-    <nav class="nav-overlay__links">
-        <a href="/">Homepage</a>
-        <a href="/about">About Us</a>
-        <a href="/services">Services</a>
-        <a href="/projects">Projects</a>
-        <a href="/blog">Blog</a>
-        <a href="/contact">Contact Us</a>
-    </nav>
-</div>
-
-<!-- ================================================================
-     NAVBAR SECTION
-================================================================ -->
-<header id="navbar">
-    <a href="/" class="navbar__logo">
-        <div class="navbar__logo-icon">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="8" cy="8" r="5"/>
-                <circle cx="8" cy="8" r="2"/>
-            </svg>
-        </div>
-        <span class="navbar__logo-text">Dream Capture</span>
-    </a>
-
-    <button class="navbar__menu-btn" id="menu-open-btn" aria-label="Open menu">
-        MENU
-        <div class="navbar__menu-lines">
-            <span></span>
-            <span></span>
-        </div>
-    </button>
-
-    <button class="navbar__close-btn" id="menu-close-navbar-btn" aria-label="Close menu" style="display:none;">
-        &times;
-    </button>
-</header>
-
-
+@section('content')
 <!-- ================================================================
      HERO SECTION
 ================================================================ -->
@@ -1533,7 +1484,7 @@
         </div>
     </div>
 
-    {{-- Partner logos grid — dynamic from controller --}}
+    {{-- Partner logos grid â€” dynamic from controller --}}
     <div class="intro__logos-grid">
         @php
             $logos = $logos ?? [
@@ -1581,7 +1532,7 @@
         </div>
     </div>
 
-    {{-- Projects grid — dynamic from controller --}}
+    {{-- Projects grid â€” dynamic from controller --}}
     <div class="projects-grid">
         @php
             $projects = $projects ?? [
@@ -1673,7 +1624,7 @@
         </div>
     </div>
 
-    {{-- Services list — dynamic from controller --}}
+    {{-- Services list â€” dynamic from controller --}}
     <div class="services-list">
         @php
             $services = $services ?? [
@@ -1757,7 +1708,7 @@
             </div>
         </div>
 
-        <!-- Cell 2: Text card — Fast Turnaround -->
+        <!-- Cell 2: Text card â€” Fast Turnaround -->
         <div class="bento-cell bento-cell--dark bento-cell--2">
             <div class="bento-cell__clock"></div>
             <h3 class="bento-cell__heading">
@@ -1786,7 +1737,7 @@
         <!-- Cell 6: Quote card -->
         <div class="bento-cell bento-cell--6" style="display:flex;flex-direction:column;justify-content:flex-end;">
             <p class="quote-text">
-                "{{ $whyUs['quote'] ?? "At Dream Capture, our goal is simple — to turn ideas into visuals that move people. Every project is a chance to tell a story worth remembering." }}"
+                "{{ $whyUs['quote'] ?? "At Dream Capture, our goal is simple â€” to turn ideas into visuals that move people. Every project is a chance to tell a story worth remembering." }}"
             </p>
             <div class="quote-author">{{ $whyUs['quote_author'] ?? 'Dylan Cross' }}</div>
             <div class="quote-title">{{ $whyUs['quote_title'] ?? 'CEO & Co-Founder' }}</div>
@@ -1818,7 +1769,7 @@
         </div>
     </div>
 
-    {{-- Testimonials slider — dynamic from controller --}}
+    {{-- Testimonials slider â€” dynamic from controller --}}
     <div class="testimonials-slider">
         @php
             $testimonials = $testimonials ?? [
@@ -1989,74 +1940,13 @@
 <!-- ================================================================
      FOOTER SECTION
 ================================================================ -->
-<footer id="footer-section">
-    <div class="footer__top">
+@endsection
 
-        <!-- Brand image -->
-        <div class="footer__brand-image"
-            {{-- style="background-image: url('{{ $footer['image'] ?? '' }}')" --}}
-        ></div>
-
-        <!-- Main Pages nav -->
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">Main Pages</div>
-            <ul class="footer__nav-list">
-                <li><a href="/">Homepage</a></li>
-                <li><a href="/about">About us</a></li>
-                <li><a href="/contact">Contact us</a></li>
-                <li><a href="/404">404</a></li>
-            </ul>
-        </div>
-
-        <!-- CMS Pages nav -->
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">CMS Pages</div>
-            <ul class="footer__nav-list">
-                <li><a href="/services">Services</a></li>
-                <li><a href="/projects">Projects</a></li>
-                <li><a href="/blog">Blogs</a></li>
-            </ul>
-        </div>
-
-        <!-- Social links -->
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">Follow us on</div>
-            <ul class="footer__social-list">
-                @php
-                    $socials = $socials ?? [
-                        ['name' => 'Facebook',   'url' => '#'],
-                        ['name' => 'Instagram',  'url' => '#'],
-                        ['name' => 'X-Twitter',  'url' => '#'],
-                        ['name' => 'Dribbble',   'url' => '#'],
-                        ['name' => 'Youtube',    'url' => '#'],
-                    ];
-                @endphp
-                @foreach($socials as $social)
-                    <li>
-                        <a href="{{ $social['url'] }}" class="footer__social-item" target="_blank" rel="noopener noreferrer">
-                            {{ $social['name'] }}
-                            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="2" y1="12" x2="12" y2="2"/>
-                                <polyline points="5,2 12,2 12,9"/>
-                            </svg>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
-    </div>
-
-    <!-- Big brand name at bottom -->
-    <div class="footer__brand-name">Dream Capture</div>
-</footer>
-
-
-<!-- ================================================================
-     JAVASCRIPT
-================================================================ -->
+@section('scripts')
 <script>
-    /* ------------------------------------------------
-       Navbar — scroll effect
+(() => {
+/* ------------------------------------------------
+       Navbar â€” scroll effect
     ------------------------------------------------ */
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
@@ -2064,7 +1954,7 @@
     });
 
     /* ------------------------------------------------
-       Nav overlay — open / close
+       Nav overlay â€” open / close
     ------------------------------------------------ */
     const navOverlay         = document.getElementById('nav-overlay');
     const menuOpenBtn        = document.getElementById('menu-open-btn');
@@ -2144,7 +2034,6 @@
             }
         });
     });
+})();
 </script>
-
-</body>
-</html>
+@endsection

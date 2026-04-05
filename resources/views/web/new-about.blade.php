@@ -1,18 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="About Dream Capture - A creative video agency crafting cinematic stories">
-    <title>About Us | Dream Capture</title>
+@extends('web.layouts.app')
 
-    <!-- Google Font: Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+@section('title', 'About Us | Dream Capture')
+@section('description', 'About Dream Capture - A creative video agency crafting cinematic stories')
 
-    <style>
-        /* ============================================================
+@section('styles')
+<style>
+/* ============================================================
            CSS VARIABLES / DESIGN TOKENS (same as new-home)
         ============================================================ */
         :root {
@@ -54,7 +47,7 @@
         ul   { list-style: none; }
 
         /* ============================================================
-           UTILITY — shared with new-home
+           UTILITY â€” shared with new-home
         ============================================================ */
         .section-label {
             font-size: 11px;
@@ -239,7 +232,7 @@
             background-position: center top;
             flex-shrink: 0;
         }
-        /* Placeholder avatar colors — replace with <img> tags for real photos */
+        /* Placeholder avatar colors â€” replace with <img> tags for real photos */
         .about-hero__avatar--1 { background-color: #8a6a50; z-index: 4; }
         .about-hero__avatar--2 { background-color: #5a7a60; z-index: 3; }
         .about-hero__avatar--3 { background-color: #6a6a8a; z-index: 2; }
@@ -286,7 +279,7 @@
             max-width: 460px;
         }
 
-        /* Scroll down — sits between text and image */
+        /* Scroll down â€” sits between text and image */
         .about-hero__scroll-bar {
             display: flex;
             justify-content: flex-end;
@@ -420,7 +413,7 @@
             background-size: cover;
             background-position: center top;
         }
-        /* Placeholder colors — replace with real images */
+        /* Placeholder colors â€” replace with real images */
         .team-card__photo--1 { background-image: linear-gradient(170deg, #c0b090, #d8c8a8, #a09070); }
         .team-card__photo--2 { background-image: linear-gradient(170deg, #b0b8c0, #c8d0d8, #9098a0); }
         .team-card__photo--3 { background-image: linear-gradient(170deg, #b0a890, #c8c0a8, #908870); }
@@ -635,7 +628,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE — TABLET (max 1024px)
+           RESPONSIVE â€” TABLET (max 1024px)
         ============================================================ */
         @media (max-width: 1024px) {
             #navbar,
@@ -664,7 +657,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE — MOBILE (max 640px)
+           RESPONSIVE â€” MOBILE (max 640px)
         ============================================================ */
         @media (max-width: 640px) {
             #navbar { padding: 16px 20px; }
@@ -700,48 +693,10 @@
             .footer__top { grid-template-columns: 1fr; }
             .footer__brand-name { font-size: 14vw; }
         }
-    </style>
-</head>
-<body>
+</style>
+@endsection
 
-<!-- ================================================================
-     NAV OVERLAY
-================================================================ -->
-<div id="nav-overlay">
-    <button class="nav-overlay__close" id="nav-close-btn" aria-label="Close menu">&times;</button>
-    <nav class="nav-overlay__links">
-        <a href="/">Homepage</a>
-        <a href="/about">About Us</a>
-        <a href="/services">Services</a>
-        <a href="/projects">Projects</a>
-        <a href="/blog">Blog</a>
-        <a href="/contact">Contact Us</a>
-    </nav>
-</div>
-
-<!-- ================================================================
-     NAVBAR
-================================================================ -->
-<header id="navbar">
-    <a href="/" class="navbar__logo">
-        <div class="navbar__logo-icon">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="8" cy="8" r="5"/>
-                <circle cx="8" cy="8" r="2"/>
-            </svg>
-        </div>
-        <span class="navbar__logo-text">Dream Capture</span>
-    </a>
-    <button class="navbar__menu-btn" id="menu-open-btn" aria-label="Open menu">
-        MENU
-        <div class="navbar__menu-lines">
-            <span></span>
-            <span></span>
-        </div>
-    </button>
-</header>
-
-
+@section('content')
 <!-- ================================================================
      ABOUT HERO SECTION
 ================================================================ -->
@@ -766,11 +721,11 @@
             </div>
             <div class="about-hero__trust-info">
                 <div class="about-hero__stars">
-                    <span class="about-hero__star">★</span>
-                    <span class="about-hero__star">★</span>
-                    <span class="about-hero__star">★</span>
-                    <span class="about-hero__star">★</span>
-                    <span class="about-hero__star about-hero__star--empty">★</span>
+                    <span class="about-hero__star">â˜…</span>
+                    <span class="about-hero__star">â˜…</span>
+                    <span class="about-hero__star">â˜…</span>
+                    <span class="about-hero__star">â˜…</span>
+                    <span class="about-hero__star about-hero__star--empty">â˜…</span>
                 </div>
                 <div class="about-hero__trust-label">
                     {{ $hero['trust_label'] ?? 'Trusted by industry leaders' }}
@@ -813,18 +768,18 @@
 ================================================================ -->
 <section id="story-section">
 
-    {{-- Story items — dynamic from controller --}}
+    {{-- Story items â€” dynamic from controller --}}
     @php
         $storyItems = $storyItems ?? [
             [
                 'number'      => '001.',
                 'title'       => 'Our Story',
-                'description' => 'Dream Capture began with a simple yet powerful vision — to transform creative ideas into cinematic stories that inspire and connect people everywhere. From our humble beginnings as a small, passionate production team, we\'ve grown into a full-scale creative agency trusted by global brands. Today, we continue crafting visuals that spark emotion, build connection, and elevate every story we tell.',
+                'description' => 'Dream Capture began with a simple yet powerful vision â€” to transform creative ideas into cinematic stories that inspire and connect people everywhere. From our humble beginnings as a small, passionate production team, we\'ve grown into a full-scale creative agency trusted by global brands. Today, we continue crafting visuals that spark emotion, build connection, and elevate every story we tell.',
             ],
             [
                 'number'      => '002.',
                 'title'       => 'Our Mission',
-                'description' => 'Our mission is to deliver powerful, emotion-driven videos that deeply engage audiences, strengthen brands, and create lasting impressions. We believe every story deserves to be told with passion, precision, and creativity — transforming ideas into visuals that inspire, connect, and endure. At Dream Capture, we turn every client\'s vision into an unforgettable cinematic experience that truly stands out.',
+                'description' => 'Our mission is to deliver powerful, emotion-driven videos that deeply engage audiences, strengthen brands, and create lasting impressions. We believe every story deserves to be told with passion, precision, and creativity â€” transforming ideas into visuals that inspire, connect, and endure. At Dream Capture, we turn every client\'s vision into an unforgettable cinematic experience that truly stands out.',
             ],
         ];
     @endphp
@@ -839,7 +794,7 @@
         @endforeach
     </div>
 
-    {{-- 2-column image grid — dynamic from controller --}}
+    {{-- 2-column image grid â€” dynamic from controller --}}
     <div class="story-images">
         <div class="story-image story-image--1"
             {{-- style="background-image: url('{{ $storyImages[0] ?? '' }}')" --}}
@@ -876,7 +831,7 @@
         </div>
     </div>
 
-    {{-- Team grid — dynamic from controller --}}
+    {{-- Team grid â€” dynamic from controller --}}
     <div class="team-grid">
         @php
             $team = $team ?? [
@@ -998,7 +953,7 @@
         </div>
     </div>
 
-    {{-- Awards table — dynamic from controller --}}
+    {{-- Awards table â€” dynamic from controller --}}
     <div class="awards-table">
         <!-- Header row -->
         <div class="awards-table__header">
@@ -1052,68 +1007,12 @@
 <!-- ================================================================
      FOOTER SECTION (same as new-home)
 ================================================================ -->
-<footer id="footer-section">
-    <div class="footer__top">
+@endsection
 
-        <div class="footer__brand-image"
-            {{-- style="background-image: url('{{ $footer['image'] ?? '' }}')" --}}
-        ></div>
-
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">Main Pages</div>
-            <ul class="footer__nav-list">
-                <li><a href="/">Homepage</a></li>
-                <li><a href="/about">About us</a></li>
-                <li><a href="/contact">Contact us</a></li>
-                <li><a href="/404">404</a></li>
-            </ul>
-        </div>
-
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">CMS Pages</div>
-            <ul class="footer__nav-list">
-                <li><a href="/services">Services</a></li>
-                <li><a href="/projects">Projects</a></li>
-                <li><a href="/blog">Blogs</a></li>
-            </ul>
-        </div>
-
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">Follow us on</div>
-            <ul class="footer__social-list">
-                @php
-                    $socials = $socials ?? [
-                        ['name' => 'Facebook',  'url' => '#'],
-                        ['name' => 'Instagram', 'url' => '#'],
-                        ['name' => 'X-Twitter', 'url' => '#'],
-                        ['name' => 'Dribbble',  'url' => '#'],
-                        ['name' => 'Youtube',   'url' => '#'],
-                    ];
-                @endphp
-                @foreach($socials as $social)
-                    <li>
-                        <a href="{{ $social['url'] }}" class="footer__social-item" target="_blank" rel="noopener noreferrer">
-                            {{ $social['name'] }}
-                            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="2" y1="12" x2="12" y2="2"/>
-                                <polyline points="5,2 12,2 12,9"/>
-                            </svg>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
-    </div>
-
-    <div class="footer__brand-name">Dream Capture</div>
-</footer>
-
-
-<!-- ================================================================
-     JAVASCRIPT
-================================================================ -->
+@section('scripts')
 <script>
-    /* Navbar scroll effect */
+(() => {
+/* Navbar scroll effect */
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
         navbar.classList.toggle('scrolled', window.scrollY > 40);
@@ -1132,7 +1031,6 @@
         navOverlay.classList.remove('active');
         document.body.style.overflow = '';
     });
+})();
 </script>
-
-</body>
-</html>
+@endsection

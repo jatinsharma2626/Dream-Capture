@@ -1,18 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Blog - Dream Capture | Creative insights, production tips & behind-the-scenes stories">
-    <title>Blog | Dream Capture</title>
+@extends('web.layouts.app')
 
-    <!-- Google Font: Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+@section('title', 'Blog | Dream Capture')
+@section('description', 'Blog - Dream Capture | Creative insights, production tips & behind-the-scenes stories')
 
-    <style>
-        /* ============================================================
+@section('styles')
+<style>
+/* ============================================================
            CSS VARIABLES / DESIGN TOKENS (same as all new pages)
         ============================================================ */
         :root {
@@ -324,7 +317,7 @@
             gap: 16px;
         }
 
-        /* Blog card — base */
+        /* Blog card â€” base */
         .blog-card {
             display: flex;
             flex-direction: column;
@@ -350,7 +343,7 @@
         }
         .blog-card:hover .blog-card__image { transform: scale(1.03); }
 
-        /* Cards without image — hide image block */
+        /* Cards without image â€” hide image block */
         .blog-card--no-image .blog-card__image { display: none; }
 
         /* Blog card body */
@@ -362,7 +355,7 @@
             flex: 1;
         }
 
-        /* Title — larger on text-only cards */
+        /* Title â€” larger on text-only cards */
         .blog-card__title {
             font-size: 18px;
             font-weight: 700;
@@ -519,7 +512,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE — TABLET
+           RESPONSIVE â€” TABLET
         ============================================================ */
         @media (max-width: 1024px) {
             #navbar,
@@ -542,7 +535,7 @@
         }
 
         /* ============================================================
-           RESPONSIVE — MOBILE
+           RESPONSIVE â€” MOBILE
         ============================================================ */
         @media (max-width: 640px) {
             #navbar { padding: 16px 20px; }
@@ -569,48 +562,10 @@
             .footer__top { grid-template-columns: 1fr; }
             .footer__brand-name { font-size: 14vw; }
         }
-    </style>
-</head>
-<body>
+</style>
+@endsection
 
-<!-- ================================================================
-     NAV OVERLAY
-================================================================ -->
-<div id="nav-overlay">
-    <button class="nav-overlay__close" id="nav-close-btn" aria-label="Close menu">&times;</button>
-    <nav class="nav-overlay__links">
-        <a href="/">Homepage</a>
-        <a href="/about">About Us</a>
-        <a href="/services">Services</a>
-        <a href="/projects">Projects</a>
-        <a href="/blog">Blog</a>
-        <a href="/contact">Contact Us</a>
-    </nav>
-</div>
-
-<!-- ================================================================
-     NAVBAR
-================================================================ -->
-<header id="navbar">
-    <a href="/" class="navbar__logo">
-        <div class="navbar__logo-icon">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="8" cy="8" r="5"/>
-                <circle cx="8" cy="8" r="2"/>
-            </svg>
-        </div>
-        <span class="navbar__logo-text">Dream Capture</span>
-    </a>
-    <button class="navbar__menu-btn" id="menu-open-btn" aria-label="Open menu">
-        MENU
-        <div class="navbar__menu-lines">
-            <span></span>
-            <span></span>
-        </div>
-    </button>
-</header>
-
-
+@section('content')
 <!-- ================================================================
      BLOG HERO SECTION
 ================================================================ -->
@@ -848,68 +803,12 @@
 <!-- ================================================================
      FOOTER SECTION
 ================================================================ -->
-<footer id="footer-section">
-    <div class="footer__top">
+@endsection
 
-        <div class="footer__brand-image"
-            {{-- style="background-image: url('{{ $footer['image'] ?? '' }}')" --}}
-        ></div>
-
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">Main Pages</div>
-            <ul class="footer__nav-list">
-                <li><a href="/">Homepage</a></li>
-                <li><a href="/about">About us</a></li>
-                <li><a href="/contact">Contact us</a></li>
-                <li><a href="/404">404</a></li>
-            </ul>
-        </div>
-
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">CMS Pages</div>
-            <ul class="footer__nav-list">
-                <li><a href="/services">Services</a></li>
-                <li><a href="/projects">Projects</a></li>
-                <li><a href="/blog">Blogs</a></li>
-            </ul>
-        </div>
-
-        <div class="footer__nav-group">
-            <div class="footer__nav-title">Follow us on</div>
-            <ul class="footer__social-list">
-                @php
-                    $socials = $socials ?? [
-                        ['name' => 'Facebook',  'url' => '#'],
-                        ['name' => 'Instagram', 'url' => '#'],
-                        ['name' => 'X-Twitter', 'url' => '#'],
-                        ['name' => 'Dribbble',  'url' => '#'],
-                        ['name' => 'Youtube',   'url' => '#'],
-                    ];
-                @endphp
-                @foreach($socials as $social)
-                    <li>
-                        <a href="{{ $social['url'] }}" class="footer__social-item" target="_blank" rel="noopener noreferrer">
-                            {{ $social['name'] }}
-                            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="2" y1="12" x2="12" y2="2"/>
-                                <polyline points="5,2 12,2 12,9"/>
-                            </svg>
-                        </a>
-                    </li>
-                @endforeach
-            </ul>
-        </div>
-    </div>
-
-    <div class="footer__brand-name">Dream Capture</div>
-</footer>
-
-
-<!-- ================================================================
-     JAVASCRIPT
-================================================================ -->
+@section('scripts')
 <script>
-    /* ------------------------------------------------
+(() => {
+/* ------------------------------------------------
        Navbar scroll effect
     ------------------------------------------------ */
     const navbar = document.getElementById('navbar');
@@ -959,7 +858,7 @@
     });
 
     /* ------------------------------------------------
-       Load more (placeholder — hook into real pagination)
+       Load more (placeholder â€” hook into real pagination)
     ------------------------------------------------ */
     document.getElementById('load-more-btn')?.addEventListener('click', function () {
         /* Replace this with an AJAX call or Laravel pagination */
@@ -967,7 +866,6 @@
         this.disabled    = true;
         this.style.opacity = '0.4';
     });
+})();
 </script>
-
-</body>
-</html>
+@endsection
