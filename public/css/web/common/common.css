@@ -51,6 +51,8 @@ ul   { list-style: none; }
 }
 
 .scroll-3d-reveal {
+    position: relative;
+    isolation: isolate;
     opacity: 0.01;
     transform: scale(0.94);
     transition:
@@ -60,9 +62,34 @@ ul   { list-style: none; }
     will-change: opacity, transform;
 }
 
+.scroll-3d-reveal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    border-radius: inherit;
+    background:
+        linear-gradient(180deg, transparent 0%, rgba(26, 167, 157, 0.42) 20%, rgba(26, 167, 157, 0.1) 52%, transparent 100%) left center / 1px 100% no-repeat,
+        linear-gradient(180deg, transparent 0%, rgba(28, 95, 150, 0.38) 18%, rgba(28, 95, 150, 0.1) 54%, transparent 100%) right center / 1px 100% no-repeat,
+        radial-gradient(circle at left center, rgba(26, 167, 157, 0.12), transparent 34%) left center / 18% 100% no-repeat,
+        radial-gradient(circle at right center, rgba(28, 95, 150, 0.12), transparent 34%) right center / 18% 100% no-repeat;
+    transition:
+        opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 80ms);
+    filter: blur(10px);
+}
+
 .scroll-3d-reveal.is-visible {
     opacity: 1;
     transform: scale(1);
+}
+
+.scroll-3d-reveal.is-visible::before {
+    opacity: 1;
+    filter: blur(0);
 }
 
 .btn-primary {
@@ -342,7 +369,6 @@ ul   { list-style: none; }
     display: inline-block;
     color:#fff;
     opacity: 0.12;
-    filter: blur(10px);
     transform: translateY(78%) scaleY(1.18);
     transform-origin: center bottom;
     text-shadow:
@@ -350,8 +376,7 @@ ul   { list-style: none; }
         0 0 40px rgba(46, 134, 209, 0.05);
     transition:
         transform 2.2s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 2s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 2s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .footer__brand-name::before {
     content: "";
@@ -373,7 +398,6 @@ ul   { list-style: none; }
 }
 .footer__brand-name.is-visible .footer__brand-text {
     opacity: 1;
-    filter: blur(0);
     transform: translateY(0) scaleY(1);
 }
 .footer__brand-name.is-visible::before {

@@ -1,4 +1,8 @@
 <script>
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'auto';
+    }
+
     const navbar = document.getElementById('navbar');
     const navOverlay = document.getElementById('nav-overlay');
     const menuOpenBtn = document.getElementById('menu-open-btn');
