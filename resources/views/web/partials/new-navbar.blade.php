@@ -4,7 +4,7 @@
         <a href="/">Home</a>
         <a href="/about">About Us</a>
         <a href="/services">Services</a>
-        <a href="/projects">Projects</a>
+        {{-- <a href="/projects">Projects</a> --}}
         <a href="/blog">Blog</a>
         <a href="/contact">Contact Us</a>
     </nav>

@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    {{-- Common styles for all "new-" pages --}}
+    <link rel="stylesheet" href="{{ asset('css/web/common/common.css') }}">
+
     @yield('styles')
 </head>
 <body>

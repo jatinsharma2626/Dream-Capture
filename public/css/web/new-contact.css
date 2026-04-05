@@ -1,0 +1,367 @@
+/* ============================================================
+   CONTACT HERO SECTION
+============================================================ */
+#contact-hero-section {
+    background-color: var(--color-bg);
+    padding: 140px 48px 64px;
+}
+
+.contact-hero__grid {
+    display: grid;
+    grid-template-columns: 260px 1fr auto;
+    gap: 40px;
+    align-items: end;
+}
+
+.contact-hero__heading {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.0;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.contact-hero__subtitle {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    max-width: 400px;
+}
+
+.contact-hero__scroll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+    padding-bottom: 4px;
+}
+.contact-hero__scroll svg {
+    width: 14px; height: 14px;
+    stroke: #fff; stroke-width: 2; fill: none;
+}
+
+/* ============================================================
+   CONTACT FORM SECTION
+============================================================ */
+#contact-form-section {
+    padding: 0 48px 80px;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 580px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+}
+
+/* Left: cinematic image */
+.contact-layout__image {
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+    min-height: 520px;
+    background-image: linear-gradient(160deg, #1a0d00, #3d2000, #1a0800, #0a0500);
+}
+
+/* Right: form card */
+.contact-layout__form {
+    background-color: var(--color-bg-card);
+    padding: 48px 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Form fields */
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #2e2e2e;
+    padding: 20px 0;
+}
+.form-field:first-child { padding-top: 0; }
+
+.form-field__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+/* Text inputs & textarea */
+.form-field__input,
+.form-field__select,
+.form-field__textarea {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-family: var(--font-family);
+    font-size: 15px;
+    color: var(--color-text-muted);
+    width: 100%;
+    resize: none;
+}
+
+.form-field__input::placeholder,
+.form-field__textarea::placeholder { color: var(--color-text-muted); }
+
+.form-field__input:focus,
+.form-field__select:focus,
+.form-field__textarea:focus { color: #fff; }
+
+/* Select dropdown */
+.form-field__select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    padding-right: 24px;
+}
+.form-field__select option { background-color: #1c1c1c; color: #fff; }
+
+/* Select arrow wrapper */
+.form-field__select-wrap {
+    position: relative;
+}
+.form-field__select-arrow {
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.form-field__select-arrow svg {
+    width: 16px; height: 16px;
+    stroke: var(--color-text-muted); fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Textarea */
+.form-field__textarea {
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+/* Submit button */
+.form-submit-btn {
+    display: block;
+    width: 100%;
+    background-color: var(--color-accent);
+    color: #000;
+    font-family: var(--font-family);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 18px;
+    border: none;
+    border-radius: var(--radius-btn);
+    cursor: pointer;
+    margin-top: 32px;
+    transition: background-color var(--transition);
+}
+.form-submit-btn:hover { background-color: var(--color-accent-dark); }
+
+/* ============================================================
+   MAP SECTION
+============================================================ */
+#contact-map-section {
+    width: calc(100% - 96px);
+    margin: 0 48px 80px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    height: 520px;
+    background-color: var(--color-bg-card);
+}
+
+#contact-map-section iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* ============================================================
+   CONTACT INFO CARDS SECTION
+============================================================ */
+#contact-info-section {
+    padding: 0 48px 80px;
+}
+
+.contact-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+/* Info card base */
+.info-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-card);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.info-card__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+}
+
+/* --- Card 1: Contact details --- */
+.contact-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.contact-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 14px;
+    color: var(--color-text-muted);
+}
+.contact-detail-item:first-child { padding-top: 0; }
+.contact-detail-item:last-child  { border-bottom: none; padding-bottom: 0; }
+
+.contact-detail-item svg {
+    width: 16px; height: 16px; flex-shrink: 0;
+    stroke: var(--color-text-muted); fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* --- Card 2: Social links --- */
+.social-links-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.social-link-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 14px;
+    color: var(--color-text-muted);
+    transition: color var(--transition);
+    cursor: pointer;
+}
+.social-link-item:first-child { padding-top: 0; }
+.social-link-item:last-child  { border-bottom: none; padding-bottom: 0; }
+.social-link-item:hover { color: #fff; }
+
+.social-link-item svg {
+    width: 14px; height: 14px;
+    stroke: currentColor; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* --- Card 3: Visit office --- */
+.office-card { padding: 0; overflow: hidden; }
+
+.office-card__header {
+    padding: 36px 36px 24px;
+}
+
+.office-card__image {
+    width: 100%;
+    flex: 1;
+    min-height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-image: radial-gradient(
+        ellipse at center bottom,
+        #2a2a3d 0%, #1a1a28 40%, #0d0d18 70%, #080810 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.office-card__globe {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(
+        ellipse at 35% 35%,
+        #3a3a50 0%,
+        #252535 40%,
+        #15151f 100%
+    );
+    box-shadow: 0 0 60px rgba(100,100,200,0.15);
+    position: relative;
+    overflow: hidden;
+}
+.office-card__globe::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 10px,
+            rgba(255,255,255,0.04) 10px,
+            rgba(255,255,255,0.04) 11px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 10px,
+            rgba(255,255,255,0.04) 10px,
+            rgba(255,255,255,0.04) 11px
+        );
+}
+
+/* ============================================================
+   RESPONSIVE - TABLET
+============================================================ */
+@media (max-width: 1024px) {
+    #navbar,
+    #contact-hero-section,
+    #contact-form-section,
+    #contact-info-section { padding-left: 32px; padding-right: 32px; }
+
+    #contact-map-section { width: calc(100% - 64px); margin-left: 32px; margin-right: 32px; }
+
+    .contact-hero__grid { grid-template-columns: 1fr 1fr; }
+    .contact-hero__label { display: none; }
+
+    .contact-info-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   RESPONSIVE - MOBILE
+============================================================ */
+@media (max-width: 640px) {
+    #contact-hero-section { padding: 120px 20px 48px; }
+    #contact-form-section,
+    #contact-info-section { padding-left: 20px; padding-right: 20px; }
+
+    #contact-map-section { width: calc(100% - 40px); margin-left: 20px; margin-right: 20px; height: 320px; }
+
+    .contact-hero__grid { grid-template-columns: 1fr; gap: 20px; }
+    .contact-hero__scroll { display: none; }
+
+    .contact-layout { grid-template-columns: 1fr; }
+    .contact-layout__image { min-height: 260px; }
+    .contact-layout__form { padding: 32px 24px; }
+}

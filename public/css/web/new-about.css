@@ -1,0 +1,388 @@
+/* ============================================================
+   ABOUT HERO SECTION
+============================================================ */
+#about-hero-section {
+    background-color: var(--color-bg);
+    padding-top: 120px;
+    padding-bottom: 0;
+}
+
+.about-hero__text-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 40px;
+    padding: 0 48px 48px;
+}
+
+.about-hero__trust {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.about-hero__avatars {
+    display: flex;
+    align-items: center;
+}
+.about-hero__avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid #000;
+    margin-right: -10px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center top;
+    flex-shrink: 0;
+}
+.about-hero__avatar--1 { background-color: #8a6a50; z-index: 4; }
+.about-hero__avatar--2 { background-color: #5a7a60; z-index: 3; }
+.about-hero__avatar--3 { background-color: #6a6a8a; z-index: 2; }
+.about-hero__avatar--plus {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid #000;
+    background-color: #333;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: #fff; font-weight: 700;
+    margin-right: 0; z-index: 1;
+}
+
+.about-hero__stars {
+    display: flex; align-items: center; gap: 2px;
+    margin-bottom: 4px;
+}
+.about-hero__star { font-size: 14px; color: var(--color-accent); }
+.about-hero__star--empty { color: #444; }
+.about-hero__trust-label { font-size: 12px; color: var(--color-text-muted); }
+
+.about-hero__heading {
+    font-size: clamp(48px, 7vw, 100px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    color: #fff;
+    margin-bottom: 16px;
+}
+.about-hero__subtitle {
+    font-size: 16px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 460px;
+}
+
+.about-hero__scroll-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 48px 20px;
+}
+.about-hero__scroll-hint {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #fff;
+    display: flex; align-items: center; gap: 8px;
+}
+.about-hero__scroll-hint svg {
+    width: 14px; height: 14px;
+    stroke: #fff; stroke-width: 2; fill: none;
+}
+
+#about-hero-image {
+    width: calc(100% - 96px);
+    margin: 0 48px;
+    aspect-ratio: 16/7;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-image: linear-gradient(160deg, #0a1520, #1a2030, #251510, #3d2010);
+    background-size: cover;
+    background-position: center;
+}
+
+/* ============================================================
+   STORY / MISSION SECTION
+============================================================ */
+#story-section {
+    padding: 100px 48px;
+    background-color: var(--color-bg);
+}
+
+.story-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.story-item {
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    padding: 56px 0;
+    border-top: 1px solid var(--color-border);
+}
+.story-item:last-of-type { border-bottom: 1px solid var(--color-border); }
+
+.story-item__number {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    letter-spacing: 0.04em;
+    padding-top: 6px;
+}
+
+.story-item__title {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.story-item__text {
+    font-size: 15px;
+    color: var(--color-text-muted);
+    line-height: 1.75;
+}
+
+.story-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 60px;
+}
+
+.story-image {
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+.story-image--1 { background-image: linear-gradient(160deg, #251508, #4d2a10, #1a0d05); }
+.story-image--2 { background-image: linear-gradient(160deg, #081525, #102240, #04080f); }
+
+/* ============================================================
+   TEAM SECTION
+============================================================ */
+#team-section {
+    background-color: var(--color-bg);
+    padding: 100px 48px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.team-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: background-color var(--transition);
+}
+.team-card:hover { background-color: #222; }
+
+.team-card__photo {
+    background-size: cover;
+    background-position: center top;
+}
+.team-card__photo--1 { background-image: linear-gradient(170deg, #c0b090, #d8c8a8, #a09070); }
+.team-card__photo--2 { background-image: linear-gradient(170deg, #b0b8c0, #c8d0d8, #9098a0); }
+.team-card__photo--3 { background-image: linear-gradient(170deg, #b0a890, #c8c0a8, #908870); }
+.team-card__photo--4 { background-image: linear-gradient(170deg, #c09070, #d8a888, #a07050); }
+
+.team-card__body {
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.team-card__name {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+    margin-bottom: 6px;
+}
+
+.team-card__role {
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
+
+.team-card__socials {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.team-card__social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-text-muted);
+    transition: border-color var(--transition), color var(--transition);
+    cursor: pointer;
+}
+.team-card__social-btn:hover { border-color: #fff; color: #fff; }
+.team-card__social-btn svg {
+    width: 14px; height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ============================================================
+   SHOWREEL / VIDEO SECTION
+============================================================ */
+#showreel-section {
+    width: 100%;
+    aspect-ratio: 16/7;
+    position: relative;
+    overflow: hidden;
+    background-image: linear-gradient(160deg, #2d1500, #1a0c00, #3d2010, #1a1008);
+    background-size: cover;
+    background-position: center;
+}
+
+#showreel-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.15);
+}
+
+.showreel__play-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 68px; height: 68px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background var(--transition);
+    backdrop-filter: blur(6px);
+}
+.showreel__play-btn:hover { background: rgba(255,255,255,0.25); }
+.showreel__play-btn svg {
+    width: 22px; height: 22px;
+    fill: #fff;
+    margin-left: 3px;
+}
+
+/* ============================================================
+   AWARDS SECTION
+============================================================ */
+#awards-section {
+    background-color: var(--color-bg);
+    padding: 100px 48px;
+}
+
+.awards-table { width: 100%; margin-top: 20px; }
+
+.awards-table__header {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr 120px;
+    gap: 40px;
+    padding-bottom: 16px;
+}
+.awards-table__header-cell {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+}
+.awards-table__header-cell--right { text-align: right; }
+
+.awards-table__row {
+    display: grid;
+    grid-template-columns: 1fr 1.8fr 120px;
+    gap: 40px;
+    align-items: start;
+    padding: 32px 0;
+    border-top: 1px solid var(--color-border);
+    transition: background-color var(--transition);
+}
+.awards-table__row:hover { background-color: rgba(255,255,255,0.02); }
+.awards-table__row:last-child { border-bottom: 1px solid var(--color-border); }
+
+.awards-table__name {
+    font-size: clamp(18px, 2vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.awards-table__desc {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+.awards-table__year {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    text-align: right;
+    padding-top: 4px;
+}
+
+/* ============================================================
+   RESPONSIVE - TABLET
+============================================================ */
+@media (max-width: 1024px) {
+    .about-hero__text-area,
+    .about-hero__scroll-bar,
+    #story-section,
+    #team-section,
+    #awards-section { padding-left: 32px; padding-right: 32px; }
+
+    #about-hero-image { width: calc(100% - 64px); margin: 0 32px; }
+
+    .about-hero__text-area { grid-template-columns: 1fr; }
+    .about-hero__heading-area { order: -1; }
+
+    .story-item { grid-template-columns: 120px 1fr 1fr; }
+
+    .awards-table__header,
+    .awards-table__row { grid-template-columns: 1fr 1.4fr 80px; gap: 24px; }
+}
+
+/* ============================================================
+   RESPONSIVE - MOBILE
+============================================================ */
+@media (max-width: 640px) {
+    .about-hero__text-area,
+    .about-hero__scroll-bar { padding-left: 20px; padding-right: 20px; }
+    #about-hero-image { width: calc(100% - 40px); margin: 0 20px; }
+
+    #story-section,
+    #team-section,
+    #awards-section { padding: 70px 20px; }
+
+    .story-item {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 36px 0;
+    }
+
+    .story-images { grid-template-columns: 1fr; }
+
+    .team-grid { grid-template-columns: 1fr; }
+    .team-card { grid-template-columns: 140px 1fr; }
+
+    .awards-table__header { display: none; }
+    .awards-table__row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .awards-table__year { text-align: left; }
+}
