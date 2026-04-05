@@ -209,6 +209,21 @@
             transition: var(--transition);
         }
 
+        /* --- Navbar Close Button (visible when menu is open) --- */
+        .navbar__close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            padding: 0;
+        }
+
         /* --- Full-screen nav overlay --- */
         #nav-overlay {
             position: fixed;
@@ -1423,7 +1438,6 @@
      NAV OVERLAY (full-screen menu)
 ================================================================ -->
 <div id="nav-overlay">
-    <button class="nav-overlay__close" id="nav-close-btn" aria-label="Close menu">&times;</button>
     <nav class="nav-overlay__links">
         <a href="/">Homepage</a>
         <a href="/about">About Us</a>
@@ -1454,6 +1468,10 @@
             <span></span>
             <span></span>
         </div>
+    </button>
+
+    <button class="navbar__close-btn" id="menu-close-navbar-btn" aria-label="Close menu" style="display:none;">
+        &times;
     </button>
 </header>
 
@@ -2048,19 +2066,26 @@
     /* ------------------------------------------------
        Nav overlay — open / close
     ------------------------------------------------ */
-    const navOverlay    = document.getElementById('nav-overlay');
-    const menuOpenBtn   = document.getElementById('menu-open-btn');
-    const navCloseBtn   = document.getElementById('nav-close-btn');
+    const navOverlay         = document.getElementById('nav-overlay');
+    const menuOpenBtn        = document.getElementById('menu-open-btn');
+    const menuCloseNavbarBtn = document.getElementById('menu-close-navbar-btn');
 
-    menuOpenBtn.addEventListener('click', () => {
+    function openMenu() {
         navOverlay.classList.add('active');
         document.body.style.overflow = 'hidden';
-    });
+        menuOpenBtn.style.display = 'none';
+        menuCloseNavbarBtn.style.display = 'flex';
+    }
 
-    navCloseBtn.addEventListener('click', () => {
+    function closeMenu() {
         navOverlay.classList.remove('active');
         document.body.style.overflow = '';
-    });
+        menuOpenBtn.style.display = 'flex';
+        menuCloseNavbarBtn.style.display = 'none';
+    }
+
+    menuOpenBtn.addEventListener('click', openMenu);
+    menuCloseNavbarBtn.addEventListener('click', closeMenu);
 
     /* ------------------------------------------------
        Testimonials slider
