@@ -148,7 +148,7 @@ ul   { list-style: none; }
 
 /* Full-screen nav overlay */
 #nav-overlay {
-    position:fixed; inset:0; z-index:999;
+    position:fixed; inset:0; z-index:1001;
     background:
         radial-gradient(circle at top left, rgba(34, 199, 187, 0.18), transparent 28%),
         radial-gradient(circle at right center, rgba(46, 134, 209, 0.16), transparent 26%),

@@ -29,7 +29,4 @@
         </div>
     </button>
 
-    <button class="navbar__close-btn" id="menu-close-navbar-btn" aria-label="Close menu" style="display:none;">
-        &times;
-    </button>
 </header>
