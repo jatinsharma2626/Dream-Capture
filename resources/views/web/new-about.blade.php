@@ -10,21 +10,13 @@
 @section('content')
 <section id="about-hero-section">
 
-    <!-- Top area: trust badge left, heading right -->
     <div class="about-hero__text-area">
 
-        <!-- Left: avatar cluster + star rating + label -->
         <div class="about-hero__trust">
             <div class="about-hero__avatars">
-                <div class="about-hero__avatar about-hero__avatar--1"
-                    {{-- style="background-image: url('{{ $hero['avatar1'] ?? '' }}')" --}}
-                ></div>
-                <div class="about-hero__avatar about-hero__avatar--2"
-                    {{-- style="background-image: url('{{ $hero['avatar2'] ?? '' }}')" --}}
-                ></div>
-                <div class="about-hero__avatar about-hero__avatar--3"
-                    {{-- style="background-image: url('{{ $hero['avatar3'] ?? '' }}')" --}}
-                ></div>
+                <div class="about-hero__avatar about-hero__avatar--1"></div>
+                <div class="about-hero__avatar about-hero__avatar--2"></div>
+                <div class="about-hero__avatar about-hero__avatar--3"></div>
                 <div class="about-hero__avatar--plus">+</div>
             </div>
             <div class="about-hero__trust-info">
@@ -41,7 +33,6 @@
             </div>
         </div>
 
-        <!-- Right: heading + subtitle -->
         <div class="about-hero__heading-area">
             <h1 class="about-hero__heading">
                 {{ $hero['heading'] ?? 'About us' }}
@@ -52,7 +43,6 @@
         </div>
     </div>
 
-    <!-- Scroll hint -->
     <div class="about-hero__scroll-bar">
         <div class="about-hero__scroll-hint">
             Scroll Down
@@ -65,18 +55,11 @@
 
 </section>
 
-<!-- Large cinematic image below hero text -->
-<div id="about-hero-image"
-    {{-- style="background-image: url('{{ $hero['image_url'] ?? '' }}')" --}}
-></div>
+<div id="about-hero-image"></div>
 
 
-<!-- ================================================================
-     STORY / MISSION SECTION
-================================================================ -->
 <section id="story-section">
 
-    {{-- Story items â€” dynamic from controller --}}
     @php
         $storyItems = $storyItems ?? [
             [
@@ -102,14 +85,9 @@
         @endforeach
     </div>
 
-    {{-- 2-column image grid â€” dynamic from controller --}}
     <div class="story-images">
-        <div class="story-image story-image--1"
-            {{-- style="background-image: url('{{ $storyImages[0] ?? '' }}')" --}}
-        ></div>
-        <div class="story-image story-image--2"
-            {{-- style="background-image: url('{{ $storyImages[1] ?? '' }}')" --}}
-        ></div>
+        <div class="story-image story-image--1"></div>
+        <div class="story-image story-image--2"></div>
     </div>
 
 </section>
@@ -136,7 +114,6 @@
         </div>
     </div>
 
-    {{-- Team grid â€” dynamic from controller --}}
     <div class="team-grid">
         @php
             $team = $team ?? [
@@ -169,22 +146,18 @@
 
         @foreach($team as $member)
             <div class="team-card">
-                <div class="team-card__photo {{ $member['photo_class'] }}"
-                    {{-- style="background-image: url('{{ $member['photo_url'] ?? '' }}')" --}}
-                ></div>
+                <div class="team-card__photo {{ $member['photo_class'] }}"></div>
                 <div class="team-card__body">
                     <div>
                         <h3 class="team-card__name">{{ $member['name'] }}</h3>
                         <p class="team-card__role">{{ $member['role'] }}</p>
                     </div>
                     <div class="team-card__socials">
-                        <!-- X / Twitter -->
                         <a href="{{ $member['socials']['twitter'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="Twitter">
                             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1 1l5 5.5L1 13h2l3.5-4 3.5 4H13L8 7l5-6h-2L8 5 4.5 1H1z"/>
                             </svg>
                         </a>
-                        <!-- Dribbble -->
                         <a href="{{ $member['socials']['dribbble'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="Dribbble">
                             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="7" cy="7" r="6"/>
@@ -193,7 +166,6 @@
                                 <path d="M10 1.5c-1 2-1.5 4.5-1.5 7"/>
                             </svg>
                         </a>
-                        <!-- Instagram -->
                         <a href="{{ $member['socials']['instagram'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="Instagram">
                             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
                                 <rect x="1" y="1" width="12" height="12" rx="3"/>
@@ -201,7 +173,6 @@
                                 <circle cx="10.5" cy="3.5" r="0.5" fill="currentColor" stroke="none"/>
                             </svg>
                         </a>
-                        <!-- LinkedIn -->
                         <a href="{{ $member['socials']['linkedin'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="LinkedIn">
                             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
                                 <rect x="1" y="1" width="12" height="12" rx="2"/>
@@ -219,13 +190,7 @@
 </section>
 
 
-<!-- ================================================================
-     SHOWREEL / VIDEO SECTION
-================================================================ -->
-<div id="showreel-section"
-    {{-- style="background-image: url('{{ $showreel['image_url'] ?? '' }}')" --}}
->
-    {{-- Optional: wrap in <a> or add JS to open video modal --}}
+<div id="showreel-section">
     <button class="showreel__play-btn" aria-label="Play showreel">
         <svg viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg">
             <polygon points="5,2 20,11 5,20"/>
@@ -234,9 +199,6 @@
 </div>
 
 
-<!-- ================================================================
-     AWARDS & RECOGNITIONS SECTION
-================================================================ -->
 <section id="awards-section">
 
     <div class="section-header">
@@ -258,9 +220,7 @@
         </div>
     </div>
 
-    {{-- Awards table â€” dynamic from controller --}}
     <div class="awards-table">
-        <!-- Header row -->
         <div class="awards-table__header">
             <div class="awards-table__header-cell">Awwwards:</div>
             <div class="awards-table__header-cell">Description:</div>
@@ -309,9 +269,6 @@
 </section>
 
 
-<!-- ================================================================
-     FOOTER SECTION (same as new-home)
-================================================================ -->
 @endsection
 
 @section('scripts')
@@ -339,4 +296,3 @@
 })();
 </script>
 @endsection
-

@@ -9,9 +9,6 @@
 
 @section('content')
 <section id="hero-section">
-    {{-- Dynamic: hero background set via inline style from controller --}}
-    {{-- Example: style="background-image: url('{{ $hero->image_url }}')" --}}
-
     <div class="hero__content">
         <h1 class="hero__heading">
             {{ $hero['heading'] ?? 'Create cinematic visuals that captivate every audience' }}
@@ -25,10 +22,7 @@
         </div>
     </div>
 
-    {{-- Floating thumbnail --}}
     <div class="hero__thumbnail">
-        {{-- Dynamic: thumbnail image from controller --}}
-        {{-- style="background-image: url('{{ $hero['thumbnail_url'] ?? '' }}')" --}}
         <div class="hero__thumbnail-play">
             <div class="hero__thumbnail-play-btn">
                 <svg viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
@@ -59,7 +53,6 @@
         </div>
     </div>
 
-    {{-- Partner logos grid â€” dynamic from controller --}}
     <div class="intro__logos-grid">
         @php
             $logos = $logos ?? [
@@ -75,8 +68,6 @@
         @endphp
         @foreach($logos as $logo)
             <div class="intro__logo-cell">
-                {{-- Dynamic: replace with <img> tag when logo images are available --}}
-                {{-- <img src="{{ $logo['image_url'] }}" alt="{{ $logo['name'] }}"> --}}
                 <span class="intro__logo-cell-text">{{ $logo['name'] }}</span>
             </div>
         @endforeach
@@ -104,7 +95,6 @@
         </div>
     </div>
 
-    {{-- Projects grid â€” dynamic from controller --}}
     <div class="projects-grid">
         @php
             $projects = $projects ?? [
@@ -117,14 +107,8 @@
             ];
         @endphp
         @foreach($projects as $index => $project)
-            <a href="/projects/{{ $project['slug'] }}"
-               class="project-card project-card--{{ $index + 1 }}"
-               {{-- Dynamic: set bg image when available --}}
-               {{-- style="background-image: url('{{ $project['image_url'] ?? '' }}')" --}}
-            >
-                <div class="project-card__image"
-                    {{-- style="background-image: url('{{ $project['image_url'] ?? '' }}')" --}}
-                ></div>
+            <a href="/projects/{{ $project['slug'] }}" class="project-card project-card--{{ $index + 1 }}">
+                <div class="project-card__image"></div>
                 <div class="project-card__overlay"></div>
                 <div class="project-card__info">
                     <h3 class="project-card__title">{{ $project['title'] }}</h3>
@@ -139,12 +123,7 @@
 </section>
 
 
-<!-- ================================================================
-     AGENCY SECTION (full-screen)
-================================================================ -->
-<section id="agency-section"
-    {{-- Dynamic bg image: style="background-image: url('{{ $agency['bg_image'] ?? '' }}')" --}}
->
+<section id="agency-section">
     <div class="agency__content">
         <div class="agency__brand">
             <div class="agency__brand-icon">
@@ -193,7 +172,6 @@
         </div>
     </div>
 
-    {{-- Services list â€” dynamic from controller --}}
     <div class="services-list">
         @php
             $services = $services ?? [
@@ -222,9 +200,7 @@
         @endphp
         @foreach($services as $index => $service)
             <div class="service-item service-item--{{ $index + 1 }} {{ $service['reverse'] ? 'service-item--reverse' : '' }}">
-                <div class="service-item__image"
-                    {{-- style="background-image: url('{{ $service['image_url'] }}')" --}}
-                ></div>
+                <div class="service-item__image"></div>
                 <div class="service-item__body">
                     <h3 class="service-item__title">{{ $service['title'] }}</h3>
                     <p class="service-item__desc">{{ $service['description'] }}</p>
@@ -260,12 +236,8 @@
         </div>
     </div>
 
-    <!-- Bento grid -->
     <div class="why-us-bento">
-
-        <!-- Cell 1: Large portrait / image -->
         <div class="bento-cell bento-cell--image bento-cell--1">
-            {{-- Dynamic image: style="background-image: url('{{ $whyUs['image1'] ?? '' }}')" --}}
             <div class="bento-cell__brand-badge">
                 <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="2">
                     <circle cx="8" cy="8" r="5"/><circle cx="8" cy="8" r="2"/>
@@ -274,7 +246,6 @@
             </div>
         </div>
 
-        <!-- Cell 2: Text card â€” Fast Turnaround -->
         <div class="bento-cell bento-cell--dark bento-cell--2">
             <div class="bento-cell__clock"></div>
             <h3 class="bento-cell__heading">
@@ -282,17 +253,8 @@
             </h3>
         </div>
 
-        <!-- Cell 3: Portrait / image -->
-        <div class="bento-cell bento-cell--image bento-cell--3">
-            {{-- Dynamic image: style="background-image: url('{{ $whyUs['image2'] ?? '' }}')" --}}
-        </div>
-
-        <!-- Cell 4: Large bottom image (camera) -->
-        <div class="bento-cell bento-cell--image bento-cell--4">
-            {{-- Dynamic image: style="background-image: url('{{ $whyUs['image3'] ?? '' }}')" --}}
-        </div>
-
-        <!-- Cell 5: Online/availability card -->
+        <div class="bento-cell bento-cell--image bento-cell--3"></div>
+        <div class="bento-cell bento-cell--image bento-cell--4"></div>
         <div class="bento-cell bento-cell--5" style="display:flex;flex-direction:column;justify-content:flex-end;">
             <div class="online-badge">Online</div>
             <p style="font-size:13px;color:#555;line-height:1.5;">
@@ -300,7 +262,6 @@
             </p>
         </div>
 
-        <!-- Cell 6: Quote card -->
         <div class="bento-cell bento-cell--6" style="display:flex;flex-direction:column;justify-content:flex-end;">
             <p class="quote-text">
                 "{{ $whyUs['quote'] ?? "At Dream Capture, our goal is simple â€” to turn ideas into visuals that move people. Every project is a chance to tell a story worth remembering." }}"
@@ -332,7 +293,6 @@
         </div>
     </div>
 
-    {{-- Testimonials slider â€” dynamic from controller --}}
     <div class="testimonials-slider">
         @php
             $testimonials = $testimonials ?? [
@@ -365,9 +325,7 @@
 
         @foreach($testimonials as $index => $testimonial)
             <div class="testimonial-card {{ $index === 0 ? 'active' : '' }}" data-testimonial-index="{{ $index }}">
-                <div class="testimonial-card__photo {{ $testimonial['photo_class'] }}"
-                    {{-- style="background-image: url('{{ $testimonial['photo_url'] ?? '' }}')" --}}
-                ></div>
+                <div class="testimonial-card__photo {{ $testimonial['photo_class'] }}"></div>
                 <div class="testimonial-card__body">
                     <div>
                         <div class="testimonial-card__metric">{{ $testimonial['metric'] }}</div>
@@ -379,7 +337,6 @@
                             <div class="testimonial-card__author-name">{{ $testimonial['name'] }}</div>
                             <div class="testimonial-card__author-role">{{ $testimonial['role'] }}</div>
                         </div>
-                        {{-- Navigation arrows only on last card in loop but controlled by JS --}}
                         @if($index === 0)
                             <div class="testimonial-card__nav">
                                 <button class="testimonial-card__nav-btn" id="testimonial-prev" aria-label="Previous">
@@ -419,12 +376,7 @@
     </div>
 
     <div class="faq-layout">
-        <!-- Left side image -->
-        <div class="faq-image"
-            {{-- style="background-image: url('{{ $faqImage ?? '' }}')" --}}
-        ></div>
-
-        <!-- Right side accordion -->
+        <div class="faq-image"></div>
         <div class="faq-list">
             @php
                 $faqs = $faqs ?? [
@@ -473,9 +425,7 @@
 </section>
 
 
-<section id="cta-section"
-    {{-- Dynamic bg image: style="background-image: url('{{ $cta['bg_image'] ?? '' }}')" --}}
->
+<section id="cta-section">
     <div class="cta__content">
         <span class="cta__label">{{ $cta['label'] ?? 'Lets Work Together' }}</span>
         <h2 class="cta__heading">

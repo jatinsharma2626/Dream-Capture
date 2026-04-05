@@ -11,12 +11,10 @@
 <section id="services-hero-section">
     <div class="services-hero__grid">
 
-        <!-- Left: section label -->
         <div class="services-hero__label">
             <span class="section-label">Our Services</span>
         </div>
 
-        <!-- Center: heading + subtitle -->
         <div class="services-hero__center">
             <h1 class="services-hero__heading">
                 {{ $hero['heading'] ?? 'What We Offer' }}
@@ -26,7 +24,6 @@
             </p>
         </div>
 
-        <!-- Right: scroll down -->
         <div class="services-hero__scroll">
             Scroll Down
             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
@@ -81,14 +78,9 @@
     @foreach($services as $index => $service)
         <div class="service-row service-row--{{ $index + 1 }} {{ $service['reverse'] ? 'service-row--reverse' : '' }}">
 
-            <!-- Image side -->
             <div class="service-row__image-wrap">
-                <div class="service-row__image"
-                    {{-- style="background-image: url('{{ $service['image_url'] }}')" --}}
-                ></div>
+                <div class="service-row__image"></div>
             </div>
-
-            <!-- Content side -->
             <div class="service-row__content">
                 <div>
                     <div class="service-row__number">{{ $service['number'] }}</div>
@@ -129,7 +121,6 @@
         </div>
     </div>
 
-    {{-- Process steps â€” dynamic from controller --}}
     <div class="process-steps">
         @php
             $processSteps = $processSteps ?? [
@@ -187,9 +178,7 @@
 </section>
 
 
-<section id="cta-section"
-    {{-- style="background-image: url('{{ $cta['bg_image'] ?? '' }}')" --}}
->
+<section id="cta-section">
     <div class="cta__content">
         <span class="cta__label">{{ $cta['label'] ?? 'Lets Work Together' }}</span>
         <h2 class="cta__heading">

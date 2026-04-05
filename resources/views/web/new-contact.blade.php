@@ -11,12 +11,10 @@
 <section id="contact-hero-section">
     <div class="contact-hero__grid">
 
-        <!-- Left: section label -->
         <div>
             <span class="section-label">Contact Us</span>
         </div>
 
-        <!-- Center: heading + subtitle -->
         <div>
             <h1 class="contact-hero__heading">
                 {{ $hero['heading'] ?? "Let's Connect" }}
@@ -26,7 +24,6 @@
             </p>
         </div>
 
-        <!-- Right: scroll down -->
         <div class="contact-hero__scroll">
             Scroll Down
             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
@@ -42,17 +39,11 @@
 <section id="contact-form-section">
     <div class="contact-layout">
 
-        <!-- Left: cinematic image -->
-        <div class="contact-layout__image"
-            {{-- style="background-image: url('{{ $contact['image_url'] ?? '' }}')" --}}
-        ></div>
-
-        <!-- Right: contact form -->
+        <div class="contact-layout__image"></div>
         <div class="contact-layout__form">
             <form method="POST" action="{{ route('contact.submit') }}" class="form-fields">
                 @csrf
 
-                {{-- Name field --}}
                 <div class="form-field">
                     <label class="form-field__label" for="contact-name">Your name:</label>
                     <input
@@ -66,7 +57,6 @@
                     >
                 </div>
 
-                {{-- Email field --}}
                 <div class="form-field">
                     <label class="form-field__label" for="contact-email">Email Address</label>
                     <input
@@ -80,7 +70,6 @@
                     >
                 </div>
 
-                {{-- Service select --}}
                 <div class="form-field">
                     <label class="form-field__label" for="contact-service">Select Services</label>
                     <div class="form-field__select-wrap">
@@ -113,7 +102,6 @@
                     </div>
                 </div>
 
-                {{-- Message field --}}
                 <div class="form-field" style="border-bottom: none;">
                     <label class="form-field__label" for="contact-message">Message</label>
                     <textarea
@@ -125,7 +113,6 @@
                     >{{ old('message') }}</textarea>
                 </div>
 
-                {{-- Submit --}}
                 <button type="submit" class="form-submit-btn">Submit</button>
 
             </form>
@@ -136,11 +123,6 @@
 
 
 <div id="contact-map-section">
-    {{--
-        REPLACE the src below with your actual Google Maps embed URL.
-        To get one: Google Maps → Share → Embed a map → Copy HTML → grab the src URL.
-        Example: https://www.google.com/maps/embed?pb=...
-    --}}
     <iframe
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9738.29839684702!2d4.870740!3d52.369416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c609d4c8e1d893%3A0xb40d500b3a9d6f2f!2sAmsterdam%2C%20Netherlands!5e0!3m2!1sen!2sus!4v1600000000000"
         allowfullscreen=""
@@ -154,7 +136,6 @@
 <section id="contact-info-section">
     <div class="contact-info-grid">
 
-        <!-- Card 1: Contact details -->
         <div class="info-card">
             <div class="info-card__title">Contact us</div>
             <ul class="contact-details-list">
@@ -189,7 +170,6 @@
             </ul>
         </div>
 
-        <!-- Card 2: Social links -->
         <div class="info-card">
             <div class="info-card__title">Follow us on</div>
             <ul class="social-links-list">
@@ -214,15 +194,11 @@
             </ul>
         </div>
 
-        <!-- Card 3: Visit our office -->
         <div class="info-card office-card">
             <div class="office-card__header">
                 <div class="info-card__title">Visit our Office</div>
             </div>
-            <div class="office-card__image"
-                {{-- style="background-image: url('{{ $officeImage ?? '' }}')" --}}
-            >
-                {{-- CSS globe visual — replace with real office/globe image --}}
+            <div class="office-card__image">
                 <div class="office-card__globe"></div>
             </div>
         </div>
@@ -253,12 +229,7 @@
     </div>
 
     <div class="faq-layout">
-        <!-- Left image -->
-        <div class="faq-image"
-            {{-- style="background-image: url('{{ $faqImage ?? '' }}')" --}}
-        ></div>
-
-        <!-- Right accordion -->
+        <div class="faq-image"></div>
         <div class="faq-list">
             @php
                 $faqs = $faqs ?? [

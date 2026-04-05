@@ -11,12 +11,10 @@
 <section id="blog-hero-section">
     <div class="blog-hero__grid">
 
-        <!-- Left: section label -->
         <div class="blog-hero__label">
             <span class="section-label">News &amp; Articles</span>
         </div>
 
-        <!-- Center: heading + subtitle -->
         <div>
             <h1 class="blog-hero__heading">
                 {{ $hero['heading'] ?? 'Latest News' }}
@@ -26,7 +24,6 @@
             </p>
         </div>
 
-        <!-- Right: scroll down -->
         <div class="blog-hero__scroll">
             Scroll Down
             <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
@@ -54,12 +51,7 @@
 <section id="featured-post-section">
     <a href="/blogs/{{ $featuredPost['slug'] }}" class="featured-post">
 
-        <!-- Left: image -->
-        <div class="featured-post__image"
-            {{-- style="background-image: url('{{ $featuredPost['image_url'] }}')" --}}
-        ></div>
-
-        <!-- Right: content -->
+        <div class="featured-post__image"></div>
         <div class="featured-post__content">
             <div>
                 <h2 class="featured-post__title">{{ $featuredPost['title'] }}</h2>
@@ -168,11 +160,8 @@
                 class="blog-card blog-card--{{ $index + 1 }} {{ !$post['has_image'] ? 'blog-card--no-image' : '' }}"
                 data-category="{{ \Str::slug($post['category']) }}"
             >
-                {{-- Image (only if post has one) --}}
                 @if($post['has_image'])
-                    <div class="blog-card__image"
-                        {{-- style="background-image: url('{{ $post['image_url'] }}')" --}}
-                    ></div>
+                    <div class="blog-card__image"></div>
                 @endif
 
                 <div class="blog-card__body">
