@@ -43,16 +43,6 @@
         </div>
     </div>
 
-    <div class="about-hero__scroll-bar">
-        <div class="about-hero__scroll-hint">
-            Scroll Down
-            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                <line x1="7" y1="1" x2="7" y2="13"/>
-                <polyline points="3,9 7,13 11,9"/>
-            </svg>
-        </div>
-    </div>
-
 </section>
 
 <div id="about-hero-image"></div>

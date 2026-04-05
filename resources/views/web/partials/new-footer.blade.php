@@ -48,5 +48,7 @@
         </div>
     </div>
 
-    <div class="footer__brand-name">Dream Capture</div>
+    <div class="footer__brand-name">
+        <span class="footer__brand-text">Dream Capture</span>
+    </div>
 </footer>
