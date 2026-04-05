@@ -101,7 +101,7 @@
 }
 
 .featured-project__image {
-    background-image: linear-gradient(160deg, #0c2639, #145878, #1f9487, #081b28);
+    background-image: linear-gradient(160deg, #081b2a, #0b3550, #0d5656, #05141d);
     background-size: cover;
     background-position: center;
 }
@@ -275,14 +275,14 @@
     color: rgba(245, 252, 255, 0.76);
 }
 
-.project-showcase-card--1 .project-showcase-card__image { background-image: linear-gradient(160deg, #103347, #14705f, #091d2a); }
-.project-showcase-card--2 .project-showcase-card__image { background-image: linear-gradient(160deg, #081c2d, #0f3f67, #091523); }
-.project-showcase-card--3 .project-showcase-card__image { background-image: linear-gradient(160deg, #12253c, #17798b, #071a29); }
-.project-showcase-card--4 .project-showcase-card__image { background-image: linear-gradient(160deg, #0c2a26, #0f6f5f, #071b19); }
-.project-showcase-card--5 .project-showcase-card__image { background-image: linear-gradient(160deg, #10263c, #14617b, #071521); }
-.project-showcase-card--6 .project-showcase-card__image { background-image: linear-gradient(160deg, #123642, #24817c, #0a202b); }
-.project-showcase-card--7 .project-showcase-card__image { background-image: linear-gradient(160deg, #0e2437, #1a8a98, #081823); }
-.project-showcase-card--8 .project-showcase-card__image { background-image: linear-gradient(160deg, #0d3040, #0f5573, #091c2a); }
+.project-showcase-card--1 .project-showcase-card__image { background-image: linear-gradient(160deg, #0b2634, #0d5547, #06141d); }
+.project-showcase-card--2 .project-showcase-card__image { background-image: linear-gradient(160deg, #061523, #0a3150, #05101a); }
+.project-showcase-card--3 .project-showcase-card__image { background-image: linear-gradient(160deg, #0b1d2f, #0f5660, #06131e); }
+.project-showcase-card--4 .project-showcase-card__image { background-image: linear-gradient(160deg, #081d1a, #0b5042, #05110f); }
+.project-showcase-card--5 .project-showcase-card__image { background-image: linear-gradient(160deg, #091a2b, #0d4860, #051018); }
+.project-showcase-card--6 .project-showcase-card__image { background-image: linear-gradient(160deg, #0c2531, #145c59, #06161e); }
+.project-showcase-card--7 .project-showcase-card__image { background-image: linear-gradient(160deg, #081a28, #12616b, #05111a); }
+.project-showcase-card--8 .project-showcase-card__image { background-image: linear-gradient(160deg, #0a2533, #0c4157, #06151e); }
 
 /* ============================================================
    PROCESS

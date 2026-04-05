@@ -2,16 +2,16 @@
    CSS VARIABLES / DESIGN TOKENS
 ============================================================ */
 :root {
-    --color-bg:          #04131d;
-    --color-bg-card:     #0a2331;
-    --color-bg-card-alt: #103246;
-    --color-text:        #f5fcff;
-    --color-text-muted:  #89a8b7;
-    --color-accent:      #22c7bb;
-    --color-accent-dark: #159187;
-    --color-accent-soft: rgba(34, 199, 187, 0.14);
-    --color-accent-blue: #2e86d1;
-    --color-border:      rgba(112, 167, 190, 0.22);
+    --color-bg:          #020b12;
+    --color-bg-card:     #071722;
+    --color-bg-card-alt: #0b2331;
+    --color-text:        #f3fbff;
+    --color-text-muted:  #7694a3;
+    --color-accent:      #1aa79d;
+    --color-accent-dark: #11716b;
+    --color-accent-soft: rgba(26, 167, 157, 0.12);
+    --color-accent-blue: #1c5f96;
+    --color-border:      rgba(88, 136, 156, 0.2);
     --font-family:       'Space Grotesk', sans-serif;
     --transition:        0.3s ease;
     --radius-btn:        100px;
@@ -27,9 +27,9 @@ body  {
     font-family: var(--font-family);
     background-color: var(--color-bg);
     background-image:
-        radial-gradient(circle at top left, rgba(34, 199, 187, 0.16), transparent 34%),
-        radial-gradient(circle at top right, rgba(46, 134, 209, 0.16), transparent 30%),
-        linear-gradient(180deg, #061a27 0%, #04131d 45%, #031018 100%);
+        radial-gradient(circle at top left, rgba(26, 167, 157, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(28, 95, 150, 0.12), transparent 28%),
+        linear-gradient(180deg, #04111a 0%, #020b12 45%, #01070d 100%);
     color: var(--color-text);
     line-height: 1.5;
     overflow-x: hidden;
@@ -37,7 +37,7 @@ body  {
 img  { display: block; max-width: 100%; }
 a    { text-decoration: none; color: inherit; }
 ul   { list-style: none; }
-::selection { background: rgba(34, 199, 187, 0.28); color: #fff; }
+::selection { background: rgba(26, 167, 157, 0.26); color: #fff; }
 
 /* ============================================================
    UTILITY
@@ -47,7 +47,7 @@ ul   { list-style: none; }
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #8fded7;
+    color: #79c8c2;
 }
 
 .scroll-3d-reveal {
@@ -69,7 +69,7 @@ ul   { list-style: none; }
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-blue) 100%);
+    background: linear-gradient(135deg, #1aa79d 0%, #1c5f96 100%);
     color: #031118;
     font-size: 12px;
     font-weight: 700;
@@ -77,14 +77,14 @@ ul   { list-style: none; }
     text-transform: uppercase;
     padding: 6px 6px 6px 20px;
     border-radius: var(--radius-btn);
-    box-shadow: 0 14px 40px rgba(17, 111, 132, 0.28);
+    box-shadow: 0 14px 40px rgba(8, 51, 74, 0.34);
     transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
     white-space: nowrap;
 }
 .btn-primary:hover {
     filter: brightness(1.06);
     transform: translateY(-1px);
-    box-shadow: 0 18px 44px rgba(17, 111, 132, 0.34);
+    box-shadow: 0 18px 44px rgba(8, 51, 74, 0.4);
 }
 .btn-primary .btn-arrow {
     width: 36px; height: 36px;
@@ -111,10 +111,10 @@ ul   { list-style: none; }
     transition: background-color var(--transition);
 }
 #navbar.scrolled {
-    background-color: rgba(4, 19, 29, 0.84);
+    background-color: rgba(2, 11, 18, 0.88);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(112, 167, 190, 0.12);
+    border-bottom: 1px solid rgba(88, 136, 156, 0.14);
 }
 .navbar__logo { display:flex; align-items:center; }
 .navbar__logo-frame {
@@ -125,7 +125,7 @@ ul   { list-style: none; }
     display:flex;
     align-items:center;
     justify-content:center;
-    background: linear-gradient(145deg, #12384d, #081b27);
+    background: linear-gradient(145deg, #0d2a39, #05121a);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
     flex-shrink:0;
 }
@@ -165,9 +165,9 @@ ul   { list-style: none; }
 #nav-overlay {
     position:fixed; inset:0; z-index:1001;
     background:
-        radial-gradient(circle at top left, rgba(34, 199, 187, 0.18), transparent 28%),
-        radial-gradient(circle at right center, rgba(46, 134, 209, 0.16), transparent 26%),
-        rgba(4, 19, 29, 0.97);
+        radial-gradient(circle at top left, rgba(26, 167, 157, 0.16), transparent 26%),
+        radial-gradient(circle at right center, rgba(28, 95, 150, 0.14), transparent 24%),
+        rgba(2, 11, 18, 0.975);
     display:none; flex-direction:column;
     align-items:center; justify-content:center; gap:32px;
 }
@@ -249,7 +249,7 @@ ul   { list-style: none; }
     aspect-ratio: 1;
     border-radius: var(--radius-card);
     overflow: hidden;
-    background-image: linear-gradient(150deg, #12384d, #0d6a72, #0b3d53, #081b27);
+    background-image: linear-gradient(150deg, #0d2734, #0d4950, #082634, #040f17);
     background-size: cover; background-position: center;
     border: 1px solid var(--color-border);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
@@ -310,7 +310,7 @@ ul   { list-style: none; }
 .footer__brand-image {
     width:100%; max-width:340px; aspect-ratio:4/3;
     border-radius:var(--radius-card); overflow:hidden;
-    background-image:linear-gradient(160deg,#0e2f43,#14746b,#0d4259,#071824);
+    background-image:linear-gradient(160deg,#0b2433,#0d4d4f,#082734,#04111a);
     background-size:cover; background-position:center;
     border: 1px solid var(--color-border);
 }

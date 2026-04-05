@@ -92,7 +92,7 @@
     aspect-ratio: 16/7;
     border-radius: var(--radius-card);
     overflow: hidden;
-    background-image: linear-gradient(160deg, #0c2232, #0f4c67, #16817d, #0a2130);
+    background-image: linear-gradient(160deg, #071826, #0b3550, #0d5354, #06141e);
     background-size: cover;
     background-position: center;
 }
@@ -156,8 +156,8 @@
     background-size: cover;
     background-position: center;
 }
-.story-image--1 { background-image: linear-gradient(160deg, #103447, #177277, #091d2a); }
-.story-image--2 { background-image: linear-gradient(160deg, #091c2d, #11507b, #06141d); }
+.story-image--1 { background-image: linear-gradient(160deg, #0c2735, #0e5557, #061520); }
+.story-image--2 { background-image: linear-gradient(160deg, #071826, #0c3958, #051019); }
 
 /* ============================================================
    TEAM SECTION
@@ -188,10 +188,10 @@
     background-size: cover;
     background-position: center top;
 }
-.team-card__photo--1 { background-image: linear-gradient(170deg, #0f3244, #15756f, #0a2230); }
-.team-card__photo--2 { background-image: linear-gradient(170deg, #102a42, #2b7cc6, #091a2a); }
-.team-card__photo--3 { background-image: linear-gradient(170deg, #133746, #22a097, #0c2430); }
-.team-card__photo--4 { background-image: linear-gradient(170deg, #0c2c37, #0f666c, #081b22); }
+.team-card__photo--1 { background-image: linear-gradient(170deg, #0b2534, #0e5750, #061720); }
+.team-card__photo--2 { background-image: linear-gradient(170deg, #0a1f31, #1a507b, #06131f); }
+.team-card__photo--3 { background-image: linear-gradient(170deg, #0c2935, #16736b, #071822); }
+.team-card__photo--4 { background-image: linear-gradient(170deg, #091f28, #0d504e, #051219); }
 
 .team-card__body {
     padding: 28px 24px;
@@ -246,7 +246,7 @@
     aspect-ratio: 16/7;
     position: relative;
     overflow: hidden;
-    background-image: linear-gradient(160deg, #0a2131, #0f4c69, #16817d, #081b28);
+    background-image: linear-gradient(160deg, #071826, #0b3650, #0d5052, #05141d);
     background-size: cover;
     background-position: center;
 }

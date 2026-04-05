@@ -11,7 +11,7 @@
     flex-direction: column;
     justify-content: flex-end;
     padding: 48px 48px 40px;
-    background-image: linear-gradient(135deg, #071a29 0%, #0d3550 28%, #0e6b72 62%, #082233 100%);
+    background-image: linear-gradient(135deg, #04111a 0%, #0a2436 28%, #0a484d 62%, #051521 100%);
     background-size: cover;
     background-position: center;
 }
@@ -64,7 +64,7 @@
     width: 260px; height: 195px;
     border-radius: 14px;
     overflow: hidden;
-    background-image: linear-gradient(145deg, #13374c, #0f7374, #0b2b3f);
+    background-image: linear-gradient(145deg, #0b2535, #0c5050, #071a27);
     background-size: cover;
     background-position: center;
     border: 1px solid rgba(143, 222, 215, 0.24);
@@ -172,7 +172,7 @@
     background-size: cover;
     background-position: center;
     transition: transform 0.5s ease;
-    background-image: linear-gradient(160deg, #0c2f3f, #116d72, #0a2131);
+    background-image: linear-gradient(160deg, #0a2533, #0d4b50, #071723);
 }
 .project-card:hover .project-card__image { transform: scale(1.04); }
 
@@ -225,12 +225,12 @@
     border-radius: 100px;
 }
 
-.project-card--1 .project-card__image { background-image: linear-gradient(160deg, #103347, #14705f, #091d2a); }
-.project-card--2 .project-card__image { background-image: linear-gradient(160deg, #081c2d, #0f3f67, #091523); }
-.project-card--3 .project-card__image { background-image: linear-gradient(160deg, #12253c, #17798b, #071a29); }
-.project-card--4 .project-card__image { background-image: linear-gradient(160deg, #0c2a26, #0f6f5f, #071b19); }
-.project-card--5 .project-card__image { background-image: linear-gradient(160deg, #10263c, #14617b, #071521); }
-.project-card--6 .project-card__image { background-image: linear-gradient(160deg, #123642, #24817c, #0a202b); }
+.project-card--1 .project-card__image { background-image: linear-gradient(160deg, #0b2736, #0e4f44, #06141d); }
+.project-card--2 .project-card__image { background-image: linear-gradient(160deg, #061523, #0a2f4f, #05101a); }
+.project-card--3 .project-card__image { background-image: linear-gradient(160deg, #0c1b2e, #105764, #061321); }
+.project-card--4 .project-card__image { background-image: linear-gradient(160deg, #081d1b, #0a4f45, #051210); }
+.project-card--5 .project-card__image { background-image: linear-gradient(160deg, #0a1b2d, #0f4860, #06111a); }
+.project-card--6 .project-card__image { background-image: linear-gradient(160deg, #0d2633, #16615d, #071720); }
 
 /* ============================================================
    AGENCY SECTION
@@ -243,7 +243,7 @@
     text-align: center;
     padding: 80px 48px;
     overflow: hidden;
-    background-image: linear-gradient(135deg, #071a29, #0d3351, #0d6670, #081e2e);
+    background-image: linear-gradient(135deg, #04111a, #0a2032, #0a444b, #05131f);
     background-size: cover; background-position: center;
 }
 
@@ -315,9 +315,9 @@
     background-position: center;
 }
 
-.service-item--1 .service-item__image { background-image: linear-gradient(160deg, #0c2d31, #0f6f5f, #081b22); }
-.service-item--2 .service-item__image { background-image: linear-gradient(160deg, #0a1e30, #13507c, #08141f); }
-.service-item--3 .service-item__image { background-image: linear-gradient(160deg, #123447, #157f89, #081b2a); }
+.service-item--1 .service-item__image { background-image: linear-gradient(160deg, #081f22, #0a4e43, #051214); }
+.service-item--2 .service-item__image { background-image: linear-gradient(160deg, #071726, #0d3758, #05101a); }
+.service-item--3 .service-item__image { background-image: linear-gradient(160deg, #0a2432, #0f5f66, #06141e); }
 
 .service-item__body {
     display: flex; flex-direction: column; gap: 20px;
@@ -370,7 +370,7 @@
     padding: 30px;
 }
 
-.bento-cell--1 { background-image: linear-gradient(135deg, #0d2f43, #177278, #0a2031); background-size: cover; }
+.bento-cell--1 { background-image: linear-gradient(135deg, #0a2534, #0f5255, #071824); background-size: cover; }
 .bento-cell--2 .bento-cell__clock {
     width: 100px; height: 100px;
     border: 2px solid rgba(143, 222, 215, 0.22); border-radius: 50%;
@@ -384,8 +384,8 @@
     width: 2px; height: 30px; background: rgba(143, 222, 215, 0.36);
     transform-origin: bottom center; transform: translateX(-50%);
 }
-.bento-cell--3 { background-image: linear-gradient(135deg, #0c2420, #127660, #061915); background-size: cover; }
-.bento-cell--4 { background-image: linear-gradient(135deg, #091f31, #0d4768, #06141f); background-size: cover; }
+.bento-cell--3 { background-image: linear-gradient(135deg, #081b18, #0d5444, #04100d); background-size: cover; }
+.bento-cell--4 { background-image: linear-gradient(135deg, #071726, #0b3550, #05101a); background-size: cover; }
 .bento-cell--5 { background-color: rgba(11, 29, 41, 0.94); padding: 28px; }
 .bento-cell--6 { background-color: rgba(6, 22, 32, 0.96); padding: 28px; }
 
@@ -444,9 +444,9 @@
     background-size: cover;
     background-position: center top;
 }
-.testimonial-card__photo--1 { background-image: linear-gradient(170deg, #0f3244, #177377, #0b2230); }
-.testimonial-card__photo--2 { background-image: linear-gradient(170deg, #12304b, #2d86d1, #0a1c2c); }
-.testimonial-card__photo--3 { background-image: linear-gradient(170deg, #0d2f39, #20a394, #081e27); }
+.testimonial-card__photo--1 { background-image: linear-gradient(170deg, #0b2534, #0f5153, #071722); }
+.testimonial-card__photo--2 { background-image: linear-gradient(170deg, #0b2235, #1b5683, #06141f); }
+.testimonial-card__photo--3 { background-image: linear-gradient(170deg, #0a242c, #168074, #06161d); }
 
 .testimonial-card__body {
     padding: 60px;
@@ -501,7 +501,7 @@
     text-align: center;
     padding: 80px 48px;
     overflow: hidden;
-    background-image: linear-gradient(160deg, #081a29, #0e3753, #0e6a72, #071b29);
+    background-image: linear-gradient(160deg, #04111a, #0a2335, #0b464c, #05131e);
     background-size: cover; background-position: center;
 }
 #cta-section::before {

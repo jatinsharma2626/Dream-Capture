@@ -76,10 +76,10 @@
 }
 .service-row:hover .service-row__image { transform: scale(1.03); }
 
-.service-row--1 .service-row__image { background-image: linear-gradient(160deg, #0d2d3f, #13716f, #081b28); }
-.service-row--2 .service-row__image { background-image: linear-gradient(160deg, #123542, #1e7d86, #0a202b); }
-.service-row--3 .service-row__image { background-image: linear-gradient(160deg, #0a1f31, #12507c, #08131d); }
-.service-row--4 .service-row__image { background-image: linear-gradient(160deg, #0d2837, #146a6a, #071820); }
+.service-row--1 .service-row__image { background-image: linear-gradient(160deg, #0a2533, #0d5452, #061520); }
+.service-row--2 .service-row__image { background-image: linear-gradient(160deg, #0e2732, #125e63, #07171d); }
+.service-row--3 .service-row__image { background-image: linear-gradient(160deg, #071826, #0d3655, #051019); }
+.service-row--4 .service-row__image { background-image: linear-gradient(160deg, #091d29, #0d4c49, #051218); }
 
 .service-row__content {
     display: flex;
@@ -252,7 +252,7 @@
     text-align: center;
     padding: 80px 48px;
     overflow: hidden;
-    background-image: linear-gradient(160deg, #081a29, #0d3550, #0d6b72, #071a28);
+    background-image: linear-gradient(160deg, #04111a, #0a2233, #0b474c, #05131d);
     background-size: cover; background-position: center;
 }
 #cta-section::before {
