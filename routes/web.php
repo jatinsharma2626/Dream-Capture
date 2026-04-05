@@ -1,70 +1,71 @@
 <?php
 
-
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Web\HomeController;
+use App\Http\Controllers\Web\AboutController;
+use App\Http\Controllers\Web\ServicesController;
+use App\Http\Controllers\Web\BlogController;
+use App\Http\Controllers\Web\ContactController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
+/* ---------------------------------------------------------------
+   Old index (kept for backward compatibility)
+--------------------------------------------------------------- */
+Route::get('/old-home', function () {
     return view('web.index');
 });
 
+/* ---------------------------------------------------------------
+   New pages — controller-based
+--------------------------------------------------------------- */
+Route::get('/',     [HomeController::class,     'index'])->name('new-home');
+Route::get('/about',    [AboutController::class,    'index'])->name('new-about');
+Route::get('/services', [ServicesController::class, 'index'])->name('new-services');
+Route::get('/blog',     [BlogController::class,     'index'])->name('new-blog');
+Route::get('/contact',  [ContactController::class,  'index'])->name('new-contact');
+Route::post('/contact', [ContactController::class,  'submit'])->name('contact.submit');
+
 Route::redirect('/index.html', '/');
 
-Route::get('/about', function () {
+Route::get('/old-about', function () {
     return view('web.about');
 });
 
-Route::get('/about-us', function () {
+Route::get('/old-about-us', function () {
     return view('web.about');
 });
 
-Route::get('/about-us.html', function () {
-    return view('web.about');
-});
 
-Route::get('/blog', function () {
+
+Route::get('/old-blog', function () {
     return view('web.blog');
 });
 
-Route::get('/blog.html', function () {
+
+
+Route::get('/old-blogs', function () {
     return view('web.blog');
 });
 
-Route::get('/blogs', function () {
-    return view('web.blog');
-});
 
-Route::get('/blogs.html', function () {
-    return view('web.blog');
-});
-
-Route::get('/projects', function () {
+Route::get('/old-projects', function () {
     return view('web.projects');
 });
 
-Route::get('/projects.html', function () {
-    return view('web.projects');
-});
 
-Route::get('/services', function () {
+Route::get('/old-services', function () {
     return view('web.services');
 });
 
-Route::get('/services.html', function () {
-    return view('web.services');
-});
 
-Route::get('/contact', function () {
+Route::get('/old-contact', function () {
     return view('web.contact');
 });
 
-Route::get('/contact-us', function () {
+Route::get('/old-contact-us', function () {
     return view('web.contact');
 });
 
-Route::get('/contact-us.html', function () {
-    return view('web.contact');
-});
 
 // Route::get('/dashboard', function () {
 //     return view('dashboard');
