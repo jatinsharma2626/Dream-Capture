@@ -16,13 +16,9 @@
 
 <header id="navbar">
     <a href="/" class="navbar__logo">
-        <div class="navbar__logo-icon">
-            <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="8" cy="8" r="5"/>
-                <circle cx="8" cy="8" r="2"/>
-            </svg>
-        </div>
-        <span class="navbar__logo-text">Dream Capture</span>
+        <span class="navbar__logo-frame">
+            <img src="{{ asset('web/dc-logo.jpeg') }}" alt="Dream Capture" class="navbar__logo-image">
+        </span>
     </a>
 
     <button class="navbar__menu-btn" id="menu-open-btn" aria-label="Open menu">

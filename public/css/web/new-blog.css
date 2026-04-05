@@ -7,8 +7,8 @@
     font-size: 11px;
     font-weight: 500;
     color: #fff;
-    background-color: #2a2a2a;
-    border: 1px solid #333;
+    background-color: rgba(16, 50, 70, 0.88);
+    border: 1px solid rgba(143, 222, 215, 0.18);
     padding: 6px 14px;
     border-radius: 100px;
     white-space: nowrap;
@@ -76,13 +76,14 @@
     border-radius: var(--radius-card);
     overflow: hidden;
     min-height: 460px;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
 }
 
 .featured-post__image {
     background-size: cover;
     background-position: center;
     transition: transform 0.6s ease;
-    background-image: linear-gradient(160deg, #0a0a1a, #1a1030, #2d1505, #0a0508);
+    background-image: linear-gradient(160deg, #0b2233, #0f4c69, #17817e, #081925);
 }
 .featured-post:hover .featured-post__image { transform: scale(1.03); }
 
@@ -148,7 +149,7 @@
     font-weight: 500;
     color: #fff;
     background-color: transparent;
-    border: 1px solid #333;
+    border: 1px solid rgba(143, 222, 215, 0.18);
     padding: 9px 18px;
     border-radius: 100px;
     cursor: pointer;
@@ -156,11 +157,11 @@
     transition: background-color var(--transition), border-color var(--transition);
     white-space: nowrap;
 }
-.filter__btn:hover { border-color: #666; }
+.filter__btn:hover { border-color: var(--color-accent); }
 .filter__btn.active {
-    background-color: #fff;
-    border-color: #fff;
-    color: #000;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-blue) 100%);
+    border-color: transparent;
+    color: #031118;
 }
 
 /* ============================================================
@@ -182,10 +183,11 @@
     background-color: var(--color-bg-card);
     border-radius: var(--radius-card);
     overflow: hidden;
-    transition: background-color var(--transition);
+    border: 1px solid rgba(143, 222, 215, 0.14);
+    transition: background-color var(--transition), border-color var(--transition);
     cursor: pointer;
 }
-.blog-card:hover { background-color: #242424; }
+.blog-card:hover { background-color: #103246; border-color: rgba(143, 222, 215, 0.24); }
 
 .blog-card__image {
     width: 100%;
@@ -227,12 +229,12 @@
     flex-wrap: wrap;
 }
 
-.blog-card--1 .blog-card__image { background-image: linear-gradient(160deg, #08101e, #102240, #040810); }
-.blog-card--2 .blog-card__image { background-image: linear-gradient(160deg, #180808, #3d1010, #0a0404); }
-.blog-card--3 .blog-card__image { background-image: linear-gradient(160deg, #040818, #0a1030, #020408); }
-.blog-card--4 .blog-card__image { background-image: linear-gradient(160deg, #0a0a14, #08081a, #050510); }
-.blog-card--5 .blog-card__image { background-image: linear-gradient(160deg, #141008, #2d2010, #0a0808); }
-.blog-card--6 .blog-card__image { background-image: linear-gradient(160deg, #100814, #200a20, #080408); }
+.blog-card--1 .blog-card__image { background-image: linear-gradient(160deg, #081a2b, #0f4873, #06131e); }
+.blog-card--2 .blog-card__image { background-image: linear-gradient(160deg, #0d2d39, #147b78, #081920); }
+.blog-card--3 .blog-card__image { background-image: linear-gradient(160deg, #0a1f32, #14638e, #06121b); }
+.blog-card--4 .blog-card__image { background-image: linear-gradient(160deg, #0c2536, #0f5563, #071723); }
+.blog-card--5 .blog-card__image { background-image: linear-gradient(160deg, #103445, #177477, #091d2a); }
+.blog-card--6 .blog-card__image { background-image: linear-gradient(160deg, #0a1c2d, #0f4066, #06111c); }
 
 .blog-card.hidden { display: none; }
 
@@ -250,7 +252,7 @@
     align-items: center;
     gap: 10px;
     background-color: transparent;
-    border: 1px solid #333;
+    border: 1px solid rgba(143, 222, 215, 0.18);
     color: #fff;
     font-family: var(--font-family);
     font-size: 12px;
@@ -260,9 +262,9 @@
     padding: 14px 32px;
     border-radius: var(--radius-btn);
     cursor: pointer;
-    transition: border-color var(--transition), background-color var(--transition);
+    transition: border-color var(--transition), background-color var(--transition), color var(--transition);
 }
-.btn-load-more:hover { border-color: #666; background-color: rgba(255,255,255,0.05); }
+.btn-load-more:hover { border-color: var(--color-accent); background-color: rgba(34,199,187,0.08); color: var(--color-accent); }
 
 /* ============================================================
    NEWSLETTER SECTION
@@ -271,6 +273,7 @@
     background-color: var(--color-bg-card);
     margin: 0 48px 80px;
     border-radius: var(--radius-card);
+    border: 1px solid rgba(143, 222, 215, 0.14);
     padding: 64px 56px;
     display: flex;
     align-items: center;
@@ -302,8 +305,8 @@
     flex-wrap: wrap;
 }
 .newsletter__input {
-    background-color: #111;
-    border: 1px solid #333;
+    background-color: rgba(4, 19, 29, 0.82);
+    border: 1px solid rgba(143, 222, 215, 0.18);
     border-radius: var(--radius-btn);
     color: #fff;
     font-family: var(--font-family);
@@ -313,8 +316,8 @@
     min-width: 260px;
     transition: border-color var(--transition);
 }
-.newsletter__input::placeholder { color: #555; }
-.newsletter__input:focus { border-color: #555; }
+.newsletter__input::placeholder { color: #6f8b99; }
+.newsletter__input:focus { border-color: var(--color-accent); }
 
 /* ============================================================
    RESPONSIVE - TABLET

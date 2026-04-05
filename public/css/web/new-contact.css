@@ -67,12 +67,13 @@
     background-position: center;
     transition: transform 0.6s ease;
     min-height: 520px;
-    background-image: linear-gradient(160deg, #1a0d00, #3d2000, #1a0800, #0a0500);
+    background-image: linear-gradient(160deg, #0d2d3f, #0f4e67, #1b847d, #081a28);
 }
 
 /* Right: form card */
 .contact-layout__form {
     background-color: var(--color-bg-card);
+    border: 1px solid rgba(143, 222, 215, 0.14);
     padding: 48px 48px 40px;
     display: flex;
     flex-direction: column;
@@ -89,7 +90,7 @@
 .form-field {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid #2e2e2e;
+    border-bottom: 1px solid var(--color-border);
     padding: 20px 0;
 }
 .form-field:first-child { padding-top: 0; }
@@ -129,7 +130,7 @@
     cursor: pointer;
     padding-right: 24px;
 }
-.form-field__select option { background-color: #1c1c1c; color: #fff; }
+.form-field__select option { background-color: #0a2331; color: #fff; }
 
 /* Select arrow wrapper */
 .form-field__select-wrap {
@@ -157,8 +158,8 @@
 .form-submit-btn {
     display: block;
     width: 100%;
-    background-color: var(--color-accent);
-    color: #000;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-blue) 100%);
+    color: #031118;
     font-family: var(--font-family);
     font-size: 15px;
     font-weight: 700;
@@ -169,9 +170,14 @@
     border-radius: var(--radius-btn);
     cursor: pointer;
     margin-top: 32px;
-    transition: background-color var(--transition);
+    box-shadow: 0 18px 40px rgba(17, 111, 132, 0.28);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
 }
-.form-submit-btn:hover { background-color: var(--color-accent-dark); }
+.form-submit-btn:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 20px 44px rgba(17, 111, 132, 0.34);
+}
 
 /* ============================================================
    MAP SECTION
@@ -183,6 +189,7 @@
     overflow: hidden;
     height: 520px;
     background-color: var(--color-bg-card);
+    border: 1px solid rgba(143, 222, 215, 0.14);
 }
 
 #contact-map-section iframe {
@@ -209,6 +216,7 @@
 .info-card {
     background-color: var(--color-bg-card);
     border-radius: var(--radius-card);
+    border: 1px solid rgba(143, 222, 215, 0.14);
     padding: 36px;
     display: flex;
     flex-direction: column;
@@ -234,7 +242,7 @@
     align-items: center;
     gap: 14px;
     padding: 14px 0;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--color-border);
     font-size: 14px;
     color: var(--color-text-muted);
 }
@@ -258,7 +266,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 0;
-    border-bottom: 1px solid #2a2a2a;
+    border-bottom: 1px solid var(--color-border);
     font-size: 14px;
     color: var(--color-text-muted);
     transition: color var(--transition);
@@ -266,7 +274,7 @@
 }
 .social-link-item:first-child { padding-top: 0; }
 .social-link-item:last-child  { border-bottom: none; padding-bottom: 0; }
-.social-link-item:hover { color: #fff; }
+.social-link-item:hover { color: var(--color-accent); }
 
 .social-link-item svg {
     width: 14px; height: 14px;
@@ -289,7 +297,7 @@
     background-position: center;
     background-image: radial-gradient(
         ellipse at center bottom,
-        #2a2a3d 0%, #1a1a28 40%, #0d0d18 70%, #080810 100%
+        #164865 0%, #0f2f44 40%, #081925 70%, #051019 100%
     );
     display: flex;
     align-items: center;
@@ -301,11 +309,11 @@
     border-radius: 50%;
     background: radial-gradient(
         ellipse at 35% 35%,
-        #3a3a50 0%,
-        #252535 40%,
-        #15151f 100%
+        #2aa79a 0%,
+        #14506a 40%,
+        #0b2231 100%
     );
-    box-shadow: 0 0 60px rgba(100,100,200,0.15);
+    box-shadow: 0 0 60px rgba(34,199,187,0.18);
     position: relative;
     overflow: hidden;
 }
@@ -319,15 +327,15 @@
             0deg,
             transparent 0px,
             transparent 10px,
-            rgba(255,255,255,0.04) 10px,
-            rgba(255,255,255,0.04) 11px
+            rgba(255,255,255,0.05) 10px,
+            rgba(255,255,255,0.05) 11px
         ),
         repeating-linear-gradient(
             90deg,
             transparent 0px,
             transparent 10px,
-            rgba(255,255,255,0.04) 10px,
-            rgba(255,255,255,0.04) 11px
+            rgba(255,255,255,0.05) 10px,
+            rgba(255,255,255,0.05) 11px
         );
 }
 
