@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="@yield('description', 'Dream Capture')">
     <title>@yield('title', 'Dream Capture')</title>
+    <link rel="icon" type="image/x-icon" href="{{ asset('web/dc-logo.jpeg') }}?v=5">
+    <link rel="shortcut icon" href="{{ asset('web/dc-logo.jpeg') }}?v=5">
+    <link rel="apple-touch-icon" href="{{ asset('web/dc-logo.jpeg') }}?v=5">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

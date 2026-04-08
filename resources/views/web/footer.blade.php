@@ -3,17 +3,14 @@
         <div class="footer__brand-image"></div>
 
         <div class="footer__nav-group">
-            <div class="footer__nav-title">Main Pages</div>
             <ul class="footer__nav-list">
                 <li><a href="/">Home</a></li>
                 <li><a href="/about">About us</a></li>
                 <li><a href="/contact">Contact us</a></li>
-                <li><a href="/404">404</a></li>
             </ul>
         </div>
 
         <div class="footer__nav-group">
-            <div class="footer__nav-title">CMS Pages</div>
             <ul class="footer__nav-list">
                 <li><a href="/services">Services</a></li>
                 <li><a href="/projects">Projects</a></li>
@@ -172,3 +169,5 @@
         });
     }
 </script>
+
+@yield('scripts')

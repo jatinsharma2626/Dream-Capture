@@ -455,24 +455,26 @@
     ------------------------------------------------ */
     const navOverlay         = document.getElementById('nav-overlay');
     const menuOpenBtn        = document.getElementById('menu-open-btn');
-    const menuCloseNavbarBtn = document.getElementById('menu-close-navbar-btn');
+    const menuCloseNavbarBtn = document.getElementById('nav-close-btn');
 
     function openMenu() {
         navOverlay.classList.add('active');
         document.body.style.overflow = 'hidden';
-        menuOpenBtn.style.display = 'none';
-        menuCloseNavbarBtn.style.display = 'flex';
+        if (menuOpenBtn) {
+            menuOpenBtn.style.display = 'none';
+        }
     }
 
     function closeMenu() {
         navOverlay.classList.remove('active');
         document.body.style.overflow = '';
-        menuOpenBtn.style.display = 'flex';
-        menuCloseNavbarBtn.style.display = 'none';
+        if (menuOpenBtn) {
+            menuOpenBtn.style.display = 'flex';
+        }
     }
 
-    menuOpenBtn.addEventListener('click', openMenu);
-    menuCloseNavbarBtn.addEventListener('click', closeMenu);
+    menuOpenBtn?.addEventListener('click', openMenu);
+    menuCloseNavbarBtn?.addEventListener('click', closeMenu);
 
     /* ------------------------------------------------
        Testimonials slider
@@ -534,4 +536,3 @@
 })();
 </script>
 @endsection
-
