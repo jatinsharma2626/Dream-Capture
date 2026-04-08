@@ -312,10 +312,13 @@
                         <span class="align-middle">Change Password</span>
                     </a>
 
-                    <a href="javascript:void(0);" class="dropdown-item fw-semibold text-danger">
-                        <i class="ri-logout-box-line me-1 fs-16 align-middle"></i>
-                        <span class="align-middle">Sign Out</span>
-                    </a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="dropdown-item fw-semibold text-danger border-0 bg-transparent w-100 text-start">
+                            <i class="ri-logout-box-line me-1 fs-16 align-middle"></i>
+                            <span class="align-middle">Sign Out</span>
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

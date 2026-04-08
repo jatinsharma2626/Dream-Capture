@@ -47,6 +47,11 @@
                                         <span class="menu-text">Blogs</span>
                                     </a>
                                 </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('page.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Pages</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>
