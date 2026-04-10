@@ -137,7 +137,7 @@ class ProjectsController extends Controller
         ));
     }
 
-    public function show(string $slug)
+    public function show(string $url)
     {
         return redirect()->route('new-projects');
     }

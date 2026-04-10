@@ -30,4 +30,17 @@ class Page extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public static function findByName(string $name): ?self
+    {
+        return static::where('name', $name)->with('details')->first();
+    }
+
+    public function detail(string $detailName): ?PageDetail
+    {
+        $this->loadMissing('details');
+        return $this->details->firstWhere('name', $detailName);
+    }
+
+
 }

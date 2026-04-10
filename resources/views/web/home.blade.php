@@ -29,10 +29,10 @@
 
 <section id="intro-section">
     <div class="intro__top">
-        <div class="section-label">Introduction</div>
+        <div class="section-label">{{ $homePage?->detail('introduction')?->heading }}</div>
         <div>
             <h2 class="intro__heading">
-                {{ $intro['heading'] ?? 'We craft cinematic visuals that inspire audiences, elevate storytelling, and empower brands to create meaningful, lasting impressions through seamless video production experiences.' }}
+                {{ $homePage?->detail('introduction')?->description }}
             </h2>
             <a href="/contact" class="btn-primary">
                 Contact Us
@@ -71,10 +71,10 @@
 <section id="featured-work-section">
     <div class="section-header">
         <div class="section-label section-header__label">Featured Work</div>
-        <h2 class="section-header__title">Our Best Creations</h2>
+        <h2 class="section-header__title">{{ $homePage?->detail('best-creation')?->heading }}</h2>
         <div class="section-header__meta">
             <p class="section-header__desc">
-                {{ $featuredWork['description'] ?? 'Discover our finest projects showcasing creativity, storytelling, and cinematic excellence.' }}
+                {{ $homePage?->detail('best-creation')?->description }}
             </p>
             <a href="/projects" class="btn-primary">
                 All Projects
@@ -91,16 +91,16 @@
     <div class="projects-grid">
         @php
             $projects = $projects ?? [
-                ['title' => 'Lumen Brew',   'category' => 'Video Production', 'date' => 'Nov 4, 2025', 'slug' => 'lumen-brew'],
-                ['title' => 'Pulse Drive',  'category' => 'Creative Direction','date' => 'Apr 10, 2025','slug' => 'pulse-drive'],
-                ['title' => 'Echo Frames',  'category' => 'Video Production', 'date' => 'Aug 4, 2024',  'slug' => 'echo-frames'],
-                ['title' => 'Neon Drift',   'category' => 'Post Production',  'date' => 'Jan 18, 2025', 'slug' => 'neon-drift'],
-                ['title' => 'Arc Studio',   'category' => 'Brand Films',      'date' => 'Mar 2, 2025',  'slug' => 'arc-studio'],
-                ['title' => 'Vega Motion',  'category' => 'Commercials',      'date' => 'Dec 10, 2024', 'slug' => 'vega-motion'],
+                ['title' => 'Lumen Brew',   'category' => 'Video Production', 'date' => 'Nov 4, 2025', 'url' => 'lumen-brew'],
+                ['title' => 'Pulse Drive',  'category' => 'Creative Direction','date' => 'Apr 10, 2025','url' => 'pulse-drive'],
+                ['title' => 'Echo Frames',  'category' => 'Video Production', 'date' => 'Aug 4, 2024',  'url' => 'echo-frames'],
+                ['title' => 'Neon Drift',   'category' => 'Post Production',  'date' => 'Jan 18, 2025', 'url' => 'neon-drift'],
+                ['title' => 'Arc Studio',   'category' => 'Brand Films',      'date' => 'Mar 2, 2025',  'url' => 'arc-studio'],
+                ['title' => 'Vega Motion',  'category' => 'Commercials',      'date' => 'Dec 10, 2024', 'url' => 'vega-motion'],
             ];
         @endphp
         @foreach($projects as $index => $project)
-            <a href="/projects/{{ $project['slug'] }}" class="project-card project-card--{{ $index + 1 }}">
+            <a href="/projects/{{ $project['url'] }}" class="project-card project-card--{{ $index + 1 }}">
                 <div class="project-card__image"></div>
                 <div class="project-card__overlay"></div>
                 <div class="project-card__info">
@@ -125,11 +125,11 @@
                     <circle cx="8" cy="8" r="2"/>
                 </svg>
             </div>
-            <span class="agency__brand-name">{{ $agency['brand'] ?? 'Dream Capture' }}</span>
+            <span class="agency__brand-name">{{ $homePage?->detail('about-us')?->heading }}</span>
         </div>
 
         <h2 class="agency__heading">
-            {{ $agency['heading'] ?? "We're a creative video agency turning ideas into cinematic stories that inspire, engage, & elevate brands." }}
+            {{ $homePage?->detail('about-us')?->description }}
         </h2>
 
         <a href="/about" class="btn-primary">
@@ -148,10 +148,10 @@
 <section id="services-section">
     <div class="section-header">
         <div class="section-label section-header__label">Our Services</div>
-        <h2 class="section-header__title">What We Offer</h2>
+        <h2 class="section-header__title">{{ $homePage?->detail('what-we-offer')?->heading }}</h2>
         <div class="section-header__meta">
             <p class="section-header__desc">
-                {{ $servicesIntro ?? 'We create impactful videos that inspire audiences, tell stories, and elevate your brand.' }}
+               {{ $homePage?->detail('what-we-offer')?->heading }}
             </p>
             <a href="/contact" class="btn-primary">
                 Contact Us
@@ -212,10 +212,10 @@
 <section id="why-us-section">
     <div class="section-header">
         <div class="section-label section-header__label">Why Choose Us</div>
-        <h2 class="section-header__title">Why work with us</h2>
+        <h2 class="section-header__title">{{ $homePage?->detail('why-choose-us')?->heading }}</h2>
         <div class="section-header__meta">
             <p class="section-header__desc">
-                {{ $whyUs['description'] ?? 'We combine creativity, strategy, and expertise to deliver videos that truly inspire audiences.' }}
+                {{ $homePage?->detail('why-choose-us')?->heading }}
             </p>
             <a href="/contact" class="btn-primary">
                 Contact Us
@@ -269,11 +269,11 @@
 <section id="testimonials-section">
     <div class="section-header">
         <div class="section-label section-header__label">Testimonials</div>
-        <h2 class="section-header__title">Our Happy Clients</h2>
+        <h2 class="section-header__title">{{ $homePage?->detail('testimonials')?->heading }}</h2>
         <div class="section-header__meta">
             <p class="section-header__desc">
-                {{ $testimonialsIntro ?? 'Hear from our amazing clients who trusted us to bring their creative visions to life.' }}
-            </p>
+                {{ $homePage?->detail('testimonials')?->description }}
+              </p>
             <a href="/services" class="btn-primary">
                 What We Do
                 <span class="btn-arrow">
@@ -351,10 +351,10 @@
 <section id="faq-section">
     <div class="section-header">
         <div class="section-label section-header__label">FAQ</div>
-        <h2 class="section-header__title">Got Questions?</h2>
+        <h2 class="section-header__title">{{ $homePage?->detail('faq')?->heading }}</h2>
         <div class="section-header__meta">
             <p class="section-header__desc">
-                {{ $faqIntro ?? 'Find clear answers to common questions about our services, process, and how we bring your ideas to life.' }}
+            {{ $homePage?->detail('faq')?->heading }}
             </p>
             <a href="/contact" class="btn-primary">
                 Contact Us
@@ -420,9 +420,9 @@
 
 <section id="cta-section">
     <div class="cta__content">
-        <span class="cta__label">{{ $cta['label'] ?? 'Lets Work Together' }}</span>
+        <span class="cta__label">{{ $homePage?->detail('lets-work-together')?->heading }}</span>
         <h2 class="cta__heading">
-            {{ $cta['heading'] ?? "Ready to bring your vision to life? Let's create stunning visuals that captivate, inspire, and deliver results." }}
+            {{ $homePage?->detail('lets-work-together')?->description }}
         </h2>
         <a href="/contact" class="btn-primary">
             Contact Us

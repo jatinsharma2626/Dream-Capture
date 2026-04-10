@@ -31,6 +31,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Name</th>
+                                        <th>Heading</th>
                                         <th>URL</th>
                                         <th>Description</th>
                                         <th>Created By</th>
@@ -42,6 +43,7 @@
                                         <tr>
                                             <td>{{ $details->firstItem() + $loop->index }}</td>
                                             <td>{{ $detail->name ?: '-' }}</td>
+                                            <td>{{ $detail->heading ?: '-' }}</td>
                                             <td>
                                                 @if ($detail->url)
                                                     <a href="{{ $detail->url }}" target="_blank" rel="noopener noreferrer">
@@ -69,7 +71,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="6" class="text-center text-muted py-4">No details yet.</td>
+                                            <td colspan="7" class="text-center text-muted py-4">No details yet.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

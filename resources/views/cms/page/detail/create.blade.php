@@ -27,6 +27,15 @@
                             </div>
 
                             <div class="mb-3">
+                                <label for="heading" class="form-label">Heading</label>
+                                <input type="text" id="heading" name="heading" value="{{ old('heading') }}"
+                                    class="form-control @error('heading') is-invalid @enderror">
+                                @error('heading')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
                                 <label for="url" class="form-label">URL</label>
                                 <input type="text" id="url" name="url" value="{{ old('url') }}"
                                     class="form-control @error('url') is-invalid @enderror">

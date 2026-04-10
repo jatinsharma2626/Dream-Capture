@@ -15,7 +15,7 @@ Route::get('/',                  [HomeController::class,     'index'])->name('ho
 Route::get('/about',             [AboutController::class,    'index'])->name('about');
 Route::get('/services',          [ServicesController::class, 'index'])->name('services');
 Route::get('/projects',          [ProjectsController::class, 'index'])->name('projects');
-Route::get('/projects/{slug}',   [ProjectsController::class, 'show'])->name('project.show');
+Route::get('/projects/{url}',    [ProjectsController::class, 'show'])->name('project.show');
 Route::get('/blog',              [BlogController::class,     'index'])->name('blog');
 Route::get('/contact',           [ContactController::class,  'index'])->name('contact');
 Route::post('/contact',          [ContactController::class,  'submit'])->name('contact.submit');

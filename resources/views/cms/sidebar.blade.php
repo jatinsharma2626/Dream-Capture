@@ -52,6 +52,36 @@
                                         <span class="menu-text">Pages</span>
                                     </a>
                                 </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('project.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Projects</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('service.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Services</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('tag.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Tags</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('testimonial.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Testimonials</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('faq.index') }}" class="side-nav-link">
+                                        <span class="menu-text">FAQs</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('social.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Socials</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>

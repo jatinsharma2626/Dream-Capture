@@ -20,6 +20,7 @@ class PageDetailController extends Controller
     {
         $request->validate([
             'name'        => ['nullable', 'string', 'max:255'],
+            'heading'     => ['nullable', 'string', 'max:255'],
             'url'         => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
         ]);
@@ -27,6 +28,7 @@ class PageDetailController extends Controller
         $detail              = new PageDetail();
         $detail->page_id     = $page->id;
         $detail->name        = $request->name;
+        $detail->heading     = $request->heading;
         $detail->url         = $request->url;
         $detail->description = $request->description;
         $detail->created_by  = auth()->id();
@@ -49,11 +51,13 @@ class PageDetailController extends Controller
     {
         $request->validate([
             'name'        => ['nullable', 'string', 'max:255'],
+            'heading'     => ['nullable', 'string', 'max:255'],
             'url'         => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
         ]);
 
         $detail->name        = $request->name;
+        $detail->heading     = $request->heading;
         $detail->url         = $request->url;
         $detail->description = $request->description;
         $detail->save();

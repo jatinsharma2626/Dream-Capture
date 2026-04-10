@@ -13,6 +13,7 @@ class PageDetail extends Model
     protected $fillable = [
         'page_id',
         'name',
+        'heading',
         'description',
         'url',
         'created_by',
