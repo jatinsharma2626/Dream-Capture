@@ -16,15 +16,16 @@
 
         <style>
             :root {
-                --auth-bg: #050505;
-                --auth-panel: rgba(15, 15, 18, 0.82);
+                --auth-bg: #020b12;
+                --auth-panel: rgba(7, 23, 34, 0.84);
                 --auth-panel-strong: rgba(255, 255, 255, 0.06);
-                --auth-border: rgba(255, 255, 255, 0.1);
-                --auth-text: #f8f5ef;
-                --auth-muted: rgba(248, 245, 239, 0.68);
-                --auth-accent: #f97316;
-                --auth-accent-soft: rgba(249, 115, 22, 0.18);
-                --auth-blue: #7dd3fc;
+                --auth-border: rgba(88, 136, 156, 0.22);
+                --auth-text: #f3fbff;
+                --auth-muted: rgba(118, 148, 163, 0.88);
+                --auth-accent: #1aa79d;
+                --auth-accent-soft: rgba(26, 167, 157, 0.16);
+                --auth-blue: #1c5f96;
+                --auth-navbar: rgba(4, 24, 33, 0.94);
                 --auth-danger: #fda4af;
                 --auth-success: #86efac;
             }
@@ -39,9 +40,9 @@
                 font-family: Figtree, sans-serif;
                 color: var(--auth-text);
                 background:
-                    radial-gradient(circle at top left, rgba(249, 115, 22, 0.24), transparent 30%),
-                    radial-gradient(circle at 82% 18%, rgba(125, 211, 252, 0.14), transparent 24%),
-                    linear-gradient(135deg, #020202 0%, #0f1013 52%, #050505 100%);
+                    radial-gradient(circle at top left, rgba(26, 167, 157, 0.18), transparent 32%),
+                    radial-gradient(circle at 82% 18%, rgba(28, 95, 150, 0.16), transparent 24%),
+                    linear-gradient(180deg, #04111a 0%, #020b12 45%, #01070d 100%);
             }
 
             .auth-scene {
@@ -67,7 +68,7 @@
                 left: -5rem;
                 width: 16rem;
                 height: 16rem;
-                background: rgba(249, 115, 22, 0.18);
+                background: rgba(26, 167, 157, 0.18);
             }
 
             .auth-scene::after {
@@ -75,7 +76,7 @@
                 bottom: 4rem;
                 width: 18rem;
                 height: 18rem;
-                background: rgba(125, 211, 252, 0.1);
+                background: rgba(28, 95, 150, 0.14);
             }
 
             .auth-gridlines {
@@ -110,7 +111,7 @@
             }
 
             .auth-link:hover {
-                color: #fff0e6;
+                color: #d6f7f3;
             }
 
             .auth-logo {
@@ -121,7 +122,7 @@
                 justify-content: center;
                 border-radius: 999px;
                 border: 1px solid var(--auth-border);
-                background: rgba(255, 255, 255, 0.05);
+                background: var(--auth-navbar);
                 box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
             }
 

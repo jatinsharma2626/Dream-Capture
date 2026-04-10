@@ -17,6 +17,14 @@
             gap: 18px;
         }
 
+        .login-brand-logo {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border-radius: 20px;
+            display: block;
+        }
+
         .login-brand-name {
             display: block;
             font-size: 22px;
@@ -31,7 +39,7 @@
             font-size: 12px;
             letter-spacing: 0.42em;
             text-transform: uppercase;
-            color: rgba(255, 226, 204, 0.78);
+            color: rgba(121, 200, 194, 0.86);
         }
 
         .login-title {
@@ -82,7 +90,9 @@
         .login-card-top {
             padding: 34px 34px 28px;
             border-bottom: 1px solid var(--auth-border);
-            background: linear-gradient(135deg, var(--auth-accent-soft), rgba(255, 255, 255, 0.02) 58%);
+            background:
+                linear-gradient(135deg, rgba(26, 167, 157, 0.08), rgba(28, 95, 150, 0.08) 58%, rgba(255, 255, 255, 0.02)),
+                var(--auth-navbar);
         }
 
         .login-card-top p {
@@ -93,7 +103,7 @@
             font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 0.38em;
-            color: rgba(255, 226, 204, 0.76);
+            color: rgba(121, 200, 194, 0.82);
         }
 
         .login-card-top .heading {
@@ -150,8 +160,8 @@
 
         .login-form input[type="email"]:focus,
         .login-form input[type="password"]:focus {
-            border-color: rgba(249, 115, 22, 0.85);
-            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.12);
+            border-color: rgba(26, 167, 157, 0.85);
+            box-shadow: 0 0 0 4px rgba(26, 167, 157, 0.12);
             background: rgba(0, 0, 0, 0.42);
         }
 
@@ -163,13 +173,13 @@
         }
 
         .login-form-row .forgot-link {
-            color: #ffd6b3;
+            color: #79c8c2;
             text-decoration: none;
             font-size: 14px;
         }
 
         .login-form-row .forgot-link:hover {
-            color: #fff1e6;
+            color: #d6f7f3;
         }
 
         .login-actions {
@@ -202,17 +212,17 @@
             justify-content: center;
             border-radius: 18px !important;
             padding: 16px 24px !important;
-            background: linear-gradient(135deg, #f97316, #fb923c) !important;
-            color: white !important;
+            background: linear-gradient(135deg, #1aa79d, #1c5f96) !important;
+            color: #f3fbff !important;
             border: 0 !important;
-            box-shadow: 0 18px 40px rgba(249, 115, 22, 0.28);
+            box-shadow: 0 18px 40px rgba(8, 51, 74, 0.34);
             letter-spacing: 0.28em !important;
             font-size: 12px !important;
         }
 
         .login-submit:hover,
         .login-submit:focus {
-            background: linear-gradient(135deg, #fb923c, #fdba74) !important;
+            background: linear-gradient(135deg, #22b8ad, #2674b6) !important;
         }
 
         @media (max-width: 1024px) {
@@ -261,7 +271,7 @@
         <section class="login-story">
             <a href="/" class="auth-link login-brand">
                 <span class="auth-logo">
-                    <x-application-logo class="fill-current" />
+                    <img src="{{ asset('web/dc-logo.jpeg') }}" alt="Dream Capture logo" class="login-brand-logo">
                 </span>
                 <span>
                     <span class="login-brand-name">Dream Capture</span>

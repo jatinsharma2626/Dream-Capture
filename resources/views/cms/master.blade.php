@@ -37,6 +37,29 @@
     <link href="{{ asset('cms/assets/vendor/datatables.net-select-bs5/css/select.bootstrap5.min.css') }}" rel="stylesheet"
         type="text/css" />
 
+    <style>
+        .topbar-menu .logo-sm svg {
+            display: block;
+        }
+
+        html[data-sidenav-size="condensed"] .app-topbar .logo .logo-lg {
+            display: none !important;
+        }
+
+        html[data-sidenav-size="condensed"] .app-topbar .logo .logo-sm {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+        }
+
+        html[data-sidenav-size="condensed"] .app-topbar .logo {
+            width: 42px !important;
+            min-width: 42px !important;
+            overflow: hidden;
+        }
+    </style>
+
 </head>
 
 <body>
@@ -76,6 +99,51 @@
     <script src="{{ asset('cms/assets/js/pages/dashboard.js') }}"></script>
     <script src="{{ asset('cms/assets/vendor/quill/quill.min.js') }}"></script>
     <script src="{{ asset('cms/assets/js/components/form-quilljs.js') }}"></script>
+<<<<<<< ours
+=======
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const html = document.documentElement;
+            const logo = document.getElementById('cmsNavbarLogo');
+            const largeLogos = [
+                document.getElementById('cmsNavbarLogoLgLight'),
+                document.getElementById('cmsNavbarLogoLgDark'),
+            ].filter(Boolean);
+            const smallLogos = [
+                document.getElementById('cmsNavbarLogoSmLight'),
+                document.getElementById('cmsNavbarLogoSmDark'),
+            ].filter(Boolean);
+
+            if (!logo || !largeLogos.length || !smallLogos.length) {
+                return;
+            }
+
+            const syncNavbarLogo = () => {
+                const isCondensed = html.getAttribute('data-sidenav-size') === 'condensed';
+
+                logo.style.width = isCondensed ? '42px' : '';
+                logo.style.minWidth = isCondensed ? '42px' : '';
+                logo.style.overflow = isCondensed ? 'hidden' : '';
+
+                largeLogos.forEach(function (item) {
+                    item.style.display = isCondensed ? 'none' : '';
+                });
+
+                smallLogos.forEach(function (item) {
+                    item.style.display = isCondensed ? 'inline-flex' : 'none';
+                    item.style.alignItems = isCondensed ? 'center' : '';
+                    item.style.justifyContent = isCondensed ? 'center' : '';
+                    item.style.width = isCondensed ? '42px' : '';
+                });
+            };
+
+            syncNavbarLogo();
+
+            const observer = new MutationObserver(syncNavbarLogo);
+            observer.observe(html, { attributes: true, attributeFilter: ['data-sidenav-size'] });
+        });
+    </script>
+>>>>>>> theirs
 
 </body>
 

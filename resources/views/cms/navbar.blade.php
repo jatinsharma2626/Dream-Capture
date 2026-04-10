@@ -2,15 +2,23 @@
     <div class="d-flex align-items-center gap-2">
 
         <!-- Brand Logo -->
-        <a href="index.html" class="logo">
+        <a href="{{ route('dashboard') }}" class="logo">
             <span class="logo-light">
-                <span class="logo-lg"><img src="{{ asset('cms/assets/images/logo.png') }}" alt="logo"></span>
-                <span class="logo-sm"><img src="{{ asset('cms/assets/images/logo-sm.png') }}" alt="small logo"></span>
+                <span class="logo-lg">
+                    <x-cms-logo suffix="Light" style="height: 54px; width: auto; max-width: 240px;" />
+                </span>
+                <span class="logo-sm">
+                    <x-cms-logo suffix="LightSmall" compact="true" style="height: 36px; width: auto;" />
+                </span>
             </span>
 
             <span class="logo-dark">
-                <span class="logo-lg"><img src="{{ asset('cms/assets/images/logo-dark.png') }}" alt="dark logo"></span>
-                <span class="logo-sm"><img src="{{ asset('cms/assets/images/logo-sm.png') }}" alt="small logo"></span>
+                <span class="logo-lg">
+                    <x-cms-logo suffix="Dark" style="height: 54px; width: auto; max-width: 240px;" />
+                </span>
+                <span class="logo-sm">
+                    <x-cms-logo suffix="DarkSmall" compact="true" style="height: 36px; width: auto;" />
+                </span>
             </span>
         </a>
 
