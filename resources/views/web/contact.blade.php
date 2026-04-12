@@ -17,10 +17,10 @@
 
         <div>
             <h1 class="contact-hero__heading">
-                {{ $hero['heading'] ?? "Let's Connect" }}
+                 {{ $contactPage?->detail('lets-connect')?->heading }}
             </h1>
             <p class="contact-hero__subtitle">
-                {{ $hero['subtitle'] ?? 'Connect with our team for collaborations, inquiries, and creative opportunities.' }}
+                 {{ $contactPage?->detail('lets-connect')?->description }}
             </p>
         </div>
 
@@ -116,7 +116,7 @@
 
 <div id="contact-map-section">
     <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9738.29839684702!2d4.870740!3d52.369416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c609d4c8e1d893%3A0xb40d500b3a9d6f2f!2sAmsterdam%2C%20Netherlands!5e0!3m2!1sen!2sus!4v1600000000000"
+        src="{{ $contactPage?->detail('map')?->description }}"
         allowfullscreen=""
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
@@ -125,7 +125,7 @@
 </div>
 
 
-<section id="contact-info-section">
+{{-- <section id="contact-info-section">
     <div class="contact-info-grid">
 
         <div class="info-card">
@@ -196,7 +196,7 @@
         </div>
 
     </div>
-</section>
+</section> --}}
 
 
 <section id="faq-section">
@@ -223,16 +223,6 @@
     <div class="faq-layout">
         <div class="faq-image"></div>
         <div class="faq-list">
-            @php
-                $faqs = $faqs ?? [
-                    ['question' => 'How long does a typical video project take?',    'answer' => 'Most projects are completed within two to three weeks, depending on complexity and client feedback timelines.'],
-                    ['question' => 'Do you handle both filming and editing?',         'answer' => 'Yes, we offer end-to-end production services including pre-production planning, on-location filming, and full post-production editing.'],
-                    ['question' => 'Can I request revisions after delivery?',         'answer' => 'Absolutely. We include revision rounds in all our packages. Additional rounds can be arranged at a standard rate.'],
-                    ['question' => 'What industries do you work with?',              'answer' => 'We work across fashion, automotive, food & beverage, technology, real estate, and live events.'],
-                    ['question' => 'Do you provide custom pricing options?',         'answer' => 'Yes, we tailor our pricing to the specific scope and needs of each project. Contact us for a custom quote.'],
-                    ['question' => 'How can I get started with Dream Capture?',     'answer' => "Simply reach out via the form above. We'll schedule a discovery call to discuss your project goals and timeline."],
-                ];
-            @endphp
             @foreach($faqs as $index => $faq)
                 <div class="faq-item {{ $index === 0 ? 'open' : '' }}">
                     <button class="faq-item__question" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}">
@@ -254,39 +244,3 @@
 
 
 @endsection
-
-@section('scripts')
-<script>
-(() => {
-/* Navbar scroll */
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 40);
-    });
-
-    /* Nav overlay */
-    const navOverlay  = document.getElementById('nav-overlay');
-    const menuOpenBtn = document.getElementById('menu-open-btn');
-    const navCloseBtn = document.getElementById('nav-close-btn');
-    menuOpenBtn.addEventListener('click', () => { navOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; });
-    navCloseBtn.addEventListener('click', () => { navOverlay.classList.remove('active'); document.body.style.overflow = ''; });
-
-    /* FAQ accordion */
-    document.querySelectorAll('.faq-item__question').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item   = btn.closest('.faq-item');
-            const isOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item').forEach(i => {
-                i.classList.remove('open');
-                i.querySelector('.faq-item__question').setAttribute('aria-expanded', 'false');
-            });
-            if (!isOpen) {
-                item.classList.add('open');
-                btn.setAttribute('aria-expanded', 'true');
-            }
-        });
-    });
-})();
-</script>
-@endsection
-

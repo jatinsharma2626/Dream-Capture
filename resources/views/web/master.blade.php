@@ -24,5 +24,8 @@
 
     @include('web.footer')
 
+    <script src="{{ asset('js/web/common.js') }}"></script>
+    @yield('scripts')
+
 </body>
 </html>

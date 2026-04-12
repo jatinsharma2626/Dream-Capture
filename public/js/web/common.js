@@ -76,7 +76,38 @@
         });
     };
 
+    const initFaqAccordion = () => {
+        const faqButtons = document.querySelectorAll('.faq-item__question');
+
+        if (!faqButtons.length) {
+            return;
+        }
+
+        faqButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const item = button.closest('.faq-item');
+
+                if (!item) {
+                    return;
+                }
+
+                const isOpen = item.classList.contains('open');
+
+                document.querySelectorAll('.faq-item').forEach((faqItem) => {
+                    faqItem.classList.remove('open');
+                    faqItem.querySelector('.faq-item__question')?.setAttribute('aria-expanded', 'false');
+                });
+
+                if (!isOpen) {
+                    item.classList.add('open');
+                    button.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    };
+
     initCounters();
     initNavbar();
     initOverlayMenu();
+    initFaqAccordion();
 })();

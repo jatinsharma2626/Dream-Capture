@@ -53,7 +53,3 @@
 </section>
 @endif
 @endsection
-
-@section('scripts')
-<script src="{{ asset('js/web/common.js') }}"></script>
-@endsection

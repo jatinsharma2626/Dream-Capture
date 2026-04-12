@@ -3,60 +3,29 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\cms\Faq;
+use App\Models\cms\Page;
 use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
     public function index()
     {
-        $hero = [
-            'heading'  => "Let's Connect",
-            'subtitle' => 'Connect with our team for collaborations, inquiries, and creative opportunities.',
-        ];
+        $contactPage = Page::findByName('Contact');
 
-        $serviceOptions = [
-            'Video Production',
-            'Creative Direction',
-            'Post-Production & Editing',
-            'Brand Identity & Strategy',
-            'Other',
-        ];
+        $faqs = Faq::query()
+            ->where('is_active', true)
+            ->orderBy('id')
+            ->get()
+            ->map(function ($faq) {
+                return [
+                    'question' => $faq->question,
+                    'answer' => $faq->answer,
+                ];
+            })
+            ->toArray();
 
-        $contactDetails = [
-            ['icon' => 'phone',    'value' => '+1 (310) 458-9274'],
-            ['icon' => 'email',    'value' => 'name@email.com'],
-            ['icon' => 'location', 'value' => 'Los Angeles, CA'],
-        ];
-
-        $infoSocials = [
-            ['name' => 'Dribbble',  'url' => '#'],
-            ['name' => 'Twitter-X', 'url' => '#'],
-            ['name' => 'LinkedIn',  'url' => '#'],
-        ];
-
-        $faqIntro = 'Find clear answers to common questions about our services, process, and how we bring your ideas to life.';
-
-        $faqs = [
-            ['question' => 'How long does a typical video project take?',  'answer' => 'Most projects are completed within two to three weeks, depending on complexity and client feedback timelines.'],
-            ['question' => 'Do you handle both filming and editing?',       'answer' => 'Yes, we offer end-to-end production services including pre-production planning, on-location filming, and full post-production editing.'],
-            ['question' => 'Can I request revisions after delivery?',       'answer' => 'Absolutely. We include revision rounds in all our packages. Additional rounds can be arranged at a standard rate.'],
-            ['question' => 'What industries do you work with?',            'answer' => 'We work across fashion, automotive, food & beverage, technology, real estate, and live events.'],
-            ['question' => 'Do you provide custom pricing options?',       'answer' => 'Yes, we tailor our pricing to the specific scope and needs of each project. Contact us for a custom quote.'],
-            ['question' => 'How can I get started with Dream Capture?',   'answer' => "Simply reach out via the form above. We'll schedule a discovery call to discuss your project goals and timeline."],
-        ];
-
-        $socials = [
-            ['name' => 'Facebook',  'url' => '#'],
-            ['name' => 'Instagram', 'url' => '#'],
-            ['name' => 'X-Twitter', 'url' => '#'],
-            ['name' => 'Dribbble',  'url' => '#'],
-            ['name' => 'Youtube',   'url' => '#'],
-        ];
-
-        return view('web.contact', compact(
-            'hero', 'serviceOptions', 'contactDetails',
-            'infoSocials', 'faqIntro', 'faqs', 'socials'
-        ));
+        return view('web.contact', compact('contactPage','faqs'));
     }
 
     public function submit(Request $request)

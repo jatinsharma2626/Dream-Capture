@@ -156,7 +156,6 @@
 @endsection
 
 @section('scripts')
-<script src="{{ asset('js/web/common.js') }}"></script>
 <script>
 (() => {
     const filterBtns = document.querySelectorAll('.projects-filter__btn');

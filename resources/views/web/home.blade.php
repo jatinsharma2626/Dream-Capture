@@ -442,40 +442,6 @@
 @section('scripts')
 <script>
 (() => {
-/* ------------------------------------------------
-       Navbar â€” scroll effect
-    ------------------------------------------------ */
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 40);
-    });
-
-    /* ------------------------------------------------
-       Nav overlay â€” open / close
-    ------------------------------------------------ */
-    const navOverlay         = document.getElementById('nav-overlay');
-    const menuOpenBtn        = document.getElementById('menu-open-btn');
-    const menuCloseNavbarBtn = document.getElementById('nav-close-btn');
-
-    function openMenu() {
-        navOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        if (menuOpenBtn) {
-            menuOpenBtn.style.display = 'none';
-        }
-    }
-
-    function closeMenu() {
-        navOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-        if (menuOpenBtn) {
-            menuOpenBtn.style.display = 'flex';
-        }
-    }
-
-    menuOpenBtn?.addEventListener('click', openMenu);
-    menuCloseNavbarBtn?.addEventListener('click', closeMenu);
-
     /* ------------------------------------------------
        Testimonials slider
     ------------------------------------------------ */
@@ -512,27 +478,6 @@
     document.getElementById('testimonial-prev')?.addEventListener('click', moveNavButtons);
     document.getElementById('testimonial-next')?.addEventListener('click', moveNavButtons);
 
-    /* ------------------------------------------------
-       FAQ accordion
-    ------------------------------------------------ */
-    document.querySelectorAll('.faq-item__question').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item     = btn.closest('.faq-item');
-            const isOpen   = item.classList.contains('open');
-
-            // Close all
-            document.querySelectorAll('.faq-item').forEach(i => {
-                i.classList.remove('open');
-                i.querySelector('.faq-item__question').setAttribute('aria-expanded', 'false');
-            });
-
-            // Open clicked (toggle)
-            if (!isOpen) {
-                item.classList.add('open');
-                btn.setAttribute('aria-expanded', 'true');
-            }
-        });
-    });
 })();
 </script>
 @endsection

@@ -193,29 +193,3 @@
 
 
 @endsection
-
-@section('scripts')
-<script>
-(() => {
-/* Navbar scroll effect */
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 40);
-    });
-
-    /* Nav overlay open / close */
-    const navOverlay  = document.getElementById('nav-overlay');
-    const menuOpenBtn = document.getElementById('menu-open-btn');
-    const navCloseBtn = document.getElementById('nav-close-btn');
-
-    menuOpenBtn.addEventListener('click', () => {
-        navOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    });
-    navCloseBtn.addEventListener('click', () => {
-        navOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-    });
-})();
-</script>
-@endsection
