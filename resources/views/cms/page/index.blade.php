@@ -36,7 +36,7 @@
                                 <tbody>
                                     @forelse ($pages as $page)
                                         <tr>
-                                            <td>{{ $pages->firstItem() + $loop->index }}</td>
+                                            <td>{{ $page->id }}</td>
                                             <td>{{ $page->name }}</td>
                                             <td>
                                                 <a href="{{ route('page.detail.index', $page) }}" class="btn btn-sm btn-outline-primary">

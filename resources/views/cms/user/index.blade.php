@@ -36,7 +36,7 @@
                                 <tbody>
                                     @forelse ($users as $user)
                                         <tr>
-                                            <td>{{ $loop->iteration + (($users->currentPage() - 1) * $users->perPage()) }}</td>
+                                            <td>{{ $user->id }}</td>
                                             <td>{{ $user->name }}</td>
                                             <td>{{ $user->email }}</td>
                                             <td>{{ optional($user->created_at)->format('d M Y') }}</td>

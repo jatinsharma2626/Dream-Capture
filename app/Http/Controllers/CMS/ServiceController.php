@@ -11,7 +11,7 @@ class ServiceController extends Controller
 {
     public function index()
     {
-        $services = Service::with(['createdBy', 'tags'])->latest()->paginate(10);
+        $services = Service::with(['createdBy', 'tags'])->orderBy('id')->paginate(10);
 
         return view('cms.service.index', compact('services'));
     }

@@ -18,41 +18,71 @@
                             @csrf
                             @method('PUT')
 
-                            <div class="mb-3">
-                                <label for="name" class="form-label">Name</label>
-                                <input type="text" id="name" name="name" value="{{ old('name', $detail->name) }}"
-                                    class="form-control @error('name') is-invalid @enderror">
-                                @error('name')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="heading" class="form-label">Heading</label>
+                                    <input type="text" id="heading" name="heading" value="{{ old('heading', $detail->heading) }}"
+                                        class="form-control @error('heading') is-invalid @enderror"
+                                        data-slug-source data-slug-target="#name">
+                                    @error('heading')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="name" class="form-label">Detail Name</label>
+                                    <input type="text" id="name" name="name" value="{{ old('name', $detail->name) }}"
+                                        class="form-control @error('name') is-invalid @enderror"
+                                        placeholder="our-achievements">
+                                    @error('name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
-                            <div class="mb-3">
-                                <label for="heading" class="form-label">Heading</label>
-                                <input type="text" id="heading" name="heading" value="{{ old('heading', $detail->heading) }}"
-                                    class="form-control @error('heading') is-invalid @enderror">
-                                @error('heading')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="image" class="form-label">Image</label>
+                                    <input type="text" id="image" name="image" value="{{ old('image', $detail->image) }}"
+                                        class="form-control @error('image') is-invalid @enderror">
+                                    @error('image')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="image_alt" class="form-label">Image Alt</label>
+                                    <input type="text" id="image_alt" name="image_alt" value="{{ old('image_alt', $detail->image_alt) }}"
+                                        class="form-control @error('image_alt') is-invalid @enderror">
+                                    @error('image_alt')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
-                            <div class="mb-3">
-                                <label for="url" class="form-label">URL</label>
-                                <input type="text" id="url" name="url" value="{{ old('url', $detail->url) }}"
-                                    class="form-control @error('url') is-invalid @enderror">
-                                @error('url')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea id="description" name="description" data-quill="snow"
+                                        class="form-control @error('description') is-invalid @enderror">{{ old('description', $detail->description) }}</textarea>
+                                    @error('description')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
 
-                            <div class="mb-4">
-                                <label for="description" class="form-label">Description</label>
-                                <textarea id="description" name="description" rows="5"
-                                    class="form-control @error('description') is-invalid @enderror">{{ old('description', $detail->description) }}</textarea>
-                                @error('description')
-                                    <div class="invalid-feedback">{{ $message }}</div>
-                                @enderror
+                            <div class="row">
+                                <div class="col-12 mb-4">
+                                    <label for="url" class="form-label">URL</label>
+                                    <input type="text" id="url" name="url" value="{{ old('url', $detail->url) }}"
+                                        class="form-control @error('url') is-invalid @enderror">
+                                    @error('url')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
                             </div>
+
+
 
                             <button type="submit" class="btn btn-primary">Update Detail</button>
                         </form>

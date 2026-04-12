@@ -34,7 +34,7 @@
                                 <tbody>
                                     @forelse ($tags as $tag)
                                         <tr>
-                                            <td>{{ $tags->firstItem() + $loop->index }}</td>
+                                            <td>{{ $tag->id }}</td>
                                             <td>{{ $tag->tag ?: '-' }}</td>
                                             <td>
                                                 @if ($tag->is_active)

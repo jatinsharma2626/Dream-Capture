@@ -10,7 +10,7 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $projects = Project::with('createdBy')->latest()->paginate(10);
+        $projects = Project::with('createdBy')->orderBy('id')->paginate(10);
 
         return view('cms.project.index', compact('projects'));
     }

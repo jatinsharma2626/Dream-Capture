@@ -15,6 +15,8 @@ class PageDetail extends Model
         'name',
         'heading',
         'description',
+        'image',
+        'image_alt',
         'url',
         'created_by',
     ];

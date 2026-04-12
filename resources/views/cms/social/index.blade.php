@@ -34,7 +34,7 @@
                                 <tbody>
                                     @forelse ($socials as $social)
                                         <tr>
-                                            <td>{{ $socials->firstItem() + $loop->index }}</td>
+                                            <td>{{ $social->id }}</td>
                                             <td>{{ $social->name ?: '-' }}</td>
                                             <td>{{ $social->url ?: '-' }}</td>
                                             <td class="text-muted">

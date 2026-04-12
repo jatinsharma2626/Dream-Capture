@@ -10,7 +10,7 @@ class TestimonialController extends Controller
 {
     public function index()
     {
-        $testimonials = Testimonial::with('createdBy')->latest()->paginate(10);
+        $testimonials = Testimonial::with('createdBy')->orderBy('id')->paginate(10);
 
         return view('cms.testimonial.index', compact('testimonials'));
     }

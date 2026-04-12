@@ -58,6 +58,16 @@
             min-width: 42px !important;
             overflow: hidden;
         }
+
+        .quill-snow-editor.ql-container {
+            height: auto !important;
+        }
+
+        .quill-snow-editor .ql-editor {
+            height: auto !important;
+            min-height: 150px;
+            max-height: 220px;
+        }
     </style>
 
 </head>
@@ -99,8 +109,7 @@
     <script src="{{ asset('cms/assets/js/pages/dashboard.js') }}"></script>
     <script src="{{ asset('cms/assets/vendor/quill/quill.min.js') }}"></script>
     <script src="{{ asset('cms/assets/js/components/form-quilljs.js') }}"></script>
-<<<<<<< ours
-=======
+    <script src="{{ asset('cms/assets/js/components/form-slugify.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const html = document.documentElement;
@@ -143,7 +152,6 @@
             observer.observe(html, { attributes: true, attributeFilter: ['data-sidenav-size'] });
         });
     </script>
->>>>>>> theirs
 
 </body>
 

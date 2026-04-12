@@ -50,7 +50,7 @@
 
                             <div class="mb-4">
                                 <label for="description" class="form-label">Description</label>
-                                <textarea id="description" name="description" rows="5" class="form-control">{{ old('description', $project->description) }}</textarea>
+                                <textarea id="description" name="description" rows="5" data-quill="snow" class="form-control">{{ old('description', $project->description) }}</textarea>
                             </div>
 
                             <button type="submit" class="btn btn-primary">Update Project</button>

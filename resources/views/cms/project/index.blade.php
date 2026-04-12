@@ -38,7 +38,7 @@
                                 <tbody>
                                     @forelse ($projects as $project)
                                         <tr>
-                                            <td>{{ $projects->firstItem() + $loop->index }}</td>
+                                            <td>{{ $project->id }}</td>
                                             <td>{{ $project->title ?: '-' }}</td>
                                             <td>{{ $project->category ?: '-' }}</td>
                                             <td>{{ $project->url ?: '-' }}</td>

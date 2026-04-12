@@ -11,7 +11,7 @@ class PageDetailController extends Controller
 {
     public function index(Page $page)
     {
-        $details = $page->details()->with('createdBy')->latest()->paginate(10);
+        $details = $page->details()->with('createdBy')->orderBy('id')->paginate(10);
 
         return view('cms.page.detail.index', compact('page', 'details'));
     }
@@ -23,6 +23,8 @@ class PageDetailController extends Controller
             'heading'     => ['nullable', 'string', 'max:255'],
             'url'         => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'image'       => ['nullable', 'string', 'max:255'],
+            'image_alt'   => ['nullable', 'string', 'max:255'],
         ]);
 
         $detail              = new PageDetail();
@@ -31,6 +33,8 @@ class PageDetailController extends Controller
         $detail->heading     = $request->heading;
         $detail->url         = $request->url;
         $detail->description = $request->description;
+        $detail->image       = $request->image;
+        $detail->image_alt   = $request->image_alt;
         $detail->created_by  = auth()->id();
         $detail->save();
 
@@ -54,12 +58,16 @@ class PageDetailController extends Controller
             'heading'     => ['nullable', 'string', 'max:255'],
             'url'         => ['nullable', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
+            'image'       => ['nullable', 'string', 'max:255'],
+            'image_alt'   => ['nullable', 'string', 'max:255'],
         ]);
 
         $detail->name        = $request->name;
         $detail->heading     = $request->heading;
         $detail->url         = $request->url;
         $detail->description = $request->description;
+        $detail->image       = $request->image;
+        $detail->image_alt   = $request->image_alt;
         $detail->save();
 
         return redirect()->route('page.detail.index', $page)->with('success', 'Detail updated successfully.');

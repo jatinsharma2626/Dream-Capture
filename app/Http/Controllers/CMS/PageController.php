@@ -10,7 +10,7 @@ class PageController extends Controller
 {
     public function index()
     {
-        $pages = Page::withCount('details')->with('createdBy')->latest()->paginate(10);
+        $pages = Page::withCount('details')->with('createdBy')->orderBy('id')->paginate(10);
 
         return view('cms.page.index', compact('pages'));
     }

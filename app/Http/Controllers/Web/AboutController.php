@@ -3,11 +3,18 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\cms\OurAchievement;
+use App\Models\cms\Page;
+use App\Models\cms\Social;
+use App\Models\cms\Team;
 
 class AboutController extends Controller
 {
     public function index()
     {
+
+        $aboutPage = Page::findByName('About');
+
         $hero = [
             'heading'     => 'About us',
             'subtitle'    => "We're a creative video agency crafting stories that inspire, engage, & elevate brands globally.",
@@ -29,54 +36,50 @@ class AboutController extends Controller
 
         $teamIntro = 'Meet the talented creatives behind Dream Capture, dedicated to crafting exceptional visuals & bringing every story to life.';
 
-        $team = [
-            [
-                'name'        => 'Liam Carter',
-                'role'        => 'Creative Director',
-                'photo_class' => 'team-card__photo--1',
-                'socials'     => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-            ],
-            [
-                'name'        => 'Noah Reed',
-                'role'        => 'Senior Videographer',
-                'photo_class' => 'team-card__photo--2',
-                'socials'     => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-            ],
-            [
-                'name'        => 'Ethan Brooks',
-                'role'        => 'Post-Production Lead',
-                'photo_class' => 'team-card__photo--3',
-                'socials'     => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-            ],
-            [
-                'name'        => 'Ryan Cole',
-                'role'        => 'Visual Effects Artist',
-                'photo_class' => 'team-card__photo--4',
-                'socials'     => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-            ],
-        ];
+        $team = Team::with('socials')
+            ->orderBy('id')
+            ->get()
+            ->map(function (Team $member) {
+                return [
+                    'name' => $member->name,
+                    'role' => $member->role,
+                    'photo' => $member->photo,
+                    'socials' => $member->socials->map(function (Social $social) {
+                        return [
+                            'name' => strtolower($social->name),
+                            'url' => $social->pivot?->url,
+                        ];
+                    })->filter(fn (array $social) => filled($social['url']))->values()->all(),
+                ];
+            })
+            ->all();
 
         $awardsIntro = 'Proudly recognized for creativity, innovation, and excellence in delivering outstanding video experiences.';
 
-        $awards = [
-            ['name' => 'Best Creative Video Agency',         'description' => 'Recognized for producing visually stunning, story-driven videos that inspire audiences and set new creative standards in modern cinematic production.',          'year' => '2025'],
-            ['name' => 'Excellence in Cinematic Production', 'description' => 'Awarded for exceptional craftsmanship, direction, and storytelling that blend creativity and precision to deliver unforgettable cinematic brand experiences.',    'year' => '2024'],
-            ['name' => 'Innovation in Visual Storytelling',  'description' => 'Honored for redefining visual storytelling through innovative ideas, artistic direction, and emotional depth that connect audiences with every frame.',           'year' => '2023'],
-            ['name' => 'Outstanding Brand Film Award',       'description' => 'Celebrated for creating meaningful brand films that combine authenticity, creativity, and emotion to elevate brand presence and audience connection.',             'year' => '2022'],
-            ['name' => 'Best Editing & Post-Production',     'description' => 'Recognized for seamless editing, cinematic transitions, and precise post-production work that consistently elevates the quality of every project.',               'year' => '2021'],
-        ];
+        $ourAchievements = OurAchievement::query()
+            ->orderByDesc('year')
+            ->orderBy('id')
+            ->get()
+            ->map(function (OurAchievement $ourAchievement) {
+                return [
+                    'name' => $ourAchievement->name,
+                    'description' => $ourAchievement->description,
+                    'year' => $ourAchievement->year,
+                ];
+            })
+            ->all();
 
-        $socials = [
-            ['name' => 'Facebook',  'url' => '#'],
-            ['name' => 'Instagram', 'url' => '#'],
-            ['name' => 'X-Twitter', 'url' => '#'],
-            ['name' => 'Dribbble',  'url' => '#'],
-            ['name' => 'Youtube',   'url' => '#'],
-        ];
+        $socials = Social::orderBy('id')
+            ->get(['name', 'url'])
+            ->map(fn (Social $social) => [
+                'name' => $social->name,
+                'url' => $social->url,
+            ])
+            ->all();
 
-        return view('web.about', compact(
+        return view('web.about', compact('aboutPage',
             'hero', 'storyItems', 'teamIntro', 'team',
-            'awardsIntro', 'awards', 'socials'
+            'awardsIntro', 'ourAchievements', 'socials'
         ));
     }
 }

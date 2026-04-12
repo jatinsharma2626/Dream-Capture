@@ -10,7 +10,7 @@ class SocialController extends Controller
 {
     public function index()
     {
-        $socials = Social::latest()->paginate(10);
+        $socials = Social::orderBy('id')->paginate(10);
 
         return view('cms.social.index', compact('socials'));
     }

@@ -11,7 +11,7 @@ class UserController extends Controller
 {
     public function index()
     {
-        $users = User::latest()->paginate(10);
+        $users = User::orderBy('id')->paginate(10);
 
         return view('cms.user.index', compact('users'));
     }

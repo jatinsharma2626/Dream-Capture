@@ -10,7 +10,7 @@ class TagController extends Controller
 {
     public function index()
     {
-        $tags = Tag::latest()->paginate(10);
+        $tags = Tag::orderBy('id')->paginate(10);
 
         return view('cms.tag.index', compact('tags'));
     }

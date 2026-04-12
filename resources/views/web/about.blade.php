@@ -35,10 +35,10 @@
 
         <div class="about-hero__heading-area">
             <h1 class="about-hero__heading">
-                {{ $hero['heading'] ?? 'About us' }}
+                {{ $aboutPage?->detail('introduction')?->heading }}
             </h1>
             <p class="about-hero__subtitle">
-                {{ $hero['subtitle'] ?? "We're a creative video agency crafting stories that inspire, engage, & elevate brands globally." }}
+                {{ $aboutPage?->detail('introduction')?->description }}
             </p>
         </div>
     </div>
@@ -50,34 +50,24 @@
 
 <section id="story-section">
 
-    @php
-        $storyItems = $storyItems ?? [
-            [
-                'number'      => '001.',
-                'title'       => 'Our Story',
-                'description' => 'Dream Capture began with a simple yet powerful vision â€” to transform creative ideas into cinematic stories that inspire and connect people everywhere. From our humble beginnings as a small, passionate production team, we\'ve grown into a full-scale creative agency trusted by global brands. Today, we continue crafting visuals that spark emotion, build connection, and elevate every story we tell.',
-            ],
-            [
-                'number'      => '002.',
-                'title'       => 'Our Mission',
-                'description' => 'Our mission is to deliver powerful, emotion-driven videos that deeply engage audiences, strengthen brands, and create lasting impressions. We believe every story deserves to be told with passion, precision, and creativity â€” transforming ideas into visuals that inspire, connect, and endure. At Dream Capture, we turn every client\'s vision into an unforgettable cinematic experience that truly stands out.',
-            ],
-        ];
-    @endphp
-
     <div class="story-list">
-        @foreach($storyItems as $item)
+
             <div class="story-item">
-                <div class="story-item__number">{{ $item['number'] }}</div>
-                <h2 class="story-item__title">{{ $item['title'] }}</h2>
-                <p class="story-item__text">{{ $item['description'] }}</p>
+                <div class="story-item__number">1 .</div>
+                <h2 class="story-item__title">{{ $aboutPage?->detail('our-story')?->heading }}</h2>
+                <p class="story-item__text">{{ $aboutPage?->detail('our-story')?->description }}</p>
             </div>
-        @endforeach
+            <div class="story-item">
+                <div class="story-item__number">2 .</div>
+                <h2 class="story-item__title">{{ $aboutPage?->detail('our-mission')?->heading }}</h2>
+                <p class="story-item__text">{{ $aboutPage?->detail('our-mission')?->description }}</p>
+            </div>
+
     </div>
 
     <div class="story-images">
-        <div class="story-image story-image--1"></div>
-        <div class="story-image story-image--2"></div>
+        <div class="story-image story-image--1">{{ $aboutPage?->detail('our-story')?->image }}</div>
+        <div class="story-image story-image--2">{{ $aboutPage?->detail('our-mission')?->image }}</div>
     </div>
 
 </section>
@@ -105,72 +95,45 @@
     </div>
 
     <div class="team-grid">
-        @php
-            $team = $team ?? [
-                [
-                    'name'       => 'Liam Carter',
-                    'role'       => 'Creative Director',
-                    'photo_class'=> 'team-card__photo--1',
-                    'socials'    => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-                ],
-                [
-                    'name'       => 'Noah Reed',
-                    'role'       => 'Senior Videographer',
-                    'photo_class'=> 'team-card__photo--2',
-                    'socials'    => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-                ],
-                [
-                    'name'       => 'Ethan Brooks',
-                    'role'       => 'Post-Production Lead',
-                    'photo_class'=> 'team-card__photo--3',
-                    'socials'    => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-                ],
-                [
-                    'name'       => 'Ryan Cole',
-                    'role'       => 'Visual Effects Artist',
-                    'photo_class'=> 'team-card__photo--4',
-                    'socials'    => ['twitter' => '#', 'dribbble' => '#', 'instagram' => '#', 'linkedin' => '#'],
-                ],
-            ];
-        @endphp
-
         @foreach($team as $member)
             <div class="team-card">
-                <div class="team-card__photo {{ $member['photo_class'] }}"></div>
+                <div class="team-card__photo {{ $member['photo'] }}"></div>
                 <div class="team-card__body">
                     <div>
                         <h3 class="team-card__name">{{ $member['name'] }}</h3>
                         <p class="team-card__role">{{ $member['role'] }}</p>
                     </div>
                     <div class="team-card__socials">
-                        <a href="{{ $member['socials']['twitter'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="Twitter">
-                            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1 1l5 5.5L1 13h2l3.5-4 3.5 4H13L8 7l5-6h-2L8 5 4.5 1H1z"/>
-                            </svg>
-                        </a>
-                        <a href="{{ $member['socials']['dribbble'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="Dribbble">
-                            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                                <circle cx="7" cy="7" r="6"/>
-                                <path d="M1.5 4.5c1.5 1 3.5 1.5 5.5 1.5s4-.5 5.5-1.5"/>
-                                <path d="M4 1.5c1 2 1.5 4.5 1.5 7"/>
-                                <path d="M10 1.5c-1 2-1.5 4.5-1.5 7"/>
-                            </svg>
-                        </a>
-                        <a href="{{ $member['socials']['instagram'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="Instagram">
-                            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="1" y="1" width="12" height="12" rx="3"/>
-                                <circle cx="7" cy="7" r="3"/>
-                                <circle cx="10.5" cy="3.5" r="0.5" fill="currentColor" stroke="none"/>
-                            </svg>
-                        </a>
-                        <a href="{{ $member['socials']['linkedin'] }}" class="team-card__social-btn" target="_blank" rel="noopener" aria-label="LinkedIn">
-                            <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="1" y="1" width="12" height="12" rx="2"/>
-                                <line x1="4" y1="5.5" x2="4" y2="10"/>
-                                <line x1="4" y1="3.5" x2="4" y2="4"/>
-                                <path d="M7 5.5v4.5M7 7.5c0-1 .8-2 2-2s2 1 2 2V10"/>
-                            </svg>
-                        </a>
+                        @foreach($member['socials'] as $social)
+                            <a href="{{ $social['url'] }}" class="team-card__social-btn" target="_blank" rel="noopener"
+                                aria-label="{{ ucfirst($social['name']) }}">
+                                @if($social['name'] === 'x-twitter')
+                                    <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 1l5 5.5L1 13h2l3.5-4 3.5 4H13L8 7l5-6h-2L8 5 4.5 1H1z"/>
+                                    </svg>
+                                @elseif($social['name'] === 'dribbble')
+                                    <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                                        <circle cx="7" cy="7" r="6"/>
+                                        <path d="M1.5 4.5c1.5 1 3.5 1.5 5.5 1.5s4-.5 5.5-1.5"/>
+                                        <path d="M4 1.5c1 2 1.5 4.5 1.5 7"/>
+                                        <path d="M10 1.5c-1 2-1.5 4.5-1.5 7"/>
+                                    </svg>
+                                @elseif($social['name'] === 'instagram')
+                                    <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="1" y="1" width="12" height="12" rx="3"/>
+                                        <circle cx="7" cy="7" r="3"/>
+                                        <circle cx="10.5" cy="3.5" r="0.5" fill="currentColor" stroke="none"/>
+                                    </svg>
+                                @elseif($social['name'] === 'linkedin')
+                                    <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="1" y="1" width="12" height="12" rx="2"/>
+                                        <line x1="4" y1="5.5" x2="4" y2="10"/>
+                                        <line x1="4" y1="3.5" x2="4" y2="4"/>
+                                        <path d="M7 5.5v4.5M7 7.5c0-1 .8-2 2-2s2 1 2 2V10"/>
+                                    </svg>
+                                @endif
+                            </a>
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -193,10 +156,10 @@
 
     <div class="section-header">
         <div class="section-label section-header__label">Awards &amp; Recognitions</div>
-        <h2 class="section-header__title">Our Achievements</h2>
+        <h2 class="section-header__title">{{ $aboutPage?->detail('our-achievements')?->heading }}</h2>
         <div class="section-header__meta">
             <p class="section-header__desc">
-                {{ $awardsIntro ?? 'Proudly recognized for creativity, innovation, and excellence in delivering outstanding video experiences.' }}
+                {{ $aboutPage?->detail('our-achievements')?->heading }}
             </p>
             <a href="/contact" class="btn-primary">
                 Contact Us
@@ -217,37 +180,7 @@
             <div class="awards-table__header-cell awards-table__header-cell--right">Year:</div>
         </div>
 
-        @php
-            $awards = $awards ?? [
-                [
-                    'name'        => 'Best Creative Video Agency',
-                    'description' => 'Recognized for producing visually stunning, story-driven videos that inspire audiences and set new creative standards in modern cinematic production.',
-                    'year'        => '2025',
-                ],
-                [
-                    'name'        => 'Excellence in Cinematic Production',
-                    'description' => 'Awarded for exceptional craftsmanship, direction, and storytelling that blend creativity and precision to deliver unforgettable cinematic brand experiences.',
-                    'year'        => '2024',
-                ],
-                [
-                    'name'        => 'Innovation in Visual Storytelling',
-                    'description' => 'Honored for redefining visual storytelling through innovative ideas, artistic direction, and emotional depth that connect audiences with every frame.',
-                    'year'        => '2023',
-                ],
-                [
-                    'name'        => 'Outstanding Brand Film Award',
-                    'description' => 'Celebrated for creating meaningful brand films that combine authenticity, creativity, and emotion to elevate brand presence and audience connection.',
-                    'year'        => '2022',
-                ],
-                [
-                    'name'        => 'Best Editing & Post-Production',
-                    'description' => 'Recognized for seamless editing, cinematic transitions, and precise post-production work that consistently elevates the quality of every project.',
-                    'year'        => '2021',
-                ],
-            ];
-        @endphp
-
-        @foreach($awards as $award)
+        @foreach($ourAchievements as $award)
             <div class="awards-table__row">
                 <div class="awards-table__name">{{ $award['name'] }}</div>
                 <div class="awards-table__desc">{{ $award['description'] }}</div>

@@ -82,6 +82,16 @@
                                         <span class="menu-text">Socials</span>
                                     </a>
                                 </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('team.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Teams</span>
+                                    </a>
+                                </li>
+                                <li class="side-nav-item">
+                                    <a href="{{ route('our-achievement.index') }}" class="side-nav-link">
+                                        <span class="menu-text">Our Achievements</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>

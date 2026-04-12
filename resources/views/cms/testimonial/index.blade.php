@@ -36,7 +36,7 @@
                                 <tbody>
                                     @forelse ($testimonials as $testimonial)
                                         <tr>
-                                            <td>{{ $testimonials->firstItem() + $loop->index }}</td>
+                                            <td>{{ $testimonial->id }}</td>
                                             <td>{{ $testimonial->name ?: '-' }}</td>
                                             <td>{{ $testimonial->url ?: '-' }}</td>
                                             <td>{{ $testimonial->image ?: '-' }}</td>

@@ -32,7 +32,6 @@
                                         <th>#</th>
                                         <th>Name</th>
                                         <th>Heading</th>
-                                        <th>URL</th>
                                         <th>Description</th>
                                         <th>Created By</th>
                                         <th>Actions</th>
@@ -41,18 +40,9 @@
                                 <tbody>
                                     @forelse ($details as $detail)
                                         <tr>
-                                            <td>{{ $details->firstItem() + $loop->index }}</td>
+                                            <td>{{ $detail->id }}</td>
                                             <td>{{ $detail->name ?: '-' }}</td>
                                             <td>{{ $detail->heading ?: '-' }}</td>
-                                            <td>
-                                                @if ($detail->url)
-                                                    <a href="{{ $detail->url }}" target="_blank" rel="noopener noreferrer">
-                                                        {{ $detail->url }}
-                                                    </a>
-                                                @else
-                                                    <span class="text-muted">-</span>
-                                                @endif
-                                            </td>
                                             <td>{{ \Illuminate\Support\Str::limit($detail->description, 80) ?: '-' }}</td>
                                             <td>{{ $detail->createdBy?->name ?? '-' }}</td>
                                             <td class="text-muted">
@@ -71,7 +61,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" class="text-center text-muted py-4">No details yet.</td>
+                                            <td colspan="6" class="text-center text-muted py-4">No details yet.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

@@ -38,7 +38,7 @@
                                 <tbody>
                                     @forelse ($services as $service)
                                         <tr>
-                                            <td>{{ $services->firstItem() + $loop->index }}</td>
+                                            <td>{{ $service->id }}</td>
                                             <td>{{ $service->title ?: '-' }}</td>
                                             <td>{{ $service->url ?: '-' }}</td>
                                             <td>{{ $service->image ?: '-' }}</td>

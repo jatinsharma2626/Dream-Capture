@@ -38,7 +38,7 @@
 
                             <div class="mb-3">
                                 <label for="description" class="form-label">Description</label>
-                                <textarea id="description" name="description" rows="5"
+                                <textarea id="description" name="description" rows="5" data-quill="snow"
                                     class="form-control @error('description') is-invalid @enderror">{{ old('description', $blog->description) }}</textarea>
                                 @error('description')
                                     <div class="invalid-feedback">{{ $message }}</div>

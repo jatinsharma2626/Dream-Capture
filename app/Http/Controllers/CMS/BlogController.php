@@ -10,7 +10,7 @@ class BlogController extends Controller
 {
     public function index()
     {
-        $blogs = Blog::latest()->paginate(10);
+        $blogs = Blog::orderBy('id')->paginate(10);
 
         return view('cms.blog.index', compact('blogs'));
     }

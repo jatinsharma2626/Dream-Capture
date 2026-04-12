@@ -35,7 +35,7 @@
                                 <tbody>
                                     @forelse ($faqs as $faq)
                                         <tr>
-                                            <td>{{ $faqs->firstItem() + $loop->index }}</td>
+                                            <td>{{ $faq->id }}</td>
                                             <td>{{ $faq->question ?: '-' }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($faq->answer, 80) ?: '-' }}</td>
                                             <td>
