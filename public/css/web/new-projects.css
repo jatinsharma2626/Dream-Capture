@@ -72,7 +72,11 @@
     color: #fff;
 }
 
-.projects-hero__metric-value span {
+.projects-hero__metric-value .js-count-up {
+    color: #fff;
+}
+
+.projects-hero__metric-value > span:last-child {
     color: var(--color-accent);
 }
 

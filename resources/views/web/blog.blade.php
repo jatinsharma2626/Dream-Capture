@@ -17,57 +17,33 @@
 
         <div>
             <h1 class="blog-hero__heading">
-                {{ $hero['heading'] ?? 'Latest News' }}
+               {{ $blogPage?->detail('latest-news')?->heading }}
             </h1>
             <p class="blog-hero__subtitle">
-                {{ $hero['subtitle'] ?? 'Explore creative insights, production tips, and behind-the-scenes stories from Dream Capture.' }}
+               {{ $blogPage?->detail('latest-news')?->description }}
             </p>
         </div>
 
     </div>
 </section>
 
-
-@php
-    $featuredPost = $featuredPost ?? [
-        'title'    => 'How visual storytelling transforms brands through creative direction',
-        'desc'     => 'Explore how visual storytelling and creative direction combine to create brand experiences that captivate audiences and inspire emotion.',
-        'category' => 'Creative Direction',
-        'date'     => 'Nov 4, 2025',
-        'read_time'=> '6 min read',
-        'slug'     => 'how-visual-storytelling-transforms-brands-through-creative-direction',
-        'image_url'=> '',
-    ];
-@endphp
-
 <section id="featured-post-section">
-    <a href="/blogs/{{ $featuredPost['slug'] }}" class="featured-post">
-
-        <div class="featured-post__image"></div>
-        <div class="featured-post__content">
-            <div>
-                <h2 class="featured-post__title">{{ $featuredPost['title'] }}</h2>
-                <p class="featured-post__desc">{{ $featuredPost['desc'] }}</p>
+    @if($featuredPost)
+        <a href="{{ route('blog.show', $featuredPost['slug']) }}" class="featured-post">
+            <div class="featured-post__image" style="{{ filled($featuredPost['image']) ? "background-image: url('{$featuredPost['image']}');" : '' }}"></div>
+            <div class="featured-post__content">
+                <div>
+                    <h2 class="featured-post__title">{{ $featuredPost['title'] }}</h2>
+                    <p class="featured-post__desc">{{ $featuredPost['desc'] }}</p>
+                </div>
+                <div class="featured-post__meta">
+                    <span class="meta-tag">{{ $featuredPost['category'] }}</span>
+                    <span class="meta-tag">{{ $featuredPost['date'] }}</span>
+                </div>
             </div>
-            <div class="featured-post__meta">
-                <span class="meta-tag">{{ $featuredPost['category'] }}</span>
-                <span class="meta-tag">{{ $featuredPost['date'] }}</span>
-                <span class="meta-tag">{{ $featuredPost['read_time'] }}</span>
-            </div>
-        </div>
-
-    </a>
+        </a>
+    @endif
 </section>
-
-
-@php
-    $categories = $categories ?? [
-        'All Articles',
-        'Video Production',
-        'Creative Direction',
-        'Post-Production & Editing',
-    ];
-@endphp
 
 <section id="filter-section">
     <h2 class="filter__heading">Explore by category</h2>
@@ -85,75 +61,15 @@
 
 
 <section id="blog-grid-section">
-
-    @php
-        $posts = $posts ?? [
-            [
-                'title'      => 'Why cinematic storytelling matters in modern video production',
-                'category'   => 'Video Production',
-                'date'       => 'Nov 4, 2025',
-                'read_time'  => '4 min read',
-                'slug'       => 'why-cinematic-storytelling-matters-in-modern-video-production',
-                'has_image'  => false,
-                'image_url'  => '',
-            ],
-            [
-                'title'      => 'How creative direction defines the success of visual campaigns',
-                'category'   => 'Creative Direction',
-                'date'       => 'Nov 4, 2025',
-                'read_time'  => '5 min read',
-                'slug'       => 'how-creative-direction-defines-the-success-of-visual-campaigns',
-                'has_image'  => false,
-                'image_url'  => '',
-            ],
-            [
-                'title'      => 'Why post-production shapes the emotional impact of storytelling',
-                'category'   => 'Post-Production & Editing',
-                'date'       => 'Nov 4, 2025',
-                'read_time'  => '7 min read',
-                'slug'       => 'why-post-production-shapes-the-emotional-impact-of-storytelling',
-                'has_image'  => true,
-                'image_url'  => '',
-            ],
-            [
-                'title'      => 'How visual storytelling transforms brands through creative direction',
-                'category'   => 'Creative Direction',
-                'date'       => 'Nov 4, 2025',
-                'read_time'  => '6 min read',
-                'slug'       => 'how-visual-storytelling-transforms-brands-through-creative-direction',
-                'has_image'  => true,
-                'image_url'  => '',
-            ],
-            [
-                'title'      => 'How storytelling enhances emotional depth in brand videos',
-                'category'   => 'Video Production',
-                'date'       => 'Oct 20, 2025',
-                'read_time'  => '5 min read',
-                'slug'       => 'how-storytelling-enhances-emotional-depth-in-brand-videos',
-                'has_image'  => true,
-                'image_url'  => '',
-            ],
-            [
-                'title'      => 'The role of color grading in cinematic video production',
-                'category'   => 'Post-Production & Editing',
-                'date'       => 'Oct 14, 2025',
-                'read_time'  => '4 min read',
-                'slug'       => 'the-role-of-color-grading-in-cinematic-video-production',
-                'has_image'  => true,
-                'image_url'  => '',
-            ],
-        ];
-    @endphp
-
     <div class="blog-grid" id="blog-grid">
         @foreach($posts as $index => $post)
             <a
-                href="/blogs/{{ $post['slug'] }}"
+                href="{{ route('blog.show', $post['slug']) }}"
                 class="blog-card blog-card--{{ $index + 1 }} {{ !$post['has_image'] ? 'blog-card--no-image' : '' }}"
                 data-category="{{ \Str::slug($post['category']) }}"
             >
                 @if($post['has_image'])
-                    <div class="blog-card__image"></div>
+                    <div class="blog-card__image" style="{{ filled($post['image']) ? "background-image: url('{$post['image']}');" : '' }}"></div>
                 @endif
 
                 <div class="blog-card__body">
@@ -161,7 +77,6 @@
                     <div class="blog-card__meta">
                         <span class="meta-tag">{{ $post['category'] }}</span>
                         <span class="meta-tag">{{ $post['date'] }}</span>
-                        <span class="meta-tag">{{ $post['read_time'] }}</span>
                     </div>
                 </div>
             </a>
@@ -180,9 +95,10 @@
 
 <section id="newsletter-section">
     <div class="newsletter__text">
-        <div class="newsletter__label">Stay Updated</div>
+        <div class="newsletter__label">{{ $blogPage?->detail('stay-updated')?->heading }}
+        </div>
         <h2 class="newsletter__heading">
-            {{ $newsletter['heading'] ?? "Get creative insights delivered to your inbox" }}
+            {{ $blogPage?->detail('stay-updated')?->description }}
         </h2>
     </div>
     <form class="newsletter__form" onsubmit="return false;">
@@ -271,4 +187,3 @@
 })();
 </script>
 @endsection
-

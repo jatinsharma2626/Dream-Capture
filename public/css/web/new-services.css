@@ -234,7 +234,8 @@
     line-height: 1;
     color: #fff;
 }
-.stat-cell__value span { color: var(--color-accent); }
+.stat-cell__value .js-count-up { color: #fff; }
+.stat-cell__value > span:last-child { color: var(--color-accent); }
 
 .stat-cell__label {
     font-size: 13px;

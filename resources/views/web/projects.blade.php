@@ -14,40 +14,53 @@
             <span class="section-label">Our Projects</span>
         </div>
         <div>
-            <h1 class="projects-hero__heading">{{ $hero['heading'] ?? 'Selected Work' }}</h1>
+            <h1 class="projects-hero__heading">{{ $projectPage?->detail('our-projects')?->heading }}</h1>
             <p class="projects-hero__subtitle">
-                {{ $hero['subtitle'] ?? 'A curated showcase of brand films, commercial campaigns, and visual stories shaped with Dream Capture craft.' }}
+                {{ $projectPage?->detail('our-projects')?->description }}
             </p>
         </div>
     </div>
     <div class="projects-hero__metrics">
-        @foreach(($metrics ?? []) as $metric)
             <div class="projects-hero__metric">
-                <div class="projects-hero__metric-value">{{ $metric['value'] }}<span>{{ $metric['suffix'] }}</span></div>
-                <div class="projects-hero__metric-label">{{ $metric['label'] }}</div>
+                <div class="projects-hero__metric-value">
+                    <span class="js-count-up" data-count-to="{{ (int) ($projectPage?->detail('projects-delivered')?->description ?? 0) }}">0</span><span>+</span>
+                </div>
+                <div class="projects-hero__metric-label">{{ $projectPage?->detail('projects-delivered')?->heading }}</div>
             </div>
-        @endforeach
+            <div class="projects-hero__metric">
+                <div class="projects-hero__metric-value">
+                    <span class="js-count-up" data-count-to="{{ (int) ($projectPage?->detail('industries-served')?->description ?? 0) }}">0</span><span>+</span>
+                </div>
+                <div class="projects-hero__metric-label">{{ $projectPage?->detail('industries-served')?->heading }}</div>
+            </div>
+            <div class="projects-hero__metric">
+                <div class="projects-hero__metric-value">
+                    <span class="js-count-up" data-count-to="{{ (int) ($projectPage?->detail('client-satisfaction')?->description ?? 0) }}">0</span><span>%</span>
+                </div>
+                <div class="projects-hero__metric-label">{{ $projectPage?->detail('client-satisfaction')?->heading }}</div>
+            </div>
     </div>
 </section>
 
 <section id="featured-project-section">
-    <a href="/projects/{{ $featuredProject['slug'] ?? 'lumen-brew' }}" class="featured-project">
-        <div class="featured-project__image"></div>
-        <div class="featured-project__content">
-            <div>
-                <div class="featured-project__eyebrow">Featured Project</div>
-                <h2 class="featured-project__title">{{ $featuredProject['title'] ?? 'Lumen Brew Launch Film' }}</h2>
-                <p class="featured-project__desc">
-                    {{ $featuredProject['description'] ?? 'A cinematic launch campaign blending product storytelling, tactile visuals, and atmospheric motion to position Lumen Brew as a premium lifestyle brand.' }}
-                </p>
+    @if($featuredProject)
+        <a href="{{ route('project.show', $featuredProject['slug']) }}" class="featured-project">
+            <div class="featured-project__image" style="{{ filled($featuredProject['image']) ? "background-image: url('{$featuredProject['image']}');" : '' }}" aria-label="{{ $featuredProject['image_alt'] ?? $featuredProject['title'] }}"></div>
+            <div class="featured-project__content">
+                <div>
+                    <div class="featured-project__eyebrow">Featured Project</div>
+                    <h2 class="featured-project__title">{{ $featuredProject['title'] }}</h2>
+                    <p class="featured-project__desc">
+                        {{ $featuredProject['description'] }}
+                    </p>
+                </div>
+                <div class="featured-project__meta">
+                    <span class="project-meta-tag">{{ $featuredProject['category'] }}</span>
+                    <span class="project-meta-tag">{{ $featuredProject['year'] }}</span>
+                </div>
             </div>
-            <div class="featured-project__meta">
-                <span class="project-meta-tag">{{ $featuredProject['category'] ?? 'Brand Film' }}</span>
-                <span class="project-meta-tag">{{ $featuredProject['year'] ?? '2025' }}</span>
-                <span class="project-meta-tag">{{ $featuredProject['duration'] ?? '02:40' }}</span>
-            </div>
-        </div>
-    </a>
+        </a>
+    @endif
 </section>
 
 <section id="projects-filter-section">
@@ -68,11 +81,11 @@
     <div class="projects-grid" id="projects-grid">
         @foreach(($projects ?? []) as $index => $project)
             <a
-                href="/projects/{{ $project['slug'] }}"
+                href="{{ route('project.show', $project['slug']) }}"
                 class="project-showcase-card project-showcase-card--{{ ($index % 8) + 1 }}"
                 data-category="{{ \Illuminate\Support\Str::slug($project['category']) }}"
             >
-                <div class="project-showcase-card__image"></div>
+                <div class="project-showcase-card__image" style="{{ filled($project['image']) ? "background-image: url('{$project['image']}');" : '' }}" aria-label="{{ $project['image_alt'] ?? $project['title'] }}"></div>
                 <div class="project-showcase-card__overlay"></div>
                 <div class="project-showcase-card__body">
                     <div class="project-showcase-card__top">
@@ -91,8 +104,8 @@
 
 <section id="projects-process-section">
     <div class="projects-process__header">
-        <div class="section-label">Our Approach</div>
-        <h2 class="projects-process__title">From concept to final frame, every project is built to feel intentional.</h2>
+        <div class="section-label">{{ $projectPage?->detail('our-approach')?->heading }}</div>
+        <h2 class="projects-process__title">{{ $projectPage?->detail('our-approach')?->description }}</h2>
         <a href="/contact" class="btn-primary">
             Start Your Project
             <span class="btn-arrow">
@@ -104,21 +117,30 @@
         </a>
     </div>
     <div class="projects-process__grid">
-        @foreach(($process ?? []) as $step)
             <div class="projects-process__card">
-                <div class="projects-process__number">{{ $step['number'] }}</div>
-                <h3 class="projects-process__card-title">{{ $step['title'] }}</h3>
-                <p class="projects-process__card-desc">{{ $step['desc'] }}</p>
+                <div class="projects-process__number">01</div>
+                <h3 class="projects-process__card-title">{{ $projectPage?->detail('creative-discovery')?->heading }}</h3>
+                <p class="projects-process__card-desc">{{ $projectPage?->detail('creative-discovery')?->description }}</p>
             </div>
-        @endforeach
+             <div class="projects-process__card">
+                <div class="projects-process__number">01</div>
+                <h3 class="projects-process__card-title">{{ $projectPage?->detail('production-precision')?->heading }}</h3>
+                <p class="projects-process__card-desc">{{ $projectPage?->detail('production-precision')?->description }}</p>
+            </div>
+             <div class="projects-process__card">
+                <div class="projects-process__number">01</div>
+                <h3 class="projects-process__card-title">{{ $projectPage?->detail('polished-delivery')?->heading }}</h3>
+                <p class="projects-process__card-desc">{{ $projectPage?->detail('polished-delivery')?->description }}</p>
+            </div>
+
     </div>
 </section>
 
 <section id="projects-cta-section">
     <div class="projects-cta__content">
-        <span class="projects-cta__label">{{ $cta['label'] ?? 'Start A Project' }}</span>
+        <span class="projects-cta__label">{{ $projectPage?->detail('start-a-project')?->heading }}</span>
         <h2 class="projects-cta__heading">
-            {{ $cta['heading'] ?? 'Have a campaign, product, or story in mind? Let Dream Capture turn it into a standout visual experience.' }}
+            {{ $projectPage?->detail('start-a-project')?->description }}
         </h2>
         <a href="/contact" class="btn-primary">
             Contact Us
@@ -134,6 +156,7 @@
 @endsection
 
 @section('scripts')
+<script src="{{ asset('js/web/common.js') }}"></script>
 <script>
 (() => {
     const filterBtns = document.querySelectorAll('.projects-filter__btn');

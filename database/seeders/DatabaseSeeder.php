@@ -17,6 +17,8 @@ class DatabaseSeeder extends Seeder
             SocialSeeder::class,
             TeamSeeder::class,
             OurAchievementSeeder::class,
+            BlogCategorySeeder::class,
+            BlogSeeder::class,
         ]);
 
         User::firstOrCreate([

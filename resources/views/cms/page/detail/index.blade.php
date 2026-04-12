@@ -40,7 +40,7 @@
                                 <tbody>
                                     @forelse ($details as $detail)
                                         <tr>
-                                            <td>{{ $detail->id }}</td>
+                                            <td>{{ $loop->iteration }}</td>
                                             <td>{{ $detail->name ?: '-' }}</td>
                                             <td>{{ $detail->heading ?: '-' }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($detail->description, 80) ?: '-' }}</td>

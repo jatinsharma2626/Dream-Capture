@@ -3,142 +3,102 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\cms\Page;
+use App\Models\cms\Project;
 
 class ProjectsController extends Controller
 {
     public function index()
     {
-        $hero = [
-            'heading'  => 'Selected Work',
-            'subtitle' => 'A curated showcase of brand films, commercial campaigns, and visual stories shaped with Dream Capture craft.',
-        ];
+        $projectPage = Page::findByName('Projects');
+        $projectCollection = Project::query()
+            ->orderByDesc('date')
+            ->orderByDesc('id')
+            ->get();
 
-        $featuredProject = [
-            'title'       => 'Lumen Brew Launch Film',
-            'description' => 'A cinematic launch campaign blending product storytelling, tactile visuals, and atmospheric motion to position Lumen Brew as a premium lifestyle brand.',
-            'category'    => 'Brand Film',
-            'year'        => '2025',
-            'duration'    => '02:40',
-            'slug'        => 'lumen-brew',
-        ];
+        $featuredProject = $projectCollection->first();
 
-        $categories = [
-            'All Projects',
-            'Brand Film',
-            'Commercial',
-            'Creative Direction',
-            'Post Production',
-        ];
+        $projects = $projectCollection
+            ->skip($featuredProject ? 1 : 0)
+            ->map(function ($project) {
+                return [
+                    'title' => $project->title,
+                    'category' => $project->category,
+                    'year' => $project->date?->format('Y') ?? '-',
+                    'date' => $project->date?->format('M j, Y') ?? null,
+                    'description' => $project->description,
+                    'slug' => $project->url,
+                    'image' => $project->image,
+                    'image_alt' => $project->image_alt,
+                ];
+            })
+            ->toArray();
 
-        $projects = [
-            [
-                'title'       => 'Lumen Brew',
-                'category'    => 'Brand Film',
-                'year'        => '2025',
-                'description' => 'A premium launch piece built around tactile macro detail and mood-rich storytelling.',
-                'slug'        => 'lumen-brew',
-                'has_image'   => true,
-            ],
-            [
-                'title'       => 'Pulse Drive',
-                'category'    => 'Commercial',
-                'year'        => '2025',
-                'description' => 'High-energy motion language for an automotive performance campaign.',
-                'slug'        => 'pulse-drive',
-                'has_image'   => true,
-            ],
-            [
-                'title'       => 'Echo Frames',
-                'category'    => 'Creative Direction',
-                'year'        => '2024',
-                'description' => 'A concept-led identity system translated into still and motion assets.',
-                'slug'        => 'echo-frames',
-                'has_image'   => true,
-            ],
-            [
-                'title'       => 'Neon Drift',
-                'category'    => 'Post Production',
-                'year'        => '2025',
-                'description' => 'Editorial finishing, color sculpting, and kinetic pacing for a nightlife piece.',
-                'slug'        => 'neon-drift',
-                'has_image'   => true,
-            ],
-            [
-                'title'       => 'Arc Studio',
-                'category'    => 'Brand Film',
-                'year'        => '2025',
-                'description' => 'Architectural storytelling focused on space, light, and material elegance.',
-                'slug'        => 'arc-studio',
-                'has_image'   => true,
-            ],
-            [
-                'title'       => 'Vega Motion',
-                'category'    => 'Commercial',
-                'year'        => '2024',
-                'description' => 'A campaign designed to feel fast, polished, and unmistakably premium.',
-                'slug'        => 'vega-motion',
-                'has_image'   => true,
-            ],
-            [
-                'title'       => 'Auralis',
-                'category'    => 'Creative Direction',
-                'year'        => '2025',
-                'description' => 'Visual worldbuilding for a modern luxury brand across digital touchpoints.',
-                'slug'        => 'auralis',
-                'has_image'   => true,
-            ],
-            [
-                'title'       => 'Terra Glow',
-                'category'    => 'Post Production',
-                'year'        => '2024',
-                'description' => 'A finish-focused beauty campaign with refined color and clean motion.',
-                'slug'        => 'terra-glow',
-                'has_image'   => true,
-            ],
-        ];
+        $featuredProject = $featuredProject ? [
+            'title' => $featuredProject->title,
+            'category' => $featuredProject->category,
+            'year' => $featuredProject->date?->format('Y') ?? '-',
+            'date' => $featuredProject->date?->format('M j, Y') ?? null,
+            'description' => $featuredProject->description,
+            'slug' => $featuredProject->url,
+            'image' => $featuredProject->image,
+            'image_alt' => $featuredProject->image_alt,
+        ] : null;
 
-        $metrics = [
-            ['value' => '250', 'suffix' => '+', 'label' => 'Projects Delivered'],
-            ['value' => '18',  'suffix' => '+', 'label' => 'Industries Served'],
-            ['value' => '98',  'suffix' => '%', 'label' => 'Client Satisfaction'],
-        ];
+        $categories = collect($projects)
+            ->pluck('category')
+            ->filter()
+            ->unique()
+            ->values()
+            ->prepend('All Projects')
+            ->toArray();
 
-        $process = [
-            [
-                'number' => '01',
-                'title'  => 'Creative Discovery',
-                'desc'   => 'We define the visual territory, campaign intent, and emotional tone before production begins.',
-            ],
-            [
-                'number' => '02',
-                'title'  => 'Production Precision',
-                'desc'   => 'Every frame is captured with clear art direction, disciplined execution, and cinematic control.',
-            ],
-            [
-                'number' => '03',
-                'title'  => 'Polished Delivery',
-                'desc'   => 'Editing, grade, and motion finishing bring the final story to life with premium consistency.',
-            ],
-        ];
 
-        $cta = [
-            'label'   => 'Start A Project',
-            'heading' => 'Have a campaign, product, or story in mind? Let Dream Capture turn it into a standout visual experience.',
-        ];
 
         return view('web.projects', compact(
-            'hero',
             'featuredProject',
             'categories',
             'projects',
-            'metrics',
-            'process',
-            'cta'
+            'projectPage'
         ));
     }
 
     public function show(string $url)
     {
-        return redirect()->route('new-projects');
+        $project = Project::query()->where('url', $url)->firstOrFail();
+
+        $relatedProjects = Project::query()
+            ->whereKeyNot($project->id)
+            ->orderByDesc('date')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get()
+            ->map(function ($relatedProject) {
+                return [
+                    'title' => $relatedProject->title,
+                    'category' => $relatedProject->category,
+                    'year' => $relatedProject->date?->format('Y') ?? '-',
+                    'date' => $relatedProject->date?->format('M j, Y') ?? null,
+                    'description' => $relatedProject->description,
+                    'slug' => $relatedProject->url,
+                    'image' => $relatedProject->image,
+                    'image_alt' => $relatedProject->image_alt,
+                ];
+            })
+            ->toArray();
+
+        return view('web.project-show', [
+            'project' => [
+                'title' => $project->title,
+                'category' => $project->category,
+                'year' => $project->date?->format('Y') ?? '-',
+                'date' => $project->date?->format('M j, Y') ?? null,
+                'description' => $project->description,
+                'slug' => $project->url,
+                'image' => $project->image,
+                'image_alt' => $project->image_alt,
+            ],
+            'relatedProjects' => $relatedProjects,
+        ]);
     }
 }

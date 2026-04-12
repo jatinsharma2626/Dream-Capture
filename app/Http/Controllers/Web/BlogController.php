@@ -3,105 +3,100 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\cms\Blog;
+use App\Models\cms\Page;
 
 class BlogController extends Controller
 {
     public function index()
     {
-        $hero = [
-            'heading'  => 'Latest News',
-            'subtitle' => 'Explore creative insights, production tips, and behind-the-scenes stories from Dream Capture.',
-        ];
+        $blogPage = Page::findByName('Blog');
+        $blogCollection = Blog::query()
+            ->with('category')
+            ->where('is_active', true)
+            ->orderByDesc('date')
+            ->orderByDesc('id')
+            ->get();
 
-        $featuredPost = [
-            'title'     => 'How visual storytelling transforms brands through creative direction',
-            'desc'      => 'Explore how visual storytelling and creative direction combine to create brand experiences that captivate audiences and inspire emotion.',
-            'category'  => 'Creative Direction',
-            'date'      => 'Nov 4, 2025',
-            'read_time' => '6 min read',
-            'slug'      => 'how-visual-storytelling-transforms-brands-through-creative-direction',
-            'image_url' => '',
-        ];
+        $featuredPostModel = $blogCollection->first();
 
-        $categories = [
-            'All Articles',
-            'Video Production',
-            'Creative Direction',
-            'Post-Production & Editing',
-        ];
+        $featuredPost = $featuredPostModel ? [
+            'title' => $featuredPostModel->title,
+            'desc' => $featuredPostModel->description,
+            'category' => $featuredPostModel->category?->name,
+            'date' => $featuredPostModel->date?->format('M j, Y'),
+            'slug' => $featuredPostModel->url,
+            'image' => $featuredPostModel->image,
+            'image_alt' => $featuredPostModel->image_alt,
+        ] : null;
 
-        $posts = [
-            [
-                'title'     => 'Why cinematic storytelling matters in modern video production',
-                'category'  => 'Video Production',
-                'date'      => 'Nov 4, 2025',
-                'read_time' => '4 min read',
-                'slug'      => 'why-cinematic-storytelling-matters-in-modern-video-production',
-                'has_image' => false,
-                'image_url' => '',
-            ],
-            [
-                'title'     => 'How creative direction defines the success of visual campaigns',
-                'category'  => 'Creative Direction',
-                'date'      => 'Nov 4, 2025',
-                'read_time' => '5 min read',
-                'slug'      => 'how-creative-direction-defines-the-success-of-visual-campaigns',
-                'has_image' => false,
-                'image_url' => '',
-            ],
-            [
-                'title'     => 'Why post-production shapes the emotional impact of storytelling',
-                'category'  => 'Post-Production & Editing',
-                'date'      => 'Nov 4, 2025',
-                'read_time' => '7 min read',
-                'slug'      => 'why-post-production-shapes-the-emotional-impact-of-storytelling',
-                'has_image' => true,
-                'image_url' => '',
-            ],
-            [
-                'title'     => 'How visual storytelling transforms brands through creative direction',
-                'category'  => 'Creative Direction',
-                'date'      => 'Nov 4, 2025',
-                'read_time' => '6 min read',
-                'slug'      => 'how-visual-storytelling-transforms-brands-through-creative-direction',
-                'has_image' => true,
-                'image_url' => '',
-            ],
-            [
-                'title'     => 'How storytelling enhances emotional depth in brand videos',
-                'category'  => 'Video Production',
-                'date'      => 'Oct 20, 2025',
-                'read_time' => '5 min read',
-                'slug'      => 'how-storytelling-enhances-emotional-depth-in-brand-videos',
-                'has_image' => true,
-                'image_url' => '',
-            ],
-            [
-                'title'     => 'The role of color grading in cinematic video production',
-                'category'  => 'Post-Production & Editing',
-                'date'      => 'Oct 14, 2025',
-                'read_time' => '4 min read',
-                'slug'      => 'the-role-of-color-grading-in-cinematic-video-production',
-                'has_image' => true,
-                'image_url' => '',
-            ],
-        ];
+        $posts = $blogCollection
+            ->skip($featuredPostModel ? 1 : 0)
+            ->map(function ($blog) {
+                return [
+                    'title' => $blog->title,
+                    'category' => $blog->category?->name,
+                    'date' => $blog->date?->format('M j, Y'),
+                    'slug' => $blog->url,
+                    'has_image' => filled($blog->image),
+                    'image' => $blog->image,
+                    'image_alt' => $blog->image_alt,
+                ];
+            })
+            ->toArray();
 
-        $newsletter = [
-            'heading' => 'Get creative insights delivered to your inbox',
-        ];
+        $categories = collect($posts)
+            ->pluck('category')
+            ->filter()
+            ->unique()
+            ->values()
+            ->prepend('All Articles')
+            ->toArray();
 
-        $socials = [
-            ['name' => 'Facebook',  'url' => '#'],
-            ['name' => 'Instagram', 'url' => '#'],
-            ['name' => 'X-Twitter', 'url' => '#'],
-            ['name' => 'Dribbble',  'url' => '#'],
-            ['name' => 'Youtube',   'url' => '#'],
-        ];
 
-        return view('web.blog', compact(
-            'hero', 'featuredPost', 'categories', 'posts',
-            'newsletter', 'socials'
+        return view('web.blog', compact('blogPage',
+            'featuredPost', 'categories', 'posts'
         ));
+    }
+
+    public function show(string $url)
+    {
+        $blog = Blog::query()
+            ->with('category')
+            ->where('url', $url)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $relatedPosts = Blog::query()
+            ->with('category')
+            ->where('is_active', true)
+            ->whereKeyNot($blog->id)
+            ->orderByDesc('date')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get()
+            ->map(function ($relatedBlog) {
+                return [
+                    'title' => $relatedBlog->title,
+                    'category' => $relatedBlog->category?->name,
+                    'date' => $relatedBlog->date?->format('M j, Y'),
+                    'slug' => $relatedBlog->url,
+                    'image' => $relatedBlog->image,
+                    'image_alt' => $relatedBlog->image_alt,
+                ];
+            })
+            ->toArray();
+
+        return view('web.blog-show', [
+            'blog' => [
+                'title' => $blog->title,
+                'category' => $blog->category?->name,
+                'date' => $blog->date?->format('M j, Y'),
+                'description' => $blog->description,
+                'image' => $blog->image,
+                'image_alt' => $blog->image_alt,
+            ],
+            'relatedPosts' => $relatedPosts,
+        ]);
     }
 }

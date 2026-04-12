@@ -17,10 +17,10 @@
 
         <div class="services-hero__center">
             <h1 class="services-hero__heading">
-                {{ $hero['heading'] ?? 'What We Offer' }}
+                {{ $servicePage?->detail('our-services')?->heading }}
             </h1>
             <p class="services-hero__subtitle">
-                {{ $hero['subtitle'] ?? 'Delivering expert video production services that elevate brands and bring stories to life.' }}
+                {{ $servicePage?->detail('our-services')?->description }}
             </p>
         </div>
 
@@ -29,49 +29,15 @@
 
 
 <section id="services-list-section">
+    @forelse($services as $index => $service)
+        @php
+            $styleVariant = ($index % 4) + 1;
+            $imageStyle = filled($service['image_url']) ? "background-image: url('{$service['image_url']}');" : '';
+        @endphp
 
-    @php
-        $services = $services ?? [
-            [
-                'number'      => '01',
-                'title'       => 'Video Production',
-                'description' => 'We handle every stage from concept to filming, creating visuals that capture emotion and inspire audiences. From pre-production planning to on-location shooting, our team ensures every frame is crafted with purpose and precision.',
-                'tags'        => ['Commercials', 'Brand Films', 'Product Videos', 'Corporate Shoots', 'Event Coverage'],
-                'image_url'   => '',
-                'reverse'     => false,
-            ],
-            [
-                'number'      => '02',
-                'title'       => 'Creative Direction',
-                'description' => 'Strategic creative vision that transforms your brand story into compelling visual narratives. We develop the concept, script, and visual language that makes your campaign stand out and resonate deeply with your audience.',
-                'tags'        => ['Concept Development', 'Scriptwriting', 'Storyboarding', 'Art Direction', 'Campaign Planning'],
-                'image_url'   => '',
-                'reverse'     => true,
-            ],
-            [
-                'number'      => '03',
-                'title'       => 'Post-Production & Editing',
-                'description' => 'We refine your footage with expert editing, sound design, and color grading for cinematic perfection. Our post-production team transforms raw footage into a polished final product that exceeds expectations.',
-                'tags'        => ['Video Editing', 'Color Grading', 'Motion Graphics', 'Sound Design', 'Visual Effects'],
-                'image_url'   => '',
-                'reverse'     => false,
-            ],
-            [
-                'number'      => '04',
-                'title'       => 'Brand Identity & Strategy',
-                'description' => 'We craft comprehensive visual identities and strategic frameworks that position your brand with confidence. From logo design to full brand guidelines, we ensure consistency across every touchpoint.',
-                'tags'        => ['Brand Identity', 'Visual Strategy', 'Style Guides', 'Logo Design', 'Brand Consulting'],
-                'image_url'   => '',
-                'reverse'     => true,
-            ],
-        ];
-    @endphp
-
-    @foreach($services as $index => $service)
-        <div class="service-row service-row--{{ $index + 1 }} {{ $service['reverse'] ? 'service-row--reverse' : '' }}">
-
+        <div class="service-row service-row--{{ $styleVariant }} {{ $service['reverse'] ? 'service-row--reverse' : '' }}">
             <div class="service-row__image-wrap">
-                <div class="service-row__image"></div>
+                <div class="service-row__image" style="{{ $imageStyle }}" aria-label="{{ $service['image_alt'] ?: $service['title'] }}"></div>
             </div>
             <div class="service-row__content">
                 <div>
@@ -79,15 +45,26 @@
                     <h2 class="service-row__title">{{ $service['title'] }}</h2>
                     <p class="service-row__desc">{{ $service['description'] }}</p>
                 </div>
-                <div class="service-row__tags">
-                    @foreach($service['tags'] as $tag)
-                        <span class="service-row__tag">{{ $tag }}</span>
-                    @endforeach
+
+                @if (!empty($service['tags']))
+                    <div class="service-row__tags">
+                        @foreach($service['tags'] as $tag)
+                            <span class="service-row__tag">{{ $tag }}</span>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+        </div>
+    @empty
+        <div class="service-row service-row--1">
+            <div class="service-row__content">
+                <div>
+                    <h2 class="service-row__title">Services coming soon</h2>
+                    <p class="service-row__desc">Add services in the CMS and they will appear here automatically.</p>
                 </div>
             </div>
-
         </div>
-    @endforeach
+    @endforelse
 
 </section>
 
@@ -96,10 +73,10 @@
 
     <div class="process-header">
         <div class="section-label process-header__label">How We Work</div>
-        <h2 class="process-header__title">Our Process</h2>
+        <h2 class="process-header__title">{{ $servicePage?->detail('how-we-work')?->descritpion }}</h2>
         <div class="process-header__meta">
             <p class="process-header__desc">
-                {{ $processIntro ?? 'A proven, streamlined workflow that delivers results on time and on budget, every time.' }}
+                {{ $servicePage?->detail('how-we-work')?->descritpion }}
             </p>
             <a href="/contact" class="btn-primary">
                 Get Started
@@ -114,37 +91,26 @@
     </div>
 
     <div class="process-steps">
-        @php
-            $processSteps = $processSteps ?? [
-                [
-                    'number' => 'Step 01',
-                    'title'  => 'Discovery',
-                    'desc'   => 'We start by understanding your brand, goals, target audience, and vision through in-depth consultation sessions.',
-                ],
-                [
-                    'number' => 'Step 02',
-                    'title'  => 'Pre-Production',
-                    'desc'   => 'Concept development, scripting, storyboarding, location scouting, and crew scheduling before a single camera rolls.',
-                ],
-                [
-                    'number' => 'Step 03',
-                    'title'  => 'Production',
-                    'desc'   => 'On-location filming with professional equipment, expert crew, and tight direction to capture every perfect frame.',
-                ],
-                [
-                    'number' => 'Step 04',
-                    'title'  => 'Post & Delivery',
-                    'desc'   => 'Expert editing, color grading, sound design, and revisions until the final product meets the highest standard.',
-                ],
-            ];
-        @endphp
-        @foreach($processSteps as $step)
             <div class="process-step">
-                <div class="process-step__number">{{ $step['number'] }}</div>
-                <h3 class="process-step__title">{{ $step['title'] }}</h3>
-                <p class="process-step__desc">{{ $step['desc'] }}</p>
+                <div class="process-step__number">Step 01</div>
+                <h3 class="process-step__title"> {{ $servicePage?->detail('discovery')?->heading }}</h3>
+                <p class="process-step__desc"> {{ $servicePage?->detail('discovery')?->description }}</p>
             </div>
-        @endforeach
+            <div class="process-step">
+                <div class="process-step__number">Step 02</div>
+                <h3 class="process-step__title"> {{ $servicePage?->detail('pre-production')?->heading }}</h3>
+                <p class="process-step__desc"> {{ $servicePage?->detail('pre-production')?->description }}</p>
+            </div>
+            <div class="process-step">
+                <div class="process-step__number">Step 03</div>
+                <h3 class="process-step__title"> {{ $servicePage?->detail('pre-production')?->heading }}</h3>
+                <p class="process-step__desc"> {{ $servicePage?->detail('pre-production')?->description }}</p>
+            </div>
+            <div class="process-step">
+                <div class="process-step__number">Step 04</div>
+                <h3 class="process-step__title">{{ $servicePage?->detail('post-delivery')?->heading }}</h3>
+                <p class="process-step__desc"> {{ $servicePage?->detail('post-delivery')?->description }}</p>
+            </div>
     </div>
 
 </section>
@@ -152,29 +118,39 @@
 
 <section id="stats-section">
     <div class="stats-grid">
-        @php
-            $stats = $stats ?? [
-                ['value' => '250', 'suffix' => '+', 'label' => 'Projects Completed'],
-                ['value' => '98',  'suffix' => '%', 'label' => 'Client Satisfaction Rate'],
-                ['value' => '12',  'suffix' => '+', 'label' => 'Years of Experience'],
-                ['value' => '40',  'suffix' => '+', 'label' => 'Industry Awards'],
-            ];
-        @endphp
-        @foreach($stats as $stat)
             <div class="stat-cell">
-                <div class="stat-cell__value">{{ $stat['value'] }}<span>{{ $stat['suffix'] }}</span></div>
-                <div class="stat-cell__label">{{ $stat['label'] }}</div>
+                <div class="stat-cell__value">
+                    <span class="js-count-up" data-count-to="{{ (int) ($servicePage?->detail('projects-completed')?->description ?? 0) }}">0</span><span>+</span>
+                </div>
+                <div class="stat-cell__label">{{ $servicePage?->detail('projects-completed')?->heading }}</div>
             </div>
-        @endforeach
+            <div class="stat-cell">
+                <div class="stat-cell__value">
+                    <span class="js-count-up" data-count-to="{{ (int) ($servicePage?->detail('client-satisfaction-rate')?->description ?? 0) }}">0</span><span>%</span>
+                </div>
+                <div class="stat-cell__label">{{ $servicePage?->detail('client-satisfaction-rate')?->heading }}</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-cell__value">
+                    <span class="js-count-up" data-count-to="{{ (int) ($servicePage?->detail('years-of-experience')?->description ?? 0) }}">0</span><span>+</span>
+                </div>
+                <div class="stat-cell__label">{{ $servicePage?->detail('years-of-experience')?->heading }}</div>
+            </div>
+            <div class="stat-cell">
+                <div class="stat-cell__value">
+                    <span class="js-count-up" data-count-to="{{ (int) ($servicePage?->detail('industry-awards')?->description ?? 0) }}">0</span><span>+</span>
+                </div>
+                <div class="stat-cell__label">{{ $servicePage?->detail('industry-awards')?->heading }}</div>
+            </div>
     </div>
 </section>
 
 
 <section id="cta-section">
     <div class="cta__content">
-        <span class="cta__label">{{ $cta['label'] ?? 'Lets Work Together' }}</span>
+        <span class="cta__label">{{ $servicePage?->detail('lets-work-together')?->heading }}</span>
         <h2 class="cta__heading">
-            {{ $cta['heading'] ?? "Ready to bring your vision to life? Let's create stunning visuals that captivate, inspire, and deliver results." }}
+            {{ $servicePage?->detail('lets-work-together')?->description }}
         </h2>
         <a href="/contact" class="btn-primary">
             Contact Us
@@ -192,28 +168,5 @@
 @endsection
 
 @section('scripts')
-<script>
-(() => {
-/* Navbar scroll effect */
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 40);
-    });
-
-    /* Nav overlay open / close */
-    const navOverlay  = document.getElementById('nav-overlay');
-    const menuOpenBtn = document.getElementById('menu-open-btn');
-    const navCloseBtn = document.getElementById('nav-close-btn');
-
-    menuOpenBtn.addEventListener('click', () => {
-        navOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    });
-    navCloseBtn.addEventListener('click', () => {
-        navOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-    });
-})();
-</script>
+<script src="{{ asset('js/web/common.js') }}"></script>
 @endsection
-

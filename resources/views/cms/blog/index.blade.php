@@ -26,8 +26,11 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
-                                        <th>Name</th>
+                                        <th>Title</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
                                         <th>URL</th>
+                                        <th>Image</th>
                                         <th>Description</th>
                                         <th>Status</th>
                                         <th>Actions</th>
@@ -36,17 +39,14 @@
                                 <tbody>
                                     @forelse ($blogs as $blog)
                                         <tr>
-                                            <td>{{ $loop->iteration + (($blogs->currentPage() - 1) * $blogs->perPage()) }}</td>
-                                            <td>{{ $blog->name }}</td>
+                                            <td>{{ $blog->id }}</td>
+                                            <td>{{ $blog->title ?: '-' }}</td>
+                                            <td>{{ $blog->category?->name ?: '-' }}</td>
+                                            <td>{{ $blog->date?->format('M j, Y') ?: '-' }}</td>
                                             <td>
-                                                @if ($blog->url)
-                                                    <a href="{{ $blog->url }}" target="_blank" rel="noopener noreferrer">
-                                                        {{ $blog->url }}
-                                                    </a>
-                                                @else
-                                                    <span class="text-muted">-</span>
-                                                @endif
+                                                {{ $blog->url ?: '-' }}
                                             </td>
+                                            <td>{{ $blog->image ?: '-' }}</td>
                                             <td>{{ \Illuminate\Support\Str::limit($blog->description, 80) ?: '-' }}</td>
                                             <td>
                                                 @if ($blog->is_active)
@@ -71,7 +71,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="6" class="text-center text-muted py-4">No blogs found.</td>
+                                            <td colspan="9" class="text-center text-muted py-4">No blogs found.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>
