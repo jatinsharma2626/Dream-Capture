@@ -211,7 +211,7 @@
         </div> --}}
 
         <!-- Apps Dropdown -->
-        <div class="topbar-item d-none d-sm-flex">
+        {{-- <div class="topbar-item d-none d-sm-flex">
             <div class="dropdown">
                 <button class="topbar-link dropdown-toggle drop-arrow-none" data-bs-toggle="dropdown"
                     data-bs-offset="0,25" type="button" aria-haspopup="false" aria-expanded="false">
@@ -284,7 +284,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <!-- Button Trigger Customizer Offcanvas -->
         <div class="topbar-item d-none d-sm-flex">

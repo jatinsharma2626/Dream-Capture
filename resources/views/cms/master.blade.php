@@ -59,6 +59,13 @@
             overflow: hidden;
         }
 
+        html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-link .menu-icon {
+            min-width: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
         .quill-snow-editor.ql-container {
             height: auto !important;
         }
