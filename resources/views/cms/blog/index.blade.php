@@ -29,9 +29,7 @@
                                         <th>Title</th>
                                         <th>Category</th>
                                         <th>Date</th>
-                                        <th>URL</th>
                                         <th>Image</th>
-                                        <th>Description</th>
                                         <th>Status</th>
                                         <th>Actions</th>
                                     </tr>
@@ -44,10 +42,20 @@
                                             <td>{{ $blog->category?->name ?: '-' }}</td>
                                             <td>{{ $blog->date?->format('M j, Y') ?: '-' }}</td>
                                             <td>
-                                                {{ $blog->url ?: '-' }}
+                                                @if (filled($blog->image))
+                                                    @php
+                                                        $imageSrc = \Illuminate\Support\Str::startsWith($blog->image, ['http://', 'https://'])
+                                                            ? $blog->image
+                                                            : asset(ltrim($blog->image, '/'));
+                                                    @endphp
+                                                    <img
+                                                        src="{{ $imageSrc }}"
+                                                        alt="{{ $blog->image_alt ?: $blog->title }}"
+                                                        style="width: 72px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                                @else
+                                                    -
+                                                @endif
                                             </td>
-                                            <td>{{ $blog->image ?: '-' }}</td>
-                                            <td>{{ \Illuminate\Support\Str::limit($blog->description, 80) ?: '-' }}</td>
                                             <td>
                                                 @if ($blog->is_active)
                                                     <span class="badge bg-success">Active</span>
@@ -71,7 +79,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="9" class="text-center text-muted py-4">No blogs found.</td>
+                                            <td colspan="7" class="text-center text-muted py-4">No blogs found.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

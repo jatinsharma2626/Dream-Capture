@@ -23,7 +23,7 @@
         <p class="project-show__intro">{{ strip_tags($project['description']) }}</p>
     </div>
 
-    <div class="project-show__visual" style="{{ filled($project['image']) ? "background-image: url('{$project['image']}');" : '' }}" aria-label="{{ $project['image_alt'] ?? $project['title'] }}"></div>
+    <div class="project-show__visual" style="{{ filled($project['image_url'] ?? null) ? "background-image: url('{$project['image_url']}');" : '' }}" aria-label="{{ $project['image_alt'] ?? $project['title'] }}"></div>
 </section>
 
 <section id="project-show-body">
@@ -45,7 +45,7 @@
     <div class="project-show__related-grid">
         @foreach($relatedProjects as $relatedProject)
             <a href="{{ route('project.show', $relatedProject['slug']) }}" class="project-show__card">
-                <div class="project-show__card-image" style="{{ filled($relatedProject['image']) ? "background-image: url('{$relatedProject['image']}');" : '' }}" aria-label="{{ $relatedProject['image_alt'] ?? $relatedProject['title'] }}"></div>
+                <div class="project-show__card-image" style="{{ filled($relatedProject['image_url'] ?? null) ? "background-image: url('{$relatedProject['image_url']}');" : '' }}" aria-label="{{ $relatedProject['image_alt'] ?? $relatedProject['title'] }}"></div>
                 <div class="project-show__card-body">
                     <div class="project-show__card-meta">
                         <span class="project-show__tag">{{ $relatedProject['category'] }}</span>

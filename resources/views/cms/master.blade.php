@@ -159,6 +159,7 @@
             observer.observe(html, { attributes: true, attributeFilter: ['data-sidenav-size'] });
         });
     </script>
+    @yield('scripts')
 
 </body>
 

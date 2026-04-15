@@ -31,7 +31,6 @@
                                         <th>Image</th>
                                         <th>Tags</th>
                                         <th>Reverse</th>
-                                        <th>Created By</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -41,7 +40,21 @@
                                             <td>{{ $service->id }}</td>
                                             <td>{{ $service->title ?: '-' }}</td>
                                             <td>{{ $service->url ?: '-' }}</td>
-                                            <td>{{ $service->image ?: '-' }}</td>
+                                            <td>
+                                                @if (filled($service->image))
+                                                    @php
+                                                        $imageSrc = \Illuminate\Support\Str::startsWith($service->image, ['http://', 'https://'])
+                                                            ? $service->image
+                                                            : asset(ltrim($service->image, '/'));
+                                                    @endphp
+                                                    <img
+                                                        src="{{ $imageSrc }}"
+                                                        alt="{{ $service->image_alt ?: $service->title }}"
+                                                        style="width: 72px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                             <td>
                                                 {{ $service->tags->pluck('tag')->implode(', ') ?: '-' }}
                                             </td>
@@ -52,7 +65,6 @@
                                                     <span class="badge bg-secondary">No</span>
                                                 @endif
                                             </td>
-                                            <td>{{ $service->createdBy?->name ?? '-' }}</td>
                                             <td class="text-muted">
                                                 <a href="{{ route('service.edit', $service) }}" class="link-reset fs-20 p-1">
                                                     <i class="ri-pencil-line"></i>
@@ -69,7 +81,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="9" class="text-center text-muted py-4">No services found.</td>
+                                            <td colspan="7" class="text-center text-muted py-4">No services found.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

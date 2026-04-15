@@ -11,7 +11,7 @@
 <section id="hero-section">
     <div class="hero__content">
         <h1 class="hero__heading">
-            {{ $hero['heading'] ?? 'Create cinematic visuals that captivate every audience' }}
+        {{ $homePage?->detail('top-section')?->description }}
         </h1>
     </div>
 
@@ -46,22 +46,17 @@
         </div>
     </div>
 
-    <div class="intro__logos-grid">
-        @php
-            $logos = $logos ?? [
-                ['name' => 'Logoipsum Foundation'],
-                ['name' => 'Logoipsum'],
-                ['name' => 'Logoipsum'],
-                ['name' => 'Logoipsum'],
-                ['name' => 'Logoipsum'],
-                ['name' => 'LOGOIPSUM'],
-                ['name' => 'Logoipsum'],
-                ['name' => 'Logoipsum'],
-            ];
-        @endphp
+    <div class="intro__logos-grid" data-partner-wall>
         @foreach($logos as $logo)
-            <div class="intro__logo-cell">
-                <span class="intro__logo-cell-text">{{ $logo['name'] }}</span>
+            <div class="intro__logo-cell" data-partner-cell>
+                @if(!empty($logo['image']))
+                    <img
+                        src="{{ $logo['image'] }}"
+                        alt="{{ $logo['name'] }}"
+                        class="intro__logo-image"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';">
+                @endif
+                <span class="intro__logo-cell-text" @if(!empty($logo['image'])) style="display: none;" @endif>{{ $logo['name'] }}</span>
             </div>
         @endforeach
     </div>
@@ -89,19 +84,15 @@
     </div>
 
     <div class="projects-grid">
-        @php
-            $projects = $projects ?? [
-                ['title' => 'Lumen Brew',   'category' => 'Video Production', 'date' => 'Nov 4, 2025', 'url' => 'lumen-brew'],
-                ['title' => 'Pulse Drive',  'category' => 'Creative Direction','date' => 'Apr 10, 2025','url' => 'pulse-drive'],
-                ['title' => 'Echo Frames',  'category' => 'Video Production', 'date' => 'Aug 4, 2024',  'url' => 'echo-frames'],
-                ['title' => 'Neon Drift',   'category' => 'Post Production',  'date' => 'Jan 18, 2025', 'url' => 'neon-drift'],
-                ['title' => 'Arc Studio',   'category' => 'Brand Films',      'date' => 'Mar 2, 2025',  'url' => 'arc-studio'],
-                ['title' => 'Vega Motion',  'category' => 'Commercials',      'date' => 'Dec 10, 2024', 'url' => 'vega-motion'],
-            ];
-        @endphp
         @foreach($projects as $index => $project)
-            <a href="/projects/{{ $project['url'] }}" class="project-card project-card--{{ $index + 1 }}">
-                <div class="project-card__image"></div>
+            <a href="{{ route('project.show', $project['url']) }}" class="project-card project-card--{{ $index + 1 }}">
+                <div
+                    class="project-card__image"
+                    @if(!empty($project['image']))
+                        style="background-image: url('{{ $project['image'] }}');"
+                        aria-label="{{ $project['image_alt'] ?? $project['title'] }}"
+                    @endif
+                ></div>
                 <div class="project-card__overlay"></div>
                 <div class="project-card__info">
                     <h3 class="project-card__title">{{ $project['title'] }}</h3>
@@ -166,34 +157,15 @@
     </div>
 
     <div class="services-list">
-        @php
-            $services = $services ?? [
-                [
-                    'title'       => 'Video Production',
-                    'description' => 'We handle every stage from concept to filming, creating visuals that capture emotion and inspire audiences.',
-                    'tags'        => ['Commercials', 'Brand Films', 'Product Videos', 'Corporate Shoots', 'Event Coverage'],
-                    'image_url'   => '',
-                    'reverse'     => false,
-                ],
-                [
-                    'title'       => 'Creative Direction',
-                    'description' => 'Strategic creative vision that brings your brand story to life through compelling narrative and visual identity.',
-                    'tags'        => ['Art Direction', 'Concept Development', 'Visual Strategy', 'Brand Identity'],
-                    'image_url'   => '',
-                    'reverse'     => true,
-                ],
-                [
-                    'title'       => 'Post Production',
-                    'description' => 'Expert editing, color grading, and motion graphics that transform raw footage into cinematic masterpieces.',
-                    'tags'        => ['Editing', 'Color Grading', 'Motion Graphics', 'Sound Design', 'VFX'],
-                    'image_url'   => '',
-                    'reverse'     => false,
-                ],
-            ];
-        @endphp
         @foreach($services as $index => $service)
             <div class="service-item service-item--{{ $index + 1 }} {{ $service['reverse'] ? 'service-item--reverse' : '' }}">
-                <div class="service-item__image"></div>
+                <div
+                    class="service-item__image"
+                    @if(!empty($service['image_url']))
+                        style="background-image: url('{{ $service['image_url'] }}');"
+                        aria-label="{{ $service['image_alt'] ?? $service['title'] }}"
+                    @endif
+                ></div>
                 <div class="service-item__body">
                     <h3 class="service-item__title">{{ $service['title'] }}</h3>
                     <p class="service-item__desc">{{ $service['description'] }}</p>
@@ -209,7 +181,7 @@
 </section>
 
 
-<section id="why-us-section">
+{{-- <section id="why-us-section">
     <div class="section-header">
         <div class="section-label section-header__label">Why Choose Us</div>
         <h2 class="section-header__title">{{ $homePage?->detail('why-choose-us')?->heading }}</h2>
@@ -263,7 +235,7 @@
             <div class="quote-title">{{ $whyUs['quote_title'] ?? 'CEO & Co-Founder' }}</div>
         </div>
     </div>
-</section>
+</section> --}}
 
 
 <section id="testimonials-section">
@@ -287,38 +259,15 @@
     </div>
 
     <div class="testimonials-slider">
-        @php
-            $testimonials = $testimonials ?? [
-                [
-                    'metric'      => '7x',
-                    'metric_label'=> 'Faster Delivery',
-                    'quote'       => '"Dream Capture turned our concept into a cinematic masterpiece. Their team\'s creativity, precision, and speed truly exceeded our expectations from start to finish."',
-                    'name'        => 'Olivia Bennett',
-                    'role'        => 'Marketing Director',
-                    'photo_class' => 'testimonial-card__photo--1',
-                ],
-                [
-                    'metric'      => '98%',
-                    'metric_label'=> 'Client Satisfaction',
-                    'quote'       => '"Working with Dream Capture was a game-changer. The quality of their work and their ability to understand our brand story made everything seamless and impactful."',
-                    'name'        => 'James Thornton',
-                    'role'        => 'Brand Strategist',
-                    'photo_class' => 'testimonial-card__photo--2',
-                ],
-                [
-                    'metric'      => '3x',
-                    'metric_label'=> 'Audience Engagement',
-                    'quote'       => '"The video they produced for us went viral. Dream Capture brought our vision to life in ways we never imagined possible. Absolute professionals."',
-                    'name'        => 'Sara Kimura',
-                    'role'        => 'Creative Director',
-                    'photo_class' => 'testimonial-card__photo--3',
-                ],
-            ];
-        @endphp
-
         @foreach($testimonials as $index => $testimonial)
             <div class="testimonial-card {{ $index === 0 ? 'active' : '' }}" data-testimonial-index="{{ $index }}">
-                <div class="testimonial-card__photo {{ $testimonial['photo_class'] }}"></div>
+                <div
+                    class="testimonial-card__photo {{ empty($testimonial['image_url']) ? $testimonial['photo_class'] : '' }}"
+                    @if(!empty($testimonial['image_url']))
+                        style="background-image: url('{{ $testimonial['image_url'] }}');"
+                        aria-label="{{ $testimonial['image_alt'] ?? $testimonial['name'] }}"
+                    @endif
+                ></div>
                 <div class="testimonial-card__body">
                     <div>
                         <div class="testimonial-card__metric">{{ $testimonial['metric'] }}</div>
@@ -371,34 +320,6 @@
     <div class="faq-layout">
         <div class="faq-image"></div>
         <div class="faq-list">
-            @php
-                $faqs = $faqs ?? [
-                    [
-                        'question' => 'How long does a typical video project take?',
-                        'answer'   => 'Most projects are completed within two to three weeks, depending on complexity and client feedback timelines.',
-                    ],
-                    [
-                        'question' => 'Do you handle both filming and editing?',
-                        'answer'   => 'Yes, we offer end-to-end production services including pre-production planning, on-location filming, and full post-production editing.',
-                    ],
-                    [
-                        'question' => 'Can I request revisions after delivery?',
-                        'answer'   => 'Absolutely. We include revision rounds in all our packages. Additional rounds can be arranged at a standard rate.',
-                    ],
-                    [
-                        'question' => 'What industries do you work with?',
-                        'answer'   => 'We work across a wide range of industries including fashion, automotive, food & beverage, technology, real estate, and live events.',
-                    ],
-                    [
-                        'question' => 'Do you provide custom pricing options?',
-                        'answer'   => 'Yes, we tailor our pricing to the specific scope and needs of each project. Contact us for a custom quote.',
-                    ],
-                    [
-                        'question' => 'How can I get started with Dream Capture?',
-                        'answer'   => 'Simply reach out via our Contact page. We\'ll schedule a discovery call to discuss your project goals and timeline.',
-                    ],
-                ];
-            @endphp
             @foreach($faqs as $index => $faq)
                 <div class="faq-item {{ $index === 0 ? 'open' : '' }}">
                     <button class="faq-item__question" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}">
@@ -442,9 +363,7 @@
 @section('scripts')
 <script>
 (() => {
-    /* ------------------------------------------------
-       Testimonials slider
-    ------------------------------------------------ */
+
     const testimonialCards = document.querySelectorAll('.testimonial-card');
     let currentTestimonial = 0;
 
@@ -477,6 +396,35 @@
 
     document.getElementById('testimonial-prev')?.addEventListener('click', moveNavButtons);
     document.getElementById('testimonial-next')?.addEventListener('click', moveNavButtons);
+
+    /* ------------------------------------------------
+       Customer wall highlight
+    ------------------------------------------------ */
+    const partnerCells = document.querySelectorAll('[data-partner-cell]');
+    let currentPartner = partnerCells.length ? partnerCells.length - 1 : 0;
+    let partnerTimer = null;
+
+    function setActivePartner(index) {
+        partnerCells.forEach((cell, cellIndex) => {
+            cell.classList.toggle('is-active', cellIndex === index);
+        });
+    }
+
+    if (partnerCells.length) {
+        setActivePartner(currentPartner);
+
+        partnerTimer = window.setInterval(() => {
+            currentPartner = (currentPartner - 1 + partnerCells.length) % partnerCells.length;
+            setActivePartner(currentPartner);
+        }, 1200);
+
+        partnerCells.forEach((cell, index) => {
+            cell.addEventListener('mouseenter', () => {
+                currentPartner = index;
+                setActivePartner(index);
+            });
+        });
+    }
 
 })();
 </script>

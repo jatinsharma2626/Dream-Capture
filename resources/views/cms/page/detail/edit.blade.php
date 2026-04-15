@@ -14,7 +14,7 @@
                             <a href="{{ route('page.detail.index', $page) }}" class="btn btn-light">Back</a>
                         </div>
 
-                        <form action="{{ route('page.detail.update', [$page, $detail]) }}" method="POST">
+                        <form action="{{ route('page.detail.update', [$page, $detail]) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
 
@@ -42,21 +42,27 @@
 
                             <div class="row">
                                 <div class="col-md-6 mb-3">
-                                    <label for="image" class="form-label">Image</label>
-                                    <input type="text" id="image" name="image" value="{{ old('image', $detail->image) }}"
-                                        class="form-control @error('image') is-invalid @enderror">
-                                    @error('image')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                    <label for="image_file" class="form-label">Upload Image</label>
+                                    <input type="file" id="image_file" name="image_file" accept="image/*" class="form-control">
                                 </div>
 
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-4 mb-3">
                                     <label for="image_alt" class="form-label">Image Alt</label>
                                     <input type="text" id="image_alt" name="image_alt" value="{{ old('image_alt', $detail->image_alt) }}"
                                         class="form-control @error('image_alt') is-invalid @enderror">
                                     @error('image_alt')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
+                                </div>
+
+                                <div class="col-md-2 mb-3 text-center" data-cms-image-preview>
+                                    <div>
+                                        <img
+                                            src="{{ filled($detail->image) ? (\Illuminate\Support\Str::startsWith($detail->image, ['http://', 'https://']) ? $detail->image : asset(ltrim($detail->image, '/'))) : '' }}"
+                                            alt="{{ $detail->image_alt ?: $detail->heading }}"
+                                            data-cms-image-preview-image
+                                            style="{{ filled($detail->image) ? 'display: inline-block;' : 'display: none;' }} width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid #dbe4f0;">
+                                    </div>
                                 </div>
                             </div>
 
@@ -91,4 +97,8 @@
             </div>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('cms/assets/js/components/cms-image-preview.js') }}"></script>
 @endsection

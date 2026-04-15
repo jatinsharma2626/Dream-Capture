@@ -31,7 +31,6 @@
                                         <th>URL</th>
                                         <th>Date</th>
                                         <th>Image</th>
-                                        <th>Created By</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -43,8 +42,21 @@
                                             <td>{{ $project->category ?: '-' }}</td>
                                             <td>{{ $project->url ?: '-' }}</td>
                                             <td>{{ $project->date?->format('Y-m-d') ?: '-' }}</td>
-                                            <td>{{ $project->image ?: '-' }}</td>
-                                            <td>{{ $project->createdBy?->name ?? '-' }}</td>
+                                            <td>
+                                                @if (filled($project->image))
+                                                    @php
+                                                        $imageSrc = \Illuminate\Support\Str::startsWith($project->image, ['http://', 'https://'])
+                                                            ? $project->image
+                                                            : asset($project->image);
+                                                    @endphp
+                                                    <img
+                                                        src="{{ $imageSrc }}"
+                                                        alt="{{ $project->image_alt ?: $project->title }}"
+                                                        style="width: 72px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                             <td class="text-muted">
                                                 <a href="{{ route('project.edit', $project) }}" class="link-reset fs-20 p-1">
                                                     <i class="ri-pencil-line"></i>
@@ -61,7 +73,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="9" class="text-center text-muted py-4">No projects found.</td>
+                                            <td colspan="7" class="text-center text-muted py-4">No projects found.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

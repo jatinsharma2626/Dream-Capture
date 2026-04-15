@@ -45,7 +45,7 @@
 <section id="featured-project-section">
     @if($featuredProject)
         <a href="{{ route('project.show', $featuredProject['slug']) }}" class="featured-project">
-            <div class="featured-project__image" style="{{ filled($featuredProject['image']) ? "background-image: url('{$featuredProject['image']}');" : '' }}" aria-label="{{ $featuredProject['image_alt'] ?? $featuredProject['title'] }}"></div>
+            <div class="featured-project__image" style="{{ filled($featuredProject['image_url'] ?? null) ? "background-image: url('{$featuredProject['image_url']}');" : '' }}" aria-label="{{ $featuredProject['image_alt'] ?? $featuredProject['title'] }}"></div>
             <div class="featured-project__content">
                 <div>
                     <div class="featured-project__eyebrow">Featured Project</div>
@@ -85,7 +85,7 @@
                 class="project-showcase-card project-showcase-card--{{ ($index % 8) + 1 }}"
                 data-category="{{ \Illuminate\Support\Str::slug($project['category']) }}"
             >
-                <div class="project-showcase-card__image" style="{{ filled($project['image']) ? "background-image: url('{$project['image']}');" : '' }}" aria-label="{{ $project['image_alt'] ?? $project['title'] }}"></div>
+                <div class="project-showcase-card__image" style="{{ filled($project['image_url'] ?? null) ? "background-image: url('{$project['image_url']}');" : '' }}" aria-label="{{ $project['image_alt'] ?? $project['title'] }}"></div>
                 <div class="project-showcase-card__overlay"></div>
                 <div class="project-showcase-card__body">
                     <div class="project-showcase-card__top">

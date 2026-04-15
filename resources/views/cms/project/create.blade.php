@@ -14,12 +14,15 @@
                             <a href="{{ route('project.index') }}" class="btn btn-light">Back</a>
                         </div>
 
-                        <form action="{{ route('project.store') }}" method="POST">
+                        <form action="{{ route('project.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
 
                             <div class="mb-3">
                                 <label for="title" class="form-label">Title</label>
-                                <input type="text" id="title" name="title" value="{{ old('title') }}" class="form-control">
+                                <input type="text" id="title" name="title" value="{{ old('title') }}" class="form-control @error('title') is-invalid @enderror">
+                                @error('title')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
                             </div>
 
                             <div class="mb-3">
@@ -37,14 +40,32 @@
                                 <input type="text" id="url" name="url" value="{{ old('url') }}" class="form-control">
                             </div>
 
-                            <div class="mb-3">
-                                <label for="image" class="form-label">Image</label>
-                                <input type="text" id="image" name="image" value="{{ old('image') }}" class="form-control">
-                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="image_file" class="form-label">Upload Image</label>
+                                    <input type="file" id="image_file" name="image_file" accept="image/*" class="form-control @error('image_file') is-invalid @enderror">
+                                    @error('image_file')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
 
-                            <div class="mb-3">
-                                <label for="image_alt" class="form-label">Image Alt</label>
-                                <input type="text" id="image_alt" name="image_alt" value="{{ old('image_alt') }}" class="form-control">
+                                <div class="col-md-4 mb-3">
+                                    <label for="image_alt" class="form-label">Image Alt</label>
+                                    <input type="text" id="image_alt" name="image_alt" value="{{ old('image_alt') }}" class="form-control @error('image_alt') is-invalid @enderror">
+                                    @error('image_alt')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-2 mb-3 text-center" data-cms-image-preview>
+                                    <div>
+                                        <img
+                                            src=""
+                                            alt="Project image preview"
+                                            data-cms-image-preview-image
+                                            style="display: none; width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid #dbe4f0;">
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="mb-4">
@@ -59,4 +80,8 @@
             </div>
         </div>
     </div>
+@endsection
+
+@section('scripts')
+    <script src="{{ asset('cms/assets/js/components/cms-image-preview.js') }}"></script>
 @endsection

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\cms\Page;
 use App\Models\cms\Service;
+use Illuminate\Support\Str;
 
 class ServicesController extends Controller
 {
@@ -22,7 +23,7 @@ class ServicesController extends Controller
                     'title' => $service->title,
                     'description' => $service->description,
                     'tags' => $service->tags->pluck('tag')->toArray(),
-                    'image_url' => $service->image,
+                    'image_url' => $this->resolveImageUrl($service->image),
                     'image_alt' => $service->image_alt,
                     'reverse' => (bool) $service->reverse,
                 ];
@@ -32,5 +33,22 @@ class ServicesController extends Controller
 
 
         return view('web.services', compact('servicePage','services'));
+    }
+
+    protected function resolveImageUrl(?string $image): ?string
+    {
+        if (blank($image)) {
+            return null;
+        }
+
+        if (Str::startsWith($image, ['http://', 'https://'])) {
+            return $image;
+        }
+
+        if (request()) {
+            return request()->getSchemeAndHttpHost() . '/' . ltrim($image, '/');
+        }
+
+        return asset($image);
     }
 }

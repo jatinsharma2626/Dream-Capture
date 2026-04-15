@@ -32,6 +32,7 @@
                                         <th>#</th>
                                         <th>Name</th>
                                         <th>Heading</th>
+                                        <th>Image</th>
                                         <th>Description</th>
                                         <th>Created By</th>
                                         <th>Actions</th>
@@ -43,6 +44,21 @@
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $detail->name ?: '-' }}</td>
                                             <td>{{ $detail->heading ?: '-' }}</td>
+                                            <td>
+                                                @if (filled($detail->image))
+                                                    @php
+                                                        $imageSrc = \Illuminate\Support\Str::startsWith($detail->image, ['http://', 'https://'])
+                                                            ? $detail->image
+                                                            : asset(ltrim($detail->image, '/'));
+                                                    @endphp
+                                                    <img
+                                                        src="{{ $imageSrc }}"
+                                                        alt="{{ $detail->image_alt ?: $detail->heading }}"
+                                                        style="width: 72px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                             <td>{{ \Illuminate\Support\Str::limit($detail->description, 80) ?: '-' }}</td>
                                             <td>{{ $detail->createdBy?->name ?? '-' }}</td>
                                             <td class="text-muted">
@@ -61,7 +77,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="6" class="text-center text-muted py-4">No details yet.</td>
+                                            <td colspan="7" class="text-center text-muted py-4">No details yet.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

@@ -29,7 +29,6 @@
                                         <th>Name</th>
                                         <th>URL</th>
                                         <th>Image</th>
-                                        <th>Created By</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -39,8 +38,21 @@
                                             <td>{{ $testimonial->id }}</td>
                                             <td>{{ $testimonial->name ?: '-' }}</td>
                                             <td>{{ $testimonial->url ?: '-' }}</td>
-                                            <td>{{ $testimonial->image ?: '-' }}</td>
-                                            <td>{{ $testimonial->createdBy?->name ?? '-' }}</td>
+                                            <td>
+                                                @if (filled($testimonial->image))
+                                                    @php
+                                                        $imageSrc = \Illuminate\Support\Str::startsWith($testimonial->image, ['http://', 'https://'])
+                                                            ? $testimonial->image
+                                                            : asset(ltrim($testimonial->image, '/'));
+                                                    @endphp
+                                                    <img
+                                                        src="{{ $imageSrc }}"
+                                                        alt="{{ $testimonial->image_alt ?: $testimonial->name }}"
+                                                        style="width: 56px; height: 56px; object-fit: cover; border-radius: 999px; border: 1px solid #e2e8f0;">
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
                                             <td class="text-muted">
                                                 <a href="{{ route('testimonial.edit', $testimonial) }}" class="link-reset fs-20 p-1">
                                                     <i class="ri-pencil-line"></i>
@@ -57,7 +69,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="6" class="text-center text-muted py-4">No testimonials found.</td>
+                                            <td colspan="5" class="text-center text-muted py-4">No testimonials found.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

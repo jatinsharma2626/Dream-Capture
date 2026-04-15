@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CMS\BlogController;
+use App\Http\Controllers\CMS\CustomerController;
 use App\Http\Controllers\CMS\PageController;
 use App\Http\Controllers\CMS\PageDetailController;
 use App\Http\Controllers\CMS\DashboardController;
@@ -24,6 +25,7 @@ Route::middleware(['auth','verified'])->prefix('cms')->group(function () {
     Route::resource('page',            PageController::class);
     Route::resource('page.detail',     PageDetailController::class)->except(['show']);
     Route::resource('project',         ProjectController::class)->except(['show']);
+    Route::resource('customer',        CustomerController::class)->except(['show']);
     Route::resource('service',         ServiceController::class)->except(['show']);
     Route::resource('faq',             FaqController::class)->except(['show']);
     Route::resource('social',          SocialController::class)->except(['show']);

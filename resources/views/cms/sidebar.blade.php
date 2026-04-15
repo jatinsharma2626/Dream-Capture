@@ -12,12 +12,6 @@
         <li class="side-nav-title">Content Management</li>
 
         <li class="side-nav-item">
-            <a href="{{ route('blog.index') }}" class="side-nav-link">
-                <span class="menu-icon"><i class="ri-article-line"></i></span>
-                <span class="menu-text">Blogs</span>
-            </a>
-        </li>
-        <li class="side-nav-item">
             <a href="{{ route('page.index') }}" class="side-nav-link">
                 <span class="menu-icon"><i class="ri-file-list-3-line"></i></span>
                 <span class="menu-text">Pages</span>
@@ -33,6 +27,12 @@
             <a href="{{ route('service.index') }}" class="side-nav-link">
                 <span class="menu-icon"><i class="ri-briefcase-4-line"></i></span>
                 <span class="menu-text">Services</span>
+            </a>
+        </li>
+        <li class="side-nav-item">
+            <a href="{{ route('blog.index') }}" class="side-nav-link">
+                <span class="menu-icon"><i class="ri-article-line"></i></span>
+                <span class="menu-text">Blogs</span>
             </a>
         </li>
         <li class="side-nav-item">
@@ -69,6 +69,12 @@
             <a href="{{ route('our-achievement.index') }}" class="side-nav-link">
                 <span class="menu-icon"><i class="ri-award-line"></i></span>
                 <span class="menu-text">Our Achievements</span>
+            </a>
+        </li>
+        <li class="side-nav-item">
+            <a href="{{ route('customer.index') }}" class="side-nav-link">
+                <span class="menu-icon"><i class="ri-shake-hands-line"></i></span>
+                <span class="menu-text">Customers</span>
             </a>
         </li>
     </ul>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\cms\Page;
 use App\Models\cms\Project;
+use Illuminate\Support\Str;
 
 class ProjectsController extends Controller
 {
@@ -29,6 +30,7 @@ class ProjectsController extends Controller
                     'description' => $project->description,
                     'slug' => $project->url,
                     'image' => $project->image,
+                    'image_url' => $this->resolveImageUrl($project->image),
                     'image_alt' => $project->image_alt,
                 ];
             })
@@ -42,6 +44,7 @@ class ProjectsController extends Controller
             'description' => $featuredProject->description,
             'slug' => $featuredProject->url,
             'image' => $featuredProject->image,
+            'image_url' => $this->resolveImageUrl($featuredProject->image),
             'image_alt' => $featuredProject->image_alt,
         ] : null;
 
@@ -82,6 +85,7 @@ class ProjectsController extends Controller
                     'description' => $relatedProject->description,
                     'slug' => $relatedProject->url,
                     'image' => $relatedProject->image,
+                    'image_url' => $this->resolveImageUrl($relatedProject->image),
                     'image_alt' => $relatedProject->image_alt,
                 ];
             })
@@ -96,9 +100,23 @@ class ProjectsController extends Controller
                 'description' => $project->description,
                 'slug' => $project->url,
                 'image' => $project->image,
+                'image_url' => $this->resolveImageUrl($project->image),
                 'image_alt' => $project->image_alt,
             ],
             'relatedProjects' => $relatedProjects,
         ]);
+    }
+
+    protected function resolveImageUrl(?string $image): ?string
+    {
+        if (blank($image)) {
+            return null;
+        }
+
+        if (Str::startsWith($image, ['http://', 'https://'])) {
+            return $image;
+        }
+
+        return asset($image);
     }
 }
